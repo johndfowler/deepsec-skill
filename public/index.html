@@ -85,7 +85,7 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "SecurityApplication",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "3.1.0",
+      "softwareVersion": "3.1.1",
       "license": "https://spdx.org/licenses/MIT.html",
       "codeRepository": "https://github.com/johndfowler/deepsec-skill",
       "programmingLanguage": "Markdown",
@@ -304,7 +304,7 @@
   <header>
     <h1 itemprop="name">The Defensive OpSec Operating Standard <span class="sr">for Agentic Security Review</span></h1>
     <p class="tag" itemprop="description">A short, citable operating standard for AI coding agents that perform security review. Tool-agnostic in principle; first vehicle is <a href="https://github.com/vercel-labs/deepsec" rel="external">Vercel's <code>deepsec</code></a> via the <a href="https://github.com/johndfowler/deepsec-skill" rel="external">deepsec-skill</a>. Five rules, four templates, one standards spine. All MIT-licensed and deep-linkable.</p>
-    <p class="muted">Standard v1.2.0 · Skill v3.1.0 (<code>deepsec-opsec</code>) · Updated 2026-12-08 for deepsec 2.3.16 · Plain-markdown source at <a href="/standard.md">/standard.md</a> (CORS open).</p>
+    <p class="muted">Standard v1.2.0 · Skill v3.1.1 (<code>deepsec-opsec</code>) · Updated 2026-12-08 for deepsec 2.3.16 · Plain-markdown source at <a href="/standard.md">/standard.md</a> (CORS open).</p>
   </header>
 
   <section aria-labelledby="install-h">
@@ -325,7 +325,7 @@
     </div>
     <div class="rule">
       <h3><code>deepsec-skill</code></h3>
-      <p>The wrapper skill in this repo, installed under the skill name <code>deepsec-opsec</code>. Current version: <strong>v3.1.0</strong> (tested against deepsec 2.3.16). It does not replace or fork the scanner. It teaches agents how to use the upstream tool with authorization gates, threat-sketching, cost control, defensive-evidence rules, and a release-gate workflow.</p>
+      <p>The wrapper skill in this repo, installed under the skill name <code>deepsec-opsec</code>. Current version: <strong>v3.1.1</strong> (tested against deepsec 2.3.16). It does not replace or fork the scanner. It teaches agents how to use the upstream tool with authorization gates, threat-sketching, cost control, defensive-evidence rules, and a release-gate workflow.</p>
     </div>
     <div class="rule">
       <h3>The standard and site</h3>
@@ -545,7 +545,7 @@ security-scan tasks.</code></pre>
 
   <section aria-labelledby="surviving-h" id="surviving-claude-md">
     <h2 id="surviving-h">Surviving your <code>CLAUDE.md</code> <a href="#surviving-claude-md" class="anchor" aria-label="Permalink" style="color:#4a4a4a;font-size:.7em;text-decoration:none">#</a></h2>
-    <p>Instruction files are live agent config. Boris Cherny, who created Claude Code, <a href="https://x.com/bcherny/status/2007179840848597422" rel="external">wrote on 2026-01-02</a> that his team adds to <code>CLAUDE.md</code> anytime Claude does something incorrectly. Since Claude Code 2.1.277 (2026-09-18), <a href="https://claude.com/changelog/claude-code-reads-agents-md" rel="external">Claude Code reads <code>AGENTS.md</code></a> when a project has no <code>CLAUDE.md</code> (<code>CLAUDE.md</code> still wins if both exist): Anthropic embracing the open format the <a href="https://aaif.io/projects/agents-md" rel="external">Agentic AI Foundation</a> governs under the Linux Foundation. So the skill reads both <code>CLAUDE.md</code> and <code>AGENTS.md</code>.</p>
+    <p>Instruction files are live agent config. Since Claude Code 2.1.277 (2026-09-18), <a href="https://claude.com/changelog/claude-code-reads-agents-md" rel="external">Claude Code reads <code>AGENTS.md</code></a> when a project has no <code>CLAUDE.md</code> (<code>CLAUDE.md</code> still wins if both exist): Anthropic embracing the open format the <a href="https://aaif.io/projects/agents-md" rel="external">Agentic AI Foundation</a> governs under the Linux Foundation. So the skill reads both <code>CLAUDE.md</code> and <code>AGENTS.md</code>.</p>
     <p>The implication for any agent skill: when an agent activates inside a real host project, that project's <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursor/rules</code>, or <code>GEMINI.md</code> can absorb, dilute, or override skill-level discipline. A standard that loses to a project's "be terse, no preamble" rule during a security review is theatre.</p>
     <p>The standard is hardened against absorption from both ends. <strong>v1.0.1</strong> tightens the enforcement language after an adversarial-CLAUDE.md absorption test surfaced three real failure modes:</p>
     <ul>

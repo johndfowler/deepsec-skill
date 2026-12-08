@@ -8,7 +8,7 @@ Accepted
 
 ## Context
 
-Instruction files are live agent config. Boris Cherny, who created Claude Code, [wrote on 2026-01-02](https://x.com/bcherny/status/2007179840848597422) that his team adds to `CLAUDE.md` anytime Claude does something incorrectly. Since Claude Code 2.1.277 (2026-09-18), [Claude Code reads `AGENTS.md`](https://claude.com/changelog/claude-code-reads-agents-md) when a project has no `CLAUDE.md` (`CLAUDE.md` still wins if both exist): Anthropic embracing the open format the [Agentic AI Foundation](https://aaif.io/projects/agents-md) governs under the Linux Foundation. So the skill reads both `CLAUDE.md` and `AGENTS.md`. (Context corrected 2026-12-08 in v3.0.1: an earlier version of this ADR carried an unsourced attribution, now replaced with the two sourced facts above.)
+Instruction files are live agent config. Since Claude Code 2.1.277 (2026-09-18), [Claude Code reads `AGENTS.md`](https://claude.com/changelog/claude-code-reads-agents-md) when a project has no `CLAUDE.md` (`CLAUDE.md` still wins if both exist): Anthropic embracing the open format the [Agentic AI Foundation](https://aaif.io/projects/agents-md) governs under the Linux Foundation. So the skill reads both `CLAUDE.md` and `AGENTS.md`. (Context corrected 2026-12-08 in v3.0.1: an earlier version of this ADR carried an unsourced attribution, now replaced with the two sourced facts above.)
 
 The implication for an agent skill that runs inside someone else's repo: the host project's `CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, `GEMINI.md`, or equivalent can absorb, dilute, or override the skill's discipline. If the standard's five rules don't survive contact with a real `CLAUDE.md`, the standard is theatre.
 

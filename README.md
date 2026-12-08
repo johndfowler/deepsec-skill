@@ -2,7 +2,7 @@
 
 **Defensive OpSec Operating Standard for agentic security review**, an MIT-licensed [agent skill](https://agentskills.io) that puts AI coding agents into a defensive-operator posture before they run Vercel's [`deepsec`](https://github.com/vercel-labs/deepsec) vulnerability scanner.
 
-Site: **https://www.deepsec-skill.dev** · Skill: [`skills/deepsec/SKILL.md`](skills/deepsec/SKILL.md) · Standard: [`public/standard.md`](public/standard.md) · [Changelog](CHANGELOG.md)
+Site: **https://www.deepsec-skill.dev** · Skill: [`skills/deepsec-opsec/SKILL.md`](skills/deepsec-opsec/SKILL.md) · Standard: [`public/standard.md`](public/standard.md) · [Changelog](CHANGELOG.md)
 
 ## Install
 
@@ -26,7 +26,7 @@ Tested against **deepsec 2.3.16**. When flags differ, the skill defers to the do
 
 | Path | What |
 |---|---|
-| `skills/deepsec/` | The skill: `SKILL.md` plus `references/` |
+| `skills/deepsec-opsec/` | The skill (`deepsec-opsec`): `SKILL.md` plus `references/` |
 | `public/` | Static site source (standard, specimens, ADRs, audits, references index) |
 | `scripts/build.sh` | Assembles `dist/` for Vercel (`vercel.json`) |
 

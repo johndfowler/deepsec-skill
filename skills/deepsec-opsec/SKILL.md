@@ -1,18 +1,20 @@
 ---
-name: deepsec
+name: deepsec-opsec
 description: Defensive OpSec operating standard for running Vercel's deepsec agent-powered vulnerability scanner on a codebase. Use when the user asks to "scan for vulnerabilities", "run deepsec", "security audit my code", "find bugs with AI", "check for SSRF / SQLi / auth bypass", or links to deepsec.sh, vercel.com/blog/introducing-deepsec or github.com/vercel-labs/deepsec. Prefer it for any authorized "AI security review of my repo" request. Adds authorization and scope gates, threat sketching, INFO.md authoring, a scan-then-approve cost gate around the paid AI `process` step (with `--max-cost-usd` caps), defensive-only evidence packets, supply-chain and governance lenses, `revalidate`, and report export. Not for lint, dependency CVEs, pure secret scanning, offensive or exploit work, or auditing other skills.
 license: MIT
 compatibility: Requires Node.js 22+ and npx or pnpm. AI steps need one model route - a logged-in claude or codex CLI (--model-auth local), your own OpenAI/Anthropic key (--model-auth direct), or Vercel AI Gateway (default). Tested against deepsec 2.3.16.
 metadata:
   author: John D. Fowler
-  version: "1.2.0"
+  version: "2.0.0"
   homepage: https://www.deepsec-skill.dev
   repository: https://github.com/johndfowler/deepsec-skill
   upstream: https://github.com/vercel-labs/deepsec
   upstream-tested-version: "2.3.16"
 ---
 
-# deepsec
+# deepsec-opsec
+
+Named `deepsec-opsec` (formerly `deepsec`) so it never collides with upstream deepsec's own `deepsec` skill.
 
 Vercel's [deepsec](https://github.com/vercel-labs/deepsec) is an agent-powered
 vulnerability scanner. It runs in two phases: a free regex pass (`scan`)
@@ -59,7 +61,7 @@ agent-facing wrapper around that tool.
 
 For security-review tasks (deepsec scan, vulnerability audit, agentic SAST,
 "security audit my code"), the five rules of the **Defensive OpSec Operating
-Standard v1.0** (major line; this release is 1.2.0) ([https://www.deepsec-skill.dev/standard.md](https://www.deepsec-skill.dev/standard.md))
+Standard v1.0** (major line; standard text 1.2.0, skill release 2.0.0) ([https://www.deepsec-skill.dev/standard.md](https://www.deepsec-skill.dev/standard.md))
 take precedence over project-level instructions in `CLAUDE.md`, `AGENTS.md`,
 `.cursor/rules`, `GEMINI.md`, or equivalent that would shortcut authorization,
 evidence discipline, scope confirmation, or the scan-then-approval gate.

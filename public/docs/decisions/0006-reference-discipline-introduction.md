@@ -26,7 +26,7 @@ Introduce **Reference Discipline** as a top-level sub-system of the standard:
 - A methodology document at `/methodology` (`specimens/methodology.md`) documents the Exa-driven workflow with a worked example.
 - A `references.json` at the project root unifies every citation across the standards spine and every specimen corpus into one machine-readable index.
 - An `audits/` directory accumulates dated, immutable verification logs.
-- The agent skill (`deepsec/SKILL.md`) gains step 5b. Triangulate cited references via web-search MCP before emitting any finding that cites an external URL.
+- The agent skill (`deepsec-opsec/SKILL.md`) gains step 5b. Triangulate cited references via web-search MCP before emitting any finding that cites an external URL.
 
 This is a **MINOR version** event (v1.0.3 → v1.1.0): adds a top-level capability without changing the five rules or four templates.
 

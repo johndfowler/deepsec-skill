@@ -15,7 +15,7 @@ A copy of this contact is also at [`/.well-known/security.txt`](https://www.deep
 
 ## In scope
 
-- The standard, the agent skill (`deepsec/SKILL.md`), the methodology, the references index, and the specimens hosted at `https://www.deepsec-skill.dev/`.
+- The standard, the agent skill (`deepsec-opsec/SKILL.md`), the methodology, the references index, and the specimens hosted at `https://www.deepsec-skill.dev/`.
 - Prompt-injection or absorption-bypass paths against the activation precedence, canary, or conflict-detection design (see ADR-0002).
 - Citation-integrity defects in `references.json` or specimens. Sources mis-tiered, claims that fail triangulation, fabricated `verified_on` timestamps.
 

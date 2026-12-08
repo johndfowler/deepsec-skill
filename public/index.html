@@ -85,7 +85,7 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "SecurityApplication",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "2.0.1",
+      "softwareVersion": "3.0.0",
       "license": "https://spdx.org/licenses/MIT.html",
       "codeRepository": "https://github.com/johndfowler/deepsec-skill",
       "programmingLanguage": "Markdown",
@@ -295,6 +295,7 @@
   pre.template { background: #0f1216; border: 1px solid #1d2533; }
   @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } body { padding: 2.5rem 1rem; } }
 </style>
+<script defer src="/js/webmcp-loader.js"></script>
 </head>
 <body>
 <a href="#content" class="skip-link">Skip to content</a>
@@ -303,7 +304,7 @@
   <header>
     <h1 itemprop="name">The Defensive OpSec Operating Standard <span class="sr">for Agentic Security Review</span></h1>
     <p class="tag" itemprop="description">A short, citable operating standard for AI coding agents that perform security review. Tool-agnostic in principle; first vehicle is <a href="https://github.com/vercel-labs/deepsec" rel="external">Vercel's <code>deepsec</code></a> via the <a href="https://github.com/johndfowler/deepsec-skill" rel="external">deepsec-skill</a>. Five rules, four templates, one standards spine. All MIT-licensed and deep-linkable.</p>
-    <p class="muted">Standard v1.2.0 · Skill v2.0.1 (<code>deepsec-opsec</code>) · Updated 2026-12-08 for deepsec 2.3.16 · Plain-markdown source at <a href="/standard.md">/standard.md</a> (CORS open).</p>
+    <p class="muted">Standard v1.2.0 · Skill v3.0.0 (<code>deepsec-opsec</code>) · Updated 2026-12-08 for deepsec 2.3.16 · Plain-markdown source at <a href="/standard.md">/standard.md</a> (CORS open).</p>
   </header>
 
   <section aria-labelledby="install-h">
@@ -324,7 +325,7 @@
     </div>
     <div class="rule">
       <h3><code>deepsec-skill</code></h3>
-      <p>The wrapper skill in this repo, installed under the skill name <code>deepsec-opsec</code>. Current version: <strong>v2.0.1</strong> (tested against deepsec 2.3.16). It does not replace or fork the scanner. It teaches agents how to use the upstream tool with authorization gates, threat-sketching, cost control, defensive-evidence rules, and a release-gate workflow.</p>
+      <p>The wrapper skill in this repo, installed under the skill name <code>deepsec-opsec</code>. Current version: <strong>v3.0.0</strong> (tested against deepsec 2.3.16). It does not replace or fork the scanner. It teaches agents how to use the upstream tool with authorization gates, threat-sketching, cost control, defensive-evidence rules, and a release-gate workflow.</p>
     </div>
     <div class="rule">
       <h3>The standard and site</h3>
@@ -566,6 +567,7 @@ security-scan tasks.</code></pre>
   <section aria-labelledby="changelog-h">
     <h2 id="changelog-h">What's new</h2>
     <ul class="changelog">
+      <li><time datetime="2026-12-08">2026-12-08</time> <strong>v3.0.0. Agent tools and a sharper workflow.</strong> Fixed the paid-step cap: deepsec 2.3.16's <code>process</code> and <code>revalidate</code> reject <code>--max-cost-usd</code>, so the skill now caps with <code>setup --through process --max-cost-usd</code> and bounds runs with <code>--limit</code>, checked against <code>--help</code> by a test. New: gate checklists, a verified 2.3.16 flag matrix, triage and revalidate by severity, working next to Vercel Security Review, OIDC-first CI. The scan gate, finding packet and rules are deterministic tools on an MCP server at <code>mcp.deepsec-skill.dev</code> that also serves the skill with <code>sha256</code> digests, and WebMCP tools in every page. <a href="/agents">Agent tools</a> · <a href="/CHANGELOG.md">changelog</a>.</li>
       <li><time datetime="2026-12-08">2026-12-08</time> <strong>v2.0.1. Site accuracy fixes.</strong> Corrected the X handle to @johndfowler, labelled the Agentic Stack map an archived snapshot (2026-07-07), aligned page dates with structured data, linked or removed unsourced figures, and replaced a dead stablecoin source. Skill behaviour unchanged.</li>
       <li><time datetime="2026-12-08">2026-12-08</time> <strong>v2.0.0. Skill renamed to <code>deepsec-opsec</code>.</strong> The skill was named <code>deepsec</code>, the same name upstream deepsec uses for its own skill. The install command is unchanged; invoke the skill as <code>deepsec-opsec</code> from now on. The standard and its five rules are unchanged at v1.2.0. <a href="/CHANGELOG.md">Changelog</a>.</li>
       <li><time datetime="2026-12-08">2026-12-08</time> <strong>v1.2.0. Aligned with deepsec 2.3.16.</strong> Gated init (<code>--through coverage</code>) so agents never start paid AI review by accident, <code>--max-cost-usd</code> caps and exit codes 2/3, <code>--model-auth local|direct|gateway</code>, current models, <code>sandbox</code>, upstream&#39;s new <code>.gitignore</code> policy, spec-clean SKILL.md frontmatter with detail split into <code>references/</code>, a working security contact, and the source repo restored at <a href="https://github.com/johndfowler/deepsec-skill" rel="external">github.com/johndfowler/deepsec-skill</a>. <a href="/CHANGELOG.md">Changelog</a>.</li>
@@ -591,6 +593,7 @@ security-scan tasks.</code></pre>
   <nav class="grid" aria-label="Resources">
     <a href="/agentic-stack" rel="alternate"><strong>Agentic Stack map -></strong><span>Archived snapshot (2026-07-07): crosswalk from Vercel Agent, AI Gateway, Sandbox, VCR, Workflows, eve, Better Auth, and deepsec to release gates</span></a>
     <a href="/blog/use-vercel-stack-to-test-deepsec-before-you-ship" rel="alternate"><strong>blog: Vercel Stack + deepsec -></strong><span>Pre-ship release gate: build once, scan exact change, deploy same artifact</span></a>
+    <a href="/agents" rel="alternate"><strong>Agent tools →</strong><span>Scan gate, finding packet and rules over MCP and WebMCP; the skill over MCP with sha256 digests</span></a>
     <a href="/standard.md" rel="alternate"><strong>standard.md →</strong><span>The full operating standard, plain markdown, CORS open</span></a>
     <a href="/SKILL.md" rel="alternate"><strong>SKILL.md →</strong><span>The agent skill, plain markdown, CORS open</span></a>
     <a href="/methodology" rel="alternate"><strong>methodology →</strong><span>Exa-driven reference discipline, the unifier</span></a>

@@ -1,6 +1,37 @@
 # Changelog
 
-Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Semver: MAJOR rewrites the five rules or breaks how the skill is invoked (its name), MINOR adds a top-level capability, PATCH refines. From 2.0.0 the skill and the standard carry separate version numbers; the standard stays on the v1 rules line.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Semver: MAJOR rewrites the five rules, breaks how the skill is invoked (its name), or changes the commands it instructs incompatibly; MINOR adds a top-level capability, PATCH refines. From 2.0.0 the skill and the standard carry separate version numbers; the standard stays on the v1 rules line.
+
+## [3.0.0] - 2026-12-08
+Major: the commands the skill tells agents to run for the paid step changed (the old ones fail on deepsec 2.3.16), and the project now ships executable tooling next to the skill. The five rules, the four templates, the standard text (v1.2.0) and the activation canary are unchanged.
+
+### What's new since the July release (1.1.8)
+- deepsec 2.x workflow (1.2.0): gated `init --through coverage`, model routes (`--model-auth local|direct|gateway`), current default models, upstream `.gitignore` policy, spec-clean frontmatter, `references/` split.
+- Skill renamed `deepsec-opsec` (2.0.0) so it no longer collides with upstream's own `deepsec` skill.
+- Verified cost caps, gate checklists, Security Review interop, MCP and WebMCP tools (this release, below).
+
+### Changed (breaking)
+- **Cost caps.** deepsec 2.3.16's `process` and `revalidate` reject `--max-cost-usd` (`error: unknown option '--max-cost-usd'`); only `init` and `setup` take `--max-cost-usd`/`--max-duration`. The skill now caps the paid step with `pnpm deepsec setup --through process --max-cost-usd <n> --max-duration 2h`, bounds direct runs with `--limit <n>`, and lists the error under Common gotchas. Earlier releases told agents to run `process --max-cost-usd 50`, which fails.
+- **Semver note** widened: a MAJOR release also covers incompatible changes to the commands the skill instructs.
+
+### Added (skill)
+- `references/cli-2.3.16.md`: per-command flag matrix captured from `deepsec@2.3.16 --help` (caps, `--limit`, severity filters, direct-mode exit code).
+- `references/checklists.md`: tick-lists for the authorization/threat-sketch gate, the scan gate, each finding, the supply-chain lens, and closeout.
+- `references/vercel-security-review.md`: working next to Vercel Security Review (public beta 2026-11-02, Deep Scans 2026-12-01): approval before paid scans, pulling `vercel security vulnerabilities` into the finding packet, keeping team policies and `INFO.md` in step.
+- `references/mcp-tools.md`: the MCP and WebMCP helpers.
+- Triage step with `--severity` and `--limit`; `revalidate --min-severity HIGH --limit`; `LOW` severity noted (export/metrics); `export --min-severity`.
+- Vercel pre-ship mode: `vercel doctor --json` first, OIDC token exchange instead of long-lived tokens in CI (2026-12-04), `vercel help search` for commands (2026-11-19).
+- Supply-chain checklist covers Vercel's malicious-npm blocking (2026-11-02) and token revocation (2026-11-04) without relying on them.
+- Tests (`mcp/test/`): `agentskills validate`-equivalent frontmatter checks, SKILL.md under 500 lines, every relative link resolves, and **every `deepsec <command> --flag` in the skill exists in 2.3.16's `--help`**.
+
+### Added (tools and site)
+- MCP server at `https://mcp.deepsec-skill.dev/mcp` (source `mcp/`, eve 1.10.0, Node 26): `scan_gate`, `finding_packet`, `opsec_rules`, deterministic and read-only with strict Zod inputs. No model turns (`agent: false`), no sign-in, nothing stored, 60 requests a minute per IP. Server card at `/mcp/server-card`; `/.well-known/ai-catalog.json` on the site.
+- The skill served over MCP (`skills: true`, MCP Skills extension SEP-2640): `skill://deepsec-opsec/...` byte for byte, with per-file `sha256` digests.
+- WebMCP: every page registers `deepsec_scan_gate`, `deepsec_finding_packet`, `deepsec_opsec_rules` with `document.modelContext` where supported; other browsers fetch only a small loader. Tested in Chromium with the AI SDK's `Experimental_WebMCPTransport`.
+- `/agents` page; `llms.txt` section; sitemap entry; `/docs/vercel-announcements-2026-10-27-to-2026-12-08.md`, every Vercel announcement in that window with used / not used and why.
+
+### Changed
+- Reference triangulation detail (step 5b) moved to `references/standards-anchors.md`.
 
 ## [2.0.1] - 2026-12-08
 Site accuracy patch. Skill behaviour, the five rules, templates, standard text (v1.2.0) and the activation canary are unchanged.

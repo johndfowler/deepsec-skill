@@ -8,7 +8,7 @@ A repeatable playbook for building, cross-referencing, and maintaining the citat
 - Equivalents accepted: Brave Search, Tavily, Perplexity, direct WebFetch chains, or any web-search MCP that supports keyword + neural retrieval and returns canonical URLs
 - Output schema: `references.json` at the project root
 
-This document is the **canon** for how citations are produced and verified across the toolkit. Every claim that appears in `standard.md`, `deepsec/SKILL.md`, or any `specimens/*.md` traces back to an entry in `references.json` whose `verified_via` / `verified_on` fields were set per the rules below.
+This document is the **canon** for how citations are produced and verified across the toolkit. Every claim that appears in `standard.md`, `deepsec-opsec/SKILL.md`, or any `specimens/*.md` traces back to an entry in `references.json` whose `verified_via` / `verified_on` fields were set per the rules below.
 
 ---
 

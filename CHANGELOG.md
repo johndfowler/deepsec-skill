@@ -1,6 +1,13 @@
 # Changelog
 
-Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Semver: MAJOR rewrites the five rules, MINOR adds a top-level capability, PATCH refines.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Semver: MAJOR rewrites the five rules or breaks how the skill is invoked (its name), MINOR adds a top-level capability, PATCH refines. From 2.0.0 the skill and the standard carry separate version numbers; the standard stays on the v1 rules line.
+
+## [2.0.0] - 2026-12-08
+Breaking: the skill's name changed. The five rules, four templates, the standard text (v1.2.0) and the activation canary are unchanged.
+- **Changed** the skill is renamed from `deepsec` to `deepsec-opsec`, so it no longer collides with the skill upstream deepsec ships under the name `deepsec`. Anything that invokes the skill by name must use `deepsec-opsec`. The repo, `npx skills add johndfowler/deepsec-skill`, and `https://www.deepsec-skill.dev/SKILL.md` are unchanged.
+- **Changed** the skill directory moved from `skills/deepsec/` to `skills/deepsec-opsec/`, because the Agent Skills spec requires `name` to match its directory. The site copy moved from `/deepsec/` to `/deepsec-opsec/`, and `/deepsec/*` now redirects (308) there.
+- **Changed** site copy, JSON-LD (`softwareVersion` 2.0.0, `alternateName`), `llms.txt`, README, SECURITY.md and file-path references updated for the new name.
+- **Changed** semver note: the skill and the standard now version separately.
 
 ## [1.2.0] - 2026-12-08
 Aligned with upstream deepsec 2.3.16 (npm, 2026-11-19). The five rules and four templates are unchanged. The activation canary stays on the v1.0 major line.

@@ -97,7 +97,7 @@ The threat sketch is the lens. Sources cited below trace to entries in [`referen
 - **G1.** No cryptographic signing of `SKILL.md`. An adopter cannot verify the file they install matches the file the maintainer published, beyond GitHub's transport security. Sigstore / Cosign integration is on the v2.0 roadmap (already in the standards spine, but not yet applied to this project's own publishing chain).
 - **G2.** No automated CI for `verified_on` cadence. The 90-day floor is currently author-maintained; v2.0 should ship a GitHub Action that walks `references.json`, HEAD-checks every entry, and flags stale ones.
 - **G3.** No cross-signed audit logs. The audit logs are the canonical record but are themselves only protected by git-commit signatures (which are not enforced). A maintainer-malicious or maintainer-compromised attacker could rewrite history.
-- **G4.** CLAUDE.md absorption detection is heuristic. The conflict-detection rule in `deepsec/SKILL.md` looks for shortcut phrases like *"skip authorization"* or *"don't ask questions"* — a sufficiently subtle override would not be caught.
+- **G4.** CLAUDE.md absorption detection is heuristic. The conflict-detection rule in `deepsec-opsec/SKILL.md` looks for shortcut phrases like *"skip authorization"* or *"don't ask questions"* — a sufficiently subtle override would not be caught.
 - **G5.** No name-confusion detection at install time. `npx skills add` does not currently warn on visually similar package names. AST01 attacks succeed against this layer.
 - **G6.** Standards-spine 90-day floor is a documentation rule, not a runtime gate. Adopter agents that cite spine URLs at runtime have no enforcement preventing them from emitting a citation older than 90 days.
 - **G7.** Vercel build chain has no provenance attestation (SLSA Build Track L3+ would attest the build environment, but the project does not currently produce signed provenance).
@@ -166,7 +166,7 @@ preconditions:
     /standard/claude-md-snippet.md into the host CLAUDE.md
   - adopter agent does not have a separate gate that requires the canary
 observable_facts:
-  - deepsec/SKILL.md activation precedence section (per ADR-0002) requires
+  - deepsec-opsec/SKILL.md activation precedence section (per ADR-0002) requires
     the canary line "Applying Defensive OpSec Operating Standard v1.1.5..."
     before any tool call
   - adversarial CLAUDE.md absorption test was prescribed in the v1.1.0

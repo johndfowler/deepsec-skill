@@ -85,7 +85,7 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "SecurityApplication",
       "operatingSystem": "macOS, Linux, Windows",
-      "softwareVersion": "3.0.1",
+      "softwareVersion": "3.1.0",
       "license": "https://spdx.org/licenses/MIT.html",
       "codeRepository": "https://github.com/johndfowler/deepsec-skill",
       "programmingLanguage": "Markdown",
@@ -304,7 +304,7 @@
   <header>
     <h1 itemprop="name">The Defensive OpSec Operating Standard <span class="sr">for Agentic Security Review</span></h1>
     <p class="tag" itemprop="description">A short, citable operating standard for AI coding agents that perform security review. Tool-agnostic in principle; first vehicle is <a href="https://github.com/vercel-labs/deepsec" rel="external">Vercel's <code>deepsec</code></a> via the <a href="https://github.com/johndfowler/deepsec-skill" rel="external">deepsec-skill</a>. Five rules, four templates, one standards spine. All MIT-licensed and deep-linkable.</p>
-    <p class="muted">Standard v1.2.0 · Skill v3.0.1 (<code>deepsec-opsec</code>) · Updated 2026-12-08 for deepsec 2.3.16 · Plain-markdown source at <a href="/standard.md">/standard.md</a> (CORS open).</p>
+    <p class="muted">Standard v1.2.0 · Skill v3.1.0 (<code>deepsec-opsec</code>) · Updated 2026-12-08 for deepsec 2.3.16 · Plain-markdown source at <a href="/standard.md">/standard.md</a> (CORS open).</p>
   </header>
 
   <section aria-labelledby="install-h">
@@ -325,7 +325,7 @@
     </div>
     <div class="rule">
       <h3><code>deepsec-skill</code></h3>
-      <p>The wrapper skill in this repo, installed under the skill name <code>deepsec-opsec</code>. Current version: <strong>v3.0.1</strong> (tested against deepsec 2.3.16). It does not replace or fork the scanner. It teaches agents how to use the upstream tool with authorization gates, threat-sketching, cost control, defensive-evidence rules, and a release-gate workflow.</p>
+      <p>The wrapper skill in this repo, installed under the skill name <code>deepsec-opsec</code>. Current version: <strong>v3.1.0</strong> (tested against deepsec 2.3.16). It does not replace or fork the scanner. It teaches agents how to use the upstream tool with authorization gates, threat-sketching, cost control, defensive-evidence rules, and a release-gate workflow.</p>
     </div>
     <div class="rule">
       <h3>The standard and site</h3>
@@ -568,6 +568,7 @@ security-scan tasks.</code></pre>
   <section aria-labelledby="changelog-h">
     <h2 id="changelog-h">What's new</h2>
     <ul class="changelog">
+      <li><time datetime="2026-12-08">2026-12-08</time> <strong>v3.1.0. Gating fx with deepsec-opsec.</strong> New reference: run the <a href="https://fx.sh" rel="external">fx</a> coding agent behind <a href="https://github.com/johndfowler/burgee" rel="external">burgee</a>, a permission gate that checks each action before it runs, so deepsec's free commands go ahead and every paid step waits for your yes. <a href="/references/burgee.md">Read the reference</a> · <a href="/CHANGELOG.md">changelog</a>.</li>
       <li><time datetime="2026-12-08">2026-12-08</time> <strong>v3.0.1. <code>AGENTS.md</code> in scope.</strong> Agent instruction files (<code>CLAUDE.md</code>, <code>CLAUDE.local.md</code>, <code>AGENTS.md</code>, <code>.claude/AGENTS.md</code>) are live agent config, so the skill reads all of them and notes which one governs the agent. Replaced an unsourced attribution with two sourced facts. <a href="/CHANGELOG.md">Changelog</a>.</li>
       <li><time datetime="2026-12-08">2026-12-08</time> <strong>v3.0.0. Agent tools and a sharper workflow.</strong> Fixed the paid-step cap: deepsec 2.3.16's <code>process</code> and <code>revalidate</code> reject <code>--max-cost-usd</code>, so the skill now caps with <code>setup --through process --max-cost-usd</code> and bounds runs with <code>--limit</code>, checked against <code>--help</code> by a test. New: gate checklists, a verified 2.3.16 flag matrix, triage and revalidate by severity, working next to Vercel Security Review, OIDC-first CI. The scan gate, finding packet and rules are deterministic tools on an MCP server at <code>mcp.deepsec-skill.dev</code> that also serves the skill with <code>sha256</code> digests, and WebMCP tools in every page. <a href="/agents">Agent tools</a> · <a href="/CHANGELOG.md">changelog</a>.</li>
       <li><time datetime="2026-12-08">2026-12-08</time> <strong>v2.0.1. Site accuracy fixes.</strong> Corrected the X handle to @johndfowler, labelled the Agentic Stack map an archived snapshot (2026-07-07), aligned page dates with structured data, linked or removed unsourced figures, and replaced a dead stablecoin source. Skill behaviour unchanged.</li>

@@ -19,7 +19,8 @@ const channel = mcpChannel({
 /* eve fills serverInfo.version with its own package version, not this server's. Rewrite it to the
    server's version (the one the server card states) so initialize and the card always agree.
    Only JSON / SSE replies are touched; replies are finite (stateless, tools-only, no long streams). */
-const SERVER_INFO_VERSION = /("serverInfo"\s*:\s*\{[^{}]*?"version"\s*:\s*")[^"]*(")/g;
+/* Matches initialize's "serverInfo" and server/discover's "_meta"."io.modelcontextprotocol/serverInfo" (2026-07-28). */
+const SERVER_INFO_VERSION = /("(?:io\.modelcontextprotocol\/)?serverInfo"\s*:\s*\{[^{}]*?"version"\s*:\s*")[^"]*(")/g;
 async function withServerVersion(res: Response): Promise<Response> {
   const type = res.headers.get("content-type") ?? "";
   if (res.body === null || !(type.includes("application/json") || type.includes("text/event-stream"))) return res;

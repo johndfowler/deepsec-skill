@@ -2,6 +2,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Semver: MAJOR rewrites the five rules, breaks how the skill is invoked (its name), or changes the commands it instructs incompatibly; MINOR adds a top-level capability, PATCH refines. From 2.0.0 the skill and the standard carry separate version numbers; the standard stays on the v1 rules line.
 
+## [Unreleased]
+### Fixed (MCP server)
+- `server/discover` (MCP 2026-07-28) reported the framework's version (1.10.0) in `_meta."io.modelcontextprotocol/serverInfo"` instead of the server's. It now reports the same version as `initialize` and the server card. `test/mcp-e2e.mjs` checks both handshakes.
+
 ## [3.1.0] - 2026-12-08
 Minor: a new reference. The five rules, templates, standard text (v1.2.0), canary and MCP tool contracts are unchanged.
 

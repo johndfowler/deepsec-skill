@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.deepsec-skill.dev/references.schema.json",
+  "title": "Defensive OpSec Operating Standard reference index",
+  "description": "Machine-validatable schema for `references.json` — the unified reference index that supports the standard, the agent skill, every specimen, and every audit log. Schema is the canonical companion to /methodology and ADR-0006. Tool-agnostic per ADR-0004.",
+
+  "type": "array",
+  "items": { "$ref": "#/$defs/Reference" },
+
+  "$defs": {
+    "Reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "tier", "region", "url", "title", "verified_via", "verified_on", "archive_url"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$",
+          "minLength": 3,
+          "maxLength": 80,
+          "description": "Stable hyphen-slug, lowercase. Short enough to cite inline (`ref:genius-act-bill`), specific enough to disambiguate. Once issued, never reassigned."
+        },
+        "tier": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Source classification (canon, ADR-0005). 1=primary regulator/legislator/official register/central-banker speech on official channel. 2=issuer official disclosure (S-1, transparency page, attestation PDF). 3=standards body or IGO working paper (NIST, OWASP, FSB, IMF, BIS). 4=major journalism or legal commentary. 5=specialist or regional press. Load-bearing claims must triangulate to ≥ 2 independent Tier-1/2/3 sources."
+        },
+        "region": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 10,
+          "description": "ISO-3166 alpha-2 country code, or `EU`, or `Global`. Used for coverage-balance audits across multi-jurisdictional corpora.",
+          "examples": ["US", "EU", "UK", "HK", "JP", "SG", "KR", "India", "UAE", "NG", "LATAM", "Africa", "Global"]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "Canonical URL. If the source has both a landing page and a PDF, prefer the landing page; PDF goes in `archive_url`."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500,
+          "description": "Human-readable title as it appears at the URL. Update if the source title changes."
+        },
+        "verified_via": {
+          "type": ["string", "null"],
+          "description": "How the URL was last verified. `\"exa\"` is the recommended primitive (web-search MCP confirmation). `\"head\"` is direct HTTP HEAD liveness check (cheap fallback). `\"manual\"` is content-confirmation when the URL blocks scrapers (e.g., SEC anti-bot 403). Other slugs accepted for equivalent tools (`\"brave\"`, `\"tavily\"`, `\"perplexity\"`). `null` means the entry exists but has not yet been verified — backfill candidate. Schema is open per ADR-0004 (tool-agnostic).",
+          "examples": ["exa", "head", "manual", "brave", "tavily", null]
+        },
+        "verified_on": {
+          "type": ["string", "null"],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "ISO 8601 date (YYYY-MM-DD) the URL was last confirmed to load and match the cited claim. `null` if not yet verified. Per the cadence rule (methodology.md), anything > 90 days old is stale and should re-verify before next cite."
+        },
+        "archive_url": {
+          "type": ["string", "null"],
+          "format": "uri",
+          "description": "Optional archive.org / archive.today / Wayback snapshot. Recommended for Tier-1 / Tier-2 sources that may move. `null` when no archive snapshot exists."
+        }
+      },
+      "allOf": [
+        {
+          "description": "verified_via and verified_on must both be set or both null. A verified_on without verified_via leaves the verification method unaccountable; a verified_via without verified_on leaves the freshness unaccountable. The discipline rejects both partial-verification states.",
+          "if": { "properties": { "verified_via": { "type": "null" } }, "required": ["verified_via"] },
+          "then": { "properties": { "verified_on": { "type": "null" } }, "required": ["verified_on"] }
+        },
+        {
+          "if": { "properties": { "verified_on": { "type": "null" } }, "required": ["verified_on"] },
+          "then": { "properties": { "verified_via": { "type": "null" } }, "required": ["verified_via"] }
+        }
+      ],
+      "examples": [
+        {
+          "id": "genius-act-bill",
+          "tier": 1,
+          "region": "US",
+          "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1582",
+          "title": "S.1582 GENIUS Act bill text and status (became Public Law 119-27 on 2025-07-18)",
+          "verified_via": "exa",
+          "verified_on": "2026-05-07",
+          "archive_url": null
+        },
+        {
+          "id": "blockchain-council-sbi-startale",
+          "tier": 5,
+          "region": "JP",
+          "url": "https://www.blockchain-council.org/cryptocurrency/japans-sbi-startale-yen-stablecoin/",
+          "title": "Blockchain Council — Japan's SBI and Startale Plan Regulated Yen Stablecoin in 2026",
+          "verified_via": null,
+          "verified_on": null,
+          "archive_url": null
+        }
+      ]
+    }
+  }
+}

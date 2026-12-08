@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test deepsec with the Vercel Stack before you ship</title>
+<meta name="description" content="Build once, scan the exact change, validate findings, and deploy the same artifact with Vercel CLI, AI Gateway, Sandbox, Preview Deployments, and Deployment Checks.">
+<meta name="author" content="John D. Fowler">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.deepsec-skill.dev/blog/use-vercel-stack-to-test-deepsec-before-you-ship">
+<link rel="alternate" type="text/markdown" href="/blog/use-vercel-stack-to-test-deepsec-before-you-ship.md" title="Markdown source">
+<link rel="icon" href="/favicon.svg?v=20260707-black" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/og-image.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="deepsec-skill.dev">
+<meta property="og:title" content="Use the Vercel Stack to test deepsec before you ship">
+<meta property="og:description" content="Build once, scan the exact change, validate findings, and deploy the same artifact with Vercel CLI, AI Gateway, Sandbox, Preview Deployments, and Deployment Checks.">
+<meta property="og:url" content="https://www.deepsec-skill.dev/blog/use-vercel-stack-to-test-deepsec-before-you-ship">
+<meta property="og:image" content="https://www.deepsec-skill.dev/blog/assets/ship-nyc-resend-conversation.png">
+<meta property="og:image:alt" content="A Ship NYC hallway conversation at the Resend booth.">
+<meta property="article:published_time" content="2026-07-07T00:00:00Z">
+<meta property="article:modified_time" content="2026-07-07T00:00:00Z">
+<meta property="article:author" content="https://github.com/johndfowler">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Use the Vercel Stack to test deepsec before you ship">
+<meta name="twitter:description" content="Build once, scan the exact change, validate findings, and deploy the same artifact with Vercel CLI, AI Gateway, Sandbox, Preview Deployments, and Deployment Checks.">
+<meta name="twitter:image" content="https://www.deepsec-skill.dev/blog/assets/ship-nyc-resend-conversation.png">
+<meta name="twitter:creator" content="@jdfowler0x">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Use the Vercel Stack to test deepsec before you ship",
+  "description": "Build once, scan the exact change, validate findings, and deploy the same artifact with Vercel CLI, AI Gateway, Sandbox, Preview Deployments, and Deployment Checks.",
+  "url": "https://www.deepsec-skill.dev/blog/use-vercel-stack-to-test-deepsec-before-you-ship",
+  "datePublished": "2026-07-07",
+  "dateModified": "2026-12-08",
+  "author": {
+    "@type": "Person",
+    "name": "John D. Fowler",
+    "url": "https://github.com/johndfowler"
+  },
+  "image": "https://www.deepsec-skill.dev/blog/assets/ship-nyc-resend-conversation.png",
+  "mainEntityOfPage": "https://www.deepsec-skill.dev/blog/use-vercel-stack-to-test-deepsec-before-you-ship",
+  "about": [
+    "deepsec",
+    "Vercel",
+    "AI security",
+    "pre-ship security review"
+  ]
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0a0a0a; color: #ededed; padding: 4rem 1.5rem; }
+  main { max-width: 780px; margin: 0 auto; }
+  article { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; margin: 0 0 1rem; letter-spacing: -.02em; }
+  h2 { margin-top: 3rem; font-size: 1.45rem; letter-spacing: -.01em; }
+  h3 { margin-top: 2rem; font-size: 1.1rem; }
+  p { margin: 0 0 1.1rem; }
+  a { color: #4ea1ff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  code { font: .92em ui-monospace, "SF Mono", Consolas, monospace; color: #ededed; background: #1a1a1a; padding: .12rem .35rem; border-radius: 4px; }
+  pre { background: #11151c; border: 1px solid #1d2533; border-radius: 8px; padding: 1rem 1.1rem; overflow-x: auto; margin: 1rem 0 1.4rem; }
+  pre code { background: transparent; padding: 0; border-radius: 0; font-size: 14px; line-height: 1.5; }
+  ul, ol { padding-left: 1.35rem; margin: 0 0 1.25rem; }
+  li { margin: .35rem 0; }
+  figure { margin: 2rem 0; }
+  img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #262626; }
+  figcaption, .meta, .back { color: #a3a3a3; font-size: .92rem; }
+  .summary { color: #cfcfcf; font-size: 1.1rem; margin-bottom: 1.5rem; }
+  .anchor { color: #4a4a4a; font-size: .75em; text-decoration: none; opacity: 0; }
+  h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
+  header { margin-bottom: 2rem; }
+  footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid #262626; }
+  .skip-link { position: absolute; left: -9999px; top: 0; padding: .75rem 1rem; background: #161616; color: #ededed; border: 1px solid #4ea1ff; border-radius: 6px; text-decoration: none; z-index: 100; }
+  .skip-link:focus { left: 1rem; top: 1rem; }
+  @media (max-width: 600px) { body { padding: 2.5rem 1rem; } }
+</style>
+</head>
+<body>
+<a href="#content" class="skip-link">Skip to content</a>
+<main id="content">
+<article>
+<header>
+<p class="back"><a href="/">deepsec-skill.dev</a> / blog</p>
+<p class="meta"><time datetime="2026-07-07">2026-07-07</time></p>
+<p class="summary">Build once, scan the exact change, validate findings, and deploy the same artifact with Vercel CLI, AI Gateway, Sandbox, Preview Deployments, and Deployment Checks.</p>
+</header>
+<h1 id="use-the-vercel-stack-to-test-deepsec-before-you-ship">Use the Vercel Stack to test deepsec before you ship <a class="anchor" href="#use-the-vercel-stack-to-test-deepsec-before-you-ship" aria-label="Permalink">#</a></h1>
+<p>A useful <code>deepsec</code> release gate has one promise: build once, scan the exact change, validate findings, and deploy the same artifact. This post shows how to run that loop with Vercel CLI, AI Gateway, Vercel Sandbox, Preview Deployments, and Deployment Checks before code reaches production.</p>
+<p>I was in attendance at Vercel Ship NYC on June 30. The message was clear: the next serious software stack is not only build, deploy, and observe. It also gives agents structured work they can act on. The security implication is immediate: if agents can write and deploy software, they need a disciplined way to inspect it before it ships.</p>
+<p>That context got sharper on July 7, when Vercel announced it is acquiring Better Auth. Vercel framed the move around open-source auth and agent identity; Better Auth described the same arc from the maintainer side: keep auth open, framework-agnostic, and ready for secure, scoped, revocable access when agents act on behalf of users. That is not a side quest from security. It is the identity layer of the same pre-ship problem.</p>
+<p>That is where <code>deepsec</code> fits. Vercel open-sourced it as an agent-powered security harness for finding vulnerabilities in codebases. It runs on your infrastructure, can use your existing model subscriptions or Vercel AI Gateway, starts with a regex-only scan, then sends coding agents into the files worth investigating. It can revalidate findings, enrich them with ownership metadata, and export the result as work a human or coding agent can fix.</p>
+<p><code>deepsec-skill</code> is a wrapper around that scanner, not the scanner itself. The upstream tool is Vercel's <code>vercel-labs/deepsec</code>; this project adds the operating standard, prompt discipline, and release-gate pattern around it.</p>
+<p>The mistake is treating that as a one-off audit command.</p>
+<p>The better pattern is to wire <code>deepsec</code> into the same Vercel path your build already uses. Build the artifact, inspect the code and diff that produced it, fail the release on net-new validated security work, and deploy the already-built output only after the gate passes.</p>
+<h2 id="the-vercel-pieces">The Vercel pieces <a class="anchor" href="#the-vercel-pieces" aria-label="Permalink">#</a></h2>
+<p>You do not need a separate security platform to try the workflow. The useful pieces are already in the Vercel Stack:</p>
+<ul>
+<li><strong>Vercel CLI</strong> pulls project settings and environment variables, then runs the same build path locally or in CI with <code>vercel build</code>.</li>
+<li><strong>Build Output API / prebuilt deploys</strong> let you separate &quot;make the artifact&quot; from &quot;ship the artifact.&quot; <code>vercel deploy --prebuilt</code> can upload the <code>.vercel/output</code> directory after checks pass.</li>
+<li><strong>AI Gateway</strong> gives <code>deepsec</code> one authenticated model surface, either by API key or Vercel OIDC token, with usage and spend visibility.</li>
+<li><strong>Vercel Sandbox</strong> gives you isolated Linux microVMs for untrusted or generated work, useful when you do not want a security agent with shell access running directly on a developer laptop or shared CI runner.</li>
+<li><strong>Vercel Container Registry (VCR)</strong> gives each Vercel project an OCI image registry at <code>vcr.vercel.com</code> so teams can push, pull, tag, and reuse Docker images for Sandbox and Functions workflows.</li>
+<li><strong>Preview Deployments</strong> give each PR a real URL and real runtime shape before production.</li>
+<li><strong>Deployment Checks / GitHub checks</strong> can keep production promotion behind required checks.</li>
+</ul>
+<p>Those pieces produce a practical rule: do not let the agent inspect a fantasy version of your app. Let it inspect the branch, configuration, and build path you are about to ship.</p>
+<p>At Ship NYC, this was one of the bigger platform shifts: Vercel can now build, store, and run Docker images with Dockerfile support and VCR. For <code>deepsec</code>, that means the scanner runner itself can become a versioned release input instead of a one-off CI machine.</p>
+<p>For the live crosswalk from Vercel Agent, AI Gateway, Sandbox, VCR, Workflows, eve, Better Auth, and <code>deepsec</code> to this release-gate pattern, see the <a href="/agentic-stack">Vercel Agentic Stack operating map</a>. It is dated and source-backed so the site can stay current without pretending the platform is frozen.</p>
+<h2 id="gate-1-build-exactly-what-vercel-would-build">Gate 1: build exactly what Vercel would build <a class="anchor" href="#gate-1-build-exactly-what-vercel-would-build" aria-label="Permalink">#</a></h2>
+<p>Start with the Vercel CLI. In CI or locally:</p>
+<pre><code class="language-bash">vercel pull --yes --environment=preview
+vercel build --yes</code></pre>
+<p><code>vercel pull</code> brings down project settings and environment variables for the chosen environment. <code>vercel build</code> creates the build artifacts in <code>.vercel/output</code>, the same shape Vercel uses for deployment. This matters because security review should happen after the framework has resolved routes, server functions, middleware, environment-conditioned code paths, and build-time failures.</p>
+<p>For staging or custom environments:</p>
+<pre><code class="language-bash">vercel pull --yes --environment=preview
+vercel build --target=staging --yes</code></pre>
+<p>For a production-like rehearsal, you can build with production settings:</p>
+<pre><code class="language-bash">vercel pull --yes --environment=production
+vercel build --prod --yes</code></pre>
+<p>Do not deploy yet. The point is to prove the artifact can be built before you spend agent tokens or promote traffic.</p>
+<h2 id="gate-2-run-deepsec-on-the-change-not-the-whole-universe">Gate 2: run deepsec on the change, not the whole universe <a class="anchor" href="#gate-2-run-deepsec-on-the-change-not-the-whole-universe" aria-label="Permalink">#</a></h2>
+<p>For a pull request, the fastest useful pass is PR mode:</p>
+<pre><code class="language-bash">deepsec process --diff origin/main --comment-out .deepsec/deepsec-pr-comment.md</code></pre>
+<p>The direct <code>process --diff</code> path resolves changed files, runs scoped scanner signals, then investigates those files even when no matcher fired. That is the right default for pre-ship review because it answers the release question: whether the change introduced new security risk.</p>
+<p>The useful behavior is the exit code:</p>
+<ul>
+<li><code>0</code>: no findings from this run</li>
+<li><code>1</code>: at least one finding</li>
+<li>anything else: runtime failure, bad credentials, missing setup, quota, or another infrastructure problem</li>
+</ul>
+<p>That means the pre-ship gate can fail a pull request without pretending the entire historical backlog must be solved first. Existing findings from prior runs remain backlog. Net-new findings block the change.</p>
+<p>Here is the difference in practice. A pull request changes <code>/api/webhooks/resend</code>. <code>INFO.md</code> marks webhooks as a trust boundary and says signatures must be verified before state changes. The gate runs diff mode, <code>deepsec</code> investigates the changed webhook files, and promotion stops if it finds missing signature verification or replay protection. The fix is concrete: patch the route, revalidate the finding, and then deploy the same build output.</p>
+<p>For larger changes, run a calibration pass first:</p>
+<pre><code class="language-bash">deepsec scan
+deepsec status
+deepsec process --limit 50 --concurrency 5
+deepsec revalidate --min-severity HIGH</code></pre>
+<p>Order matters. <code>scan</code> is cheap and regex-only. <code>process</code> is the paid AI step. Run the scan, look at candidate count, decide if the scope is right, then process. If a scan points at thousands of files, narrow the target or improve <code>INFO.md</code> before you pay to investigate everything.</p>
+<h2 id="gate-3-make-info-md-part-of-the-build-contract">Gate 3: make INFO.md part of the build contract <a class="anchor" href="#gate-3-make-info-md-part-of-the-build-contract" aria-label="Permalink">#</a></h2>
+<p><code>deepsec</code> is only as useful as the context you give it. The upstream docs make <code>INFO.md</code> the project-aware prompt file. Treat it like a release artifact, not a scratch note.</p>
+<p>A good <code>INFO.md</code> explains:</p>
+<ul>
+<li>what the app does</li>
+<li>the auth model</li>
+<li>trust boundaries</li>
+<li>privileged operations</li>
+<li>sensitive data</li>
+<li>route and job entry points</li>
+<li>known false positives</li>
+<li>internal helpers the default scanner will not understand</li>
+</ul>
+<p>This belongs in a Vercel pre-ship workflow because Vercel apps can hide meaningful security shape in conventions. A Next.js route handler, a middleware file, an edge function, a background job, or a feature-flagged code path may look ordinary to a generic scanner. <code>INFO.md</code> tells the agent which patterns carry risk in this repo.</p>
+<p>Keep it small. Fifty to one hundred lines beats a wall of architecture prose. The goal is not documentation completeness. The goal is prompt signal.</p>
+<h2 id="gate-4-use-ai-gateway-or-oidc-not-mystery-local-state">Gate 4: use AI Gateway or OIDC, not mystery local state <a class="anchor" href="#gate-4-use-ai-gateway-or-oidc-not-mystery-local-state" aria-label="Permalink">#</a></h2>
+<p>On a laptop, <code>deepsec</code> can reuse an existing <code>claude</code> or <code>codex</code> login. That is convenient for experiments. It is not a release gate.</p>
+<p>For a repeatable Vercel workflow, use AI Gateway authentication:</p>
+<pre><code class="language-bash">vercel link
+vercel env pull</code></pre>
+<p>Vercel's AI Gateway supports API keys and OpenID Connect (OIDC) tokens. In a Vercel-linked project, OIDC gives you a short-lived project-scoped credential. In external continuous integration (CI), an API key may be the better fit. The key point is that model access becomes explicit, observable, and tied to the project rather than whoever happened to be logged in on the runner.</p>
+<p>This also lets the team watch spend. <code>deepsec process</code> can be expensive on large repos. AI Gateway gives one place to observe usage and cost across providers.</p>
+<h2 id="gate-5-isolate-risky-runs-in-vercel-sandbox">Gate 5: isolate risky runs in Vercel Sandbox <a class="anchor" href="#gate-5-isolate-risky-runs-in-vercel-sandbox" aria-label="Permalink">#</a></h2>
+<p>The upstream <code>deepsec</code> README is blunt: treat <code>deepsec</code> like a coding agent with full shell access to the environment where it runs. That is not a reason to avoid it. It is a reason to run it in the right place.</p>
+<p>Vercel Sandbox is the right place for higher-risk pre-ship runs:</p>
+<ul>
+<li>it runs in isolated Firecracker microVMs</li>
+<li>it has a private filesystem</li>
+<li>it can install packages and run Linux commands</li>
+<li>it can persist snapshots between sessions</li>
+<li>it can be stopped when the run is done</li>
+</ul>
+<p>The exact orchestration depends on your runner and the Vercel Sandbox software development kit (SDK). The release flow should still map to these steps:</p>
+<ol>
+<li>Create an isolated Sandbox session for the pull request.</li>
+<li>Clone the repo and check out the candidate branch.</li>
+<li>Run <code>vercel pull --yes --environment=preview</code>.</li>
+<li>Run <code>vercel build --yes</code>.</li>
+<li>Run <code>deepsec process --diff origin/main --comment-out .deepsec/deepsec-pr-comment.md</code>.</li>
+<li>Export the report and stop the Sandbox session.</li>
+</ol>
+<p>That shape is deliberately plain: clone, pull config, build, review, stop. The agent gets the source and build context it needs, but the blast radius is a disposable VM rather than your workstation or a long-lived CI machine.</p>
+<p>For bigger organizations, VCR makes this repeatable. Build a runner image with Node, the package manager, Vercel CLI, <code>deepsec</code>, scanner dependencies, and approved tools preinstalled. Push it to a project-scoped path such as <code>vcr.vercel.com/team-slug/project-slug/deepsec-runner:latest</code>, preferably with Docker Buildx and zstd compression. Each PR starts from that image, checks out the branch, runs the build, runs <code>deepsec</code>, exports results, and shuts down.</p>
+<p>That image reference should be treated like any other release input. Record the tag or digest in the run report. If the runner changes, the release gate changed.</p>
+<h2 id="gate-6-deploy-only-after-no-net-new-validated-findings">Gate 6: deploy only after no net-new validated findings <a class="anchor" href="#gate-6-deploy-only-after-no-net-new-validated-findings" aria-label="Permalink">#</a></h2>
+<p>Once the build succeeds and <code>deepsec</code> reports no net-new validated findings, deploy the prebuilt artifact:</p>
+<pre><code class="language-bash">vercel deploy --prebuilt --archive=tgz</code></pre>
+<p>If you want a production-like deployment without immediately assigning production domains, use the production build path and keep promotion manual:</p>
+<pre><code class="language-bash">vercel build --prod --yes
+vercel deploy --prebuilt --prod --skip-domain --archive=tgz</code></pre>
+<p>That gives reviewers an artifact that was built once, inspected, and uploaded. You are not rebuilding from a different environment after the security gate. You are moving the same output forward.</p>
+<p>For Git-connected projects, Vercel's Preview Deployments and Deployment Checks complete the loop. A pull request gets a preview URL. GitHub checks can run the build plus <code>deepsec</code> gate. Vercel can use those checks to prevent production promotion until they pass. That is the right failure mode: the build exists, the preview exists, but production waits.</p>
+<h2 id="what-the-final-pr-comment-should-look-like">What the final PR comment should look like <a class="anchor" href="#what-the-final-pr-comment-should-look-like" aria-label="Permalink">#</a></h2>
+<p>A useful <code>deepsec</code> pre-ship comment is not a vulnerability dump. It is a release decision packet:</p>
+<pre><code class="language-text">deepsec pre-ship gate
+
+Build:
+- vercel build: passed
+- environment: preview
+- output: .vercel/output
+
+Scope:
+- diff base: origin/main
+- files reviewed: 14
+- INFO.md: present
+
+AI review:
+- process mode: --diff
+- findings: 1 net-new
+- revalidated: HIGH set
+
+Decision:
+- block promotion until finding is fixed
+
+Finding:
+- affected asset:
+- trust boundary:
+- defensive evidence:
+- fix:
+- safe verification:</code></pre>
+<p>That is what makes the workflow useful. The agent output is translated into a decision the release owner can act on.</p>
+<h2 id="the-matcher-loop-comes-after-evidence">The matcher loop comes after evidence <a class="anchor" href="#the-matcher-loop-comes-after-evidence" aria-label="Permalink">#</a></h2>
+<p>Custom matchers are powerful, but they should come after evidence. Run <code>scan</code>, process a limited set, revalidate the high-impact findings, then inspect which entry points were missed. Add matchers only for gaps you can name.</p>
+<p>For Vercel apps, useful matcher targets include:</p>
+<ul>
+<li>unauthenticated route handlers</li>
+<li>middleware bypasses</li>
+<li>server actions with sensitive operations</li>
+<li>AI routes that accept untrusted prompt or tool input</li>
+<li>webhook handlers without signature verification</li>
+<li>queue or cron jobs that trust internal payloads too much</li>
+<li>deployment scripts that read secrets or write artifacts</li>
+</ul>
+<p>This is where <code>deepsec-skill</code> earns its keep. It should do more than tell an agent to run a tool. It should teach the agent when to stop, ask, narrow scope, revalidate, and add matchers only when the evidence justifies them.</p>
+<figure><img src="./assets/ship-nyc-resend-conversation.png" alt="A Ship NYC hallway conversation at the Resend booth." loading="lazy"><figcaption>A Ship NYC hallway conversation at the Resend booth.</figcaption></figure>
+<p>Ship NYC hallway note: between sessions, the practical conversations were with teams building the surfaces agents touch: email, identity, deployment, runtime, observability, and review. That is the context this post comes from.</p>
+<h2 id="the-pre-ship-contract">The pre-ship contract <a class="anchor" href="#the-pre-ship-contract" aria-label="Permalink">#</a></h2>
+<p>The complete Vercel + deepsec release contract is this:</p>
+<ol>
+<li>Pull the same Vercel environment the PR will use.</li>
+<li>Build with <code>vercel build</code>.</li>
+<li>Run <code>deepsec process --diff</code> on the changed files.</li>
+<li>Run full <code>scan</code> plus limited <code>process</code> when the change touches auth, routing, payments, AI tools, secrets, build scripts, or data boundaries.</li>
+<li>Revalidate high-severity findings before blocking.</li>
+<li>Export a concise decision packet.</li>
+<li>Deploy the prebuilt output only after there are no net-new validated findings.</li>
+<li>Promote to production only after checks pass.</li>
+</ol>
+<p>That is the difference between &quot;we ran an AI scanner&quot; and &quot;we have a pre-ship security loop.&quot;</p>
+<p>The first is a demo. The second is an operating practice.</p>
+<h2 id="source-notes">Source notes <a class="anchor" href="#source-notes" aria-label="Permalink">#</a></h2>
+<ul>
+<li>Vercel deepsec announcement: <a href="https://vercel.com/blog/introducing-deepsec-find-and-fix-vulnerabilities-in-your-code-base" rel="external">https://vercel.com/blog/introducing-deepsec-find-and-fix-vulnerabilities-in-your-code-base</a></li>
+<li>Upstream deepsec repo: <a href="https://github.com/vercel-labs/deepsec" rel="external">https://github.com/vercel-labs/deepsec</a></li>
+<li>deepsec getting started: <a href="https://github.com/vercel-labs/deepsec/blob/main/docs/getting-started.md" rel="external">https://github.com/vercel-labs/deepsec/blob/main/docs/getting-started.md</a></li>
+<li>deepsec PR-mode docs: <a href="https://github.com/vercel-labs/deepsec/blob/main/docs/reviewing-changes.md" rel="external">https://github.com/vercel-labs/deepsec/blob/main/docs/reviewing-changes.md</a></li>
+<li>deepsec matcher docs: <a href="https://github.com/vercel-labs/deepsec/blob/main/docs/writing-matchers.md" rel="external">https://github.com/vercel-labs/deepsec/blob/main/docs/writing-matchers.md</a></li>
+<li>Vercel Agent Stack: <a href="https://vercel.com/blog/agent-stack" rel="external">https://vercel.com/blog/agent-stack</a></li>
+<li>Vercel Container Registry docs: <a href="https://vercel.com/docs/container-registry" rel="external">https://vercel.com/docs/container-registry</a></li>
+<li>Vercel Container Registry limits and pricing: <a href="https://vercel.com/docs/container-registry/limits-and-pricing" rel="external">https://vercel.com/docs/container-registry/limits-and-pricing</a></li>
+<li>Vercel Sandbox images: <a href="https://vercel.com/docs/sandbox/concepts/images" rel="external">https://vercel.com/docs/sandbox/concepts/images</a></li>
+<li>Vercel Functions container images: <a href="https://vercel.com/docs/functions/container-images" rel="external">https://vercel.com/docs/functions/container-images</a></li>
+<li>Vercel CLI build docs: <a href="https://vercel.com/docs/cli/build" rel="external">https://vercel.com/docs/cli/build</a></li>
+<li>Vercel CLI deploy docs: <a href="https://vercel.com/docs/cli/deploy" rel="external">https://vercel.com/docs/cli/deploy</a></li>
+<li>Vercel AI Gateway docs: <a href="https://vercel.com/docs/ai-gateway" rel="external">https://vercel.com/docs/ai-gateway</a></li>
+<li>Vercel AI Gateway auth docs: <a href="https://vercel.com/docs/ai-gateway/authentication-and-byok" rel="external">https://vercel.com/docs/ai-gateway/authentication-and-byok</a></li>
+<li>Vercel Sandbox concepts: <a href="https://vercel.com/docs/sandbox/concepts" rel="external">https://vercel.com/docs/sandbox/concepts</a></li>
+<li>Vercel Sandbox JS SDK: <a href="https://vercel.com/docs/sandbox/sdk-reference" rel="external">https://vercel.com/docs/sandbox/sdk-reference</a></li>
+<li>Vercel Git deployments: <a href="https://vercel.com/docs/git" rel="external">https://vercel.com/docs/git</a></li>
+<li>Vercel Deployment Checks: <a href="https://vercel.com/docs/deployment-checks" rel="external">https://vercel.com/docs/deployment-checks</a></li>
+<li>Vercel Ship 2026 recap: <a href="https://vercel.com/blog/vercel-ship-2026-recap" rel="external">https://vercel.com/blog/vercel-ship-2026-recap</a></li>
+<li>Ship NYC schedule: <a href="https://vercel.com/ship/nyc" rel="external">https://vercel.com/ship/nyc</a></li>
+<li>Vercel acquires Better Auth: <a href="https://vercel.com/blog/vercel-acquires-better-auth" rel="external">https://vercel.com/blog/vercel-acquires-better-auth</a></li>
+<li>Better Auth joins Vercel: <a href="https://better-auth.com/blog/better-auth-joins-vercel" rel="external">https://better-auth.com/blog/better-auth-joins-vercel</a></li>
+</ul>
+<footer>
+<p class="back"><a href="/blog/use-vercel-stack-to-test-deepsec-before-you-ship.md">Read the Markdown source</a> | <a href="/">Back to deepsec-skill.dev</a></p>
+</footer>
+</article>
+</main>
+</body>
+</html>

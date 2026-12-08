@@ -1,12 +1,12 @@
-# Vercel Agentic Stack operating map for deepsec-skill
+# Vercel Agentic Stack operating map for deepsec-skill (archived, July 2026)
 
-Last checked: 2026-07-07.
+Archived snapshot dated 2026-07-07. Statuses are as of that date and have not been re-verified. Page updated 2026-12-08.
 
-This is the live map for using `deepsec-skill` inside the Vercel Agentic Stack. It is intentionally direct: what is real today, what is beta, what is a good operating pattern, and what should not be oversold.
+This is an archived snapshot of the map for using `deepsec-skill` inside the Vercel Agentic Stack. It is intentionally direct: what was real on 2026-07-07, what was beta, what is a good operating pattern, and what should not be oversold.
 
 `deepsec-skill.dev` is the operator homebase for the defensive security loop around Vercel's `deepsec`: build the thing, scan the exact change, validate the finding, and only then ship. It is not the upstream scanner and it should not be described as if it were. It records the wrapper layer around the scanner plus the current Vercel agent and container primitives that make that loop safer to run.
 
-## The current stack
+## The stack as of 2026-07-07
 
 | Layer | What it does | Status on 2026-07-07 | How deepsec-skill uses it |
 | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ This is the live map for using `deepsec-skill` inside the Vercel Agentic Stack. 
 
 ## What belongs on deepsec-skill.dev
 
-This site should be the current public notebook for:
+When this snapshot was taken, the plan was for this site to be the public notebook for:
 
 - the `deepsec-skill` operating standard
 - Vercel Agentic Stack release-gate patterns

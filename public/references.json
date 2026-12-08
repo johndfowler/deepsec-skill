@@ -184,7 +184,7 @@
     "tier": 1,
     "region": "US",
     "url": "https://www.cisa.gov/securebydesign/pledge",
-    "title": "CISA Secure by Design pledge (350+ signatories)",
+    "title": "CISA Secure by Design pledge (400+ signatories)",
     "verified_via": "exa",
     "verified_on": "2026-05-07",
     "archive_url": null
@@ -280,13 +280,13 @@
     "archive_url": null
   },
   {
-    "id": "cryptonews-mica-29-emts-zero-arts",
+    "id": "beincrypto-mica-29-emts-zero-arts",
     "tier": 4,
     "region": "EU",
-    "url": "https://cryptonews.net/news/legal/32539630/",
-    "title": "cryptonews.net — Europe Has 29 Regulated Stablecoins Under MiCA, Zero Asset-Backed (2026-03-11)",
-    "verified_via": "exa",
-    "verified_on": "2026-05-07",
+    "url": "https://beincrypto.com/mica-zero-asset-referenced-tokens-stablecoin-gap/",
+    "title": "BeInCrypto — Europe Has 29 Regulated Stablecoins Under MiCA, So Why Zero Asset-Backed Ones? (2026-03-11)",
+    "verified_via": "manual",
+    "verified_on": "2026-12-08",
     "archive_url": null
   },
   {

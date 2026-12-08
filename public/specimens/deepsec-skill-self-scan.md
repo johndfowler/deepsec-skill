@@ -132,7 +132,7 @@ This specimen reuses entries already in [`references.json`](https://www.deepsec-
 - `ref:csa-maestro` — 7-layer agentic AI threat-modeling framework
 
 ### Tier 1 (regulator / official)
-- `ref:cisa-sbd-pledge` — Secure by Design pledge (350+ signatories) — applicable to the publishing surface as well as application code
+- `ref:cisa-sbd-pledge` — Secure by Design pledge (400+ signatories) — applicable to the publishing surface as well as application code
 - `ref:nist-sp-800-218-ssdf` — SSDF practices, including PO.5.1 risk-based change management
 
 Additional triangulation against existing spine entries is documented inline in finding packets below.

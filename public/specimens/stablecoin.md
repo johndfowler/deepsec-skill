@@ -168,7 +168,7 @@ Discipline (Rule 3): every claim that appears in the finding packet or closeout 
 | 41 | Global | The Block. Cantor CEO Tether reserves | <https://www.theblock.co/post/272893/cantor-fitzgerald-ceo-tether-reserves> |
 | 42 | Global | Bitcoin.com News. KPMG engagement report | <https://news.bitcoin.com/report-tether-hires-kpmg-for-first-full-financial-audit-of-usdt-reserves> |
 | 43 | Global | The Coin Republic. Circle IPO $30B reserve | <https://www.thecoinrepublic.com/2025/05/27/usdc-issuer-circles-ipo-filing-reveals-30b-reserve-backing-as-nyse-listing-nears/> |
-| 44 | EU | cryptonews.net. 29 EMTs, zero ARTs under MiCA | <https://cryptonews.net/news/legal/32539630/> |
+| 44 | EU | BeInCrypto. 29 EMTs, zero ARTs under MiCA (ESMA interim register, March 2026) | <https://beincrypto.com/mica-zero-asset-referenced-tokens-stablecoin-gap/> |
 | 45 | EU | ethers.news. MiCA 2026-03-01 cliff | <https://ethers.news/articles/mica-stablecoin-cliff-eu-set-to-lock-out-noncompliant-tokens-on-march-1-2026> |
 | 46 | EU | blockeden.xyz. MiCA July 2026 delisting map | <https://blockeden.xyz/blog/2026/04/29/esma-mica-stablecoin-authorization-cliff-eu-delisting-map/> |
 | 47 | HK | Charltons. First HKMA licences analysis | <https://www.charltonslaw.com/hkma-issues-first-stablecoin-issuer-licences/> |
@@ -239,7 +239,7 @@ preconditions:
   - Tether public position (Ardoino) declining MiCA authorisation
     on reserve-rule incompatibility
 observable_facts:
-  - cryptonews.net 2026-03-11: 19 authorised EMT issuers across
+  - BeInCrypto 2026-03-11: 19 authorised EMT issuers across
     11 countries, 29 regulated EMTs, zero authorised ARTs
   - blockeden.xyz 2026-04-29: ~$184B USDT supply transitions to
     EEA-illicit state on EU-regulated venues at 2026-07-02
@@ -250,7 +250,7 @@ observable_facts:
   - ethers.news 2026-02-20: YouHodler removed all stablecoin
     yield accounts in EU; Binance/Kraken EEA spot delistings
     of USDT documented
-  - cryptonews.net 2026-03-11 (same): only USDC, USDG, EURC among
+  - BeInCrypto 2026-03-11 (same): only USDC, USDG, EURC among
     top-50 stablecoins are MiCA-compliant per Hansen analysis
 defensive_consequence:
   - EEA-regulated entity using USDT for settlement, treasury, or

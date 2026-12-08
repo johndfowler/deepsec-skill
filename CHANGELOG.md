@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Semver: MAJOR rewrites the five rules or breaks how the skill is invoked (its name), MINOR adds a top-level capability, PATCH refines. From 2.0.0 the skill and the standard carry separate version numbers; the standard stays on the v1 rules line.
 
+## [2.0.1] - 2026-12-08
+Site accuracy patch. Skill behaviour, the five rules, templates, standard text (v1.2.0) and the activation canary are unchanged.
+- **Fixed** X handle: the old, dead handle → `@johndfowler` in `rel=me`, Twitter card tags and JSON-LD `sameAs`.
+- **Changed** `/agentic-stack` is now labelled an archived snapshot dated 2026-07-07 (title, description, H1, body); "live/current" wording removed. Home "before Ship SF" section put in the past tense, without the event date.
+- **Fixed** page dates: `article:modified_time`, `og:updated_time` and `last-modified` now ISO 8601 and match JSON-LD `dateModified` (2026-12-08); visible "Updated" dates added where the page changed.
+- **Changed** `/standard`: "v2.0 roadmap" now reads "Standard v2.0 roadmap", so it is not confused with skill v2.0.
+- **Fixed** sourcing: the 1,000+ concurrent sandboxes row now links the Vercel announcement; the unsourced "20–60% legacy SAST FP rate" row and sentence were removed; the FP-rate row label now matches the source (10–20% at default settings; `revalidate` cuts it further); CISA pledge count updated to 400+ (403 listed on 2026-12-08) with a link to the signers page.
+- **Fixed** accessibility: scrollable code blocks are keyboard-focusable (`tabindex="0"`), clearing axe `scrollable-region-focusable` at 390px.
+- **Changed** home `og:site_name` is now `deepsec-skill.dev`, matching the other pages.
+- **Fixed** dead cryptonews.net source in the stablecoin specimen and `references.json`, replaced with the BeInCrypto article it syndicated (2026-03-11, same figures).
+
 ## [2.0.0] - 2026-12-08
 Breaking: the skill's name changed. The five rules, four templates, the standard text (v1.2.0) and the activation canary are unchanged.
 - **Changed** the skill is renamed from `deepsec` to `deepsec-opsec`, so it no longer collides with the skill upstream deepsec ships under the name `deepsec`. Anything that invokes the skill by name must use `deepsec-opsec`. The repo, `npx skills add johndfowler/deepsec-skill`, and `https://www.deepsec-skill.dev/SKILL.md` are unchanged.

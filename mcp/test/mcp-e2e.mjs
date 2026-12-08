@@ -59,5 +59,18 @@ const want = "sha256:" + createHash("sha256").update(readFileSync(new URL("SKILL
 check(!!skill, "skills/list lists deepsec-opsec");
 check(JSON.stringify(Object.values(digests)).includes(want.slice(7)), "skills/list SKILL.md digest matches the repo", JSON.stringify(skill?.resources?.[0] ?? json.error ?? {}).slice(0, 160));
 
+// Both handshakes report this server's version, not the framework's.
+const want_version = JSON.parse(readFileSync(new URL("../package.json", import.meta.url))).version;
+const raw = async (method, headers, params) => {
+  const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...headers }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+  const t = await res.text();
+  return JSON.parse(t.startsWith("{") ? t : t.split("\n").find((l) => l.startsWith("data:")).slice(5));
+};
+const init = await raw("initialize", {}, { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "e2e", version: "1" } });
+check(init.result?.serverInfo?.version === want_version, "initialize serverInfo.version", init.result?.serverInfo?.version);
+const disc = await raw("server/discover", { "mcp-protocol-version": "2026-07-28", "mcp-method": "server/discover" }, { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientInfo": { name: "e2e", version: "1" }, "io.modelcontextprotocol/clientCapabilities": {} } });
+const dv = disc.result?._meta?.["io.modelcontextprotocol/serverInfo"]?.version;
+check(dv === want_version, "server/discover serverInfo.version", dv);
+
 console.log(fails ? `${fails} FAILED` : "all passed");
 process.exit(fails ? 1 : 0);

@@ -26,7 +26,7 @@ export async function bundle() {
     entryPoints: [fileURLToPath(new URL("../webmcp/register.ts", import.meta.url))],
     bundle: true, format: "iife", platform: "browser", target: "es2022", minify: true,
     legalComments: "eof", write: false, charset: "utf8",
-    banner: { js: "/* deepsec-opsec WebMCP tools v3.0.1, MIT, https://github.com/johndfowler/deepsec-skill (source: mcp/webmcp/register.ts). Bundles zod (MIT). */" },
+    banner: { js: "/* deepsec-opsec WebMCP tools v3.1.0, MIT, https://github.com/johndfowler/deepsec-skill (source: mcp/webmcp/register.ts). Bundles zod (MIT). */" },
   });
   return r.outputFiles[0].text;
 }

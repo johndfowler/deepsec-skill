@@ -169,6 +169,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.deepsec-skill.dev/references/burgee.md</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
     <loc>https://www.deepsec-skill.dev/references/failure-modes.md</loc>
     <lastmod>2026-12-08</lastmod>
   </url>

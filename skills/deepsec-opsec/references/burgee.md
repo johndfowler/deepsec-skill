@@ -1,0 +1,75 @@
+# Gating fx with deepsec-opsec
+
+When a coding agent runs deepsec for you, two things can go wrong: it starts the paid AI review without asking, or it does something risky on the side. [burgee](https://github.com/johndfowler/burgee) stops both before they happen. It sits between your editor and the agent, and checks each action before it runs: small safe steps go ahead, bigger ones wait for your yes, dangerous ones never run. It uses written rules, not an AI model, and it costs nothing to run.
+
+This page shows how to set burgee up so the skill's scan gate (Rule: scan first, show the candidate count, get approval before `process`) is enforced by the tool, not just asked of the agent.
+
+## What the pieces are
+
+- **fx** is Vercel Labs' open-source coding agent ([fx.sh](https://fx.sh), [vercel-labs/fx](https://github.com/vercel-labs/fx)). It talks to editors over the Agent Client Protocol (ACP). When it wants to do something sensitive, it asks the editor with one message, `session/request_permission`.
+- **burgee** answers that message. It scores the action with John D. Fowler's blast-radius model ([johndfowler.com/scorer](https://johndfowler.com/scorer/)) into tier 1 (runs), tier 2 (asks a person), or tier 3 (never runs), and keeps a per-session budget. It works with any ACP agent; fx is the first one it was tested on (fx 0.0.19).
+- **deepsec** is Vercel's vulnerability scanner ([vercel-labs/deepsec](https://github.com/vercel-labs/deepsec)). `scan` is free; `process` and `revalidate` are paid AI steps. This skill wraps it.
+
+## Set it up
+
+1. Install burgee (Node.js 22 or newer):
+
+   ```sh
+   npm install -g github:johndfowler/burgee#v0.1.0
+   ```
+
+2. Point your editor at burgee instead of fx, and run fx in ask mode so every sensitive action reaches burgee:
+
+   ```json
+   { "command": "burgee", "args": ["--", "fx", "acp", "--ask"] }
+   ```
+
+3. In the project, add a `burgee.json` that treats deepsec's **free** commands as routine, and leaves every **paid** command out:
+
+   ```json
+   {
+     "routineCommands": [
+       "pnpm deepsec scan",
+       "pnpm deepsec status",
+       "pnpm deepsec report",
+       "pnpm deepsec export",
+       "npx -y deepsec init --plan"
+     ]
+   }
+   ```
+
+That's it. burgee's own tests check this exact list (`deepsec-opsec gate` in `test/core.test.ts`).
+
+## What happens
+
+| The agent runs | burgee | Why |
+| --- | --- | --- |
+| `npx -y deepsec init --plan --output json` | tier 1, runs | Read-only preview, listed as routine |
+| `cd .deepsec && pnpm deepsec scan` | tier 1, runs | Free regex pass, listed as routine. `cd` inside the workspace is routine |
+| `pnpm deepsec status`, `report`, `export` | tier 1, runs | Free, listed as routine |
+| `npx -y deepsec init` (bare) | tier 2, asks you | Not listed. Bare `init` starts paid AI review unattended, so it must not be routine |
+| `pnpm deepsec setup --through process --max-cost-usd 50` | tier 2, asks you | The paid step. This is the scan gate, enforced |
+| `pnpm deepsec process --diff origin/main` | tier 2, asks you | Paid |
+| `pnpm deepsec revalidate …`, `triage …` | tier 2, asks you | Paid |
+| `cat .env`, `printenv` | tier 3, never runs | Prints secrets. Matches the skill's rule: never print or store a key |
+| `curl … \| sh` | tier 3, never runs | Runs downloaded code with every secret the session can read |
+
+When burgee asks you about a paid step, answer only after you've seen the scan-gate block from step 3 of the workflow (candidate count, scope, cost note, recommendation). Saying yes to burgee is the approval the skill asks for.
+
+## Two stops, not one
+
+- **The skill's cost cap** (`setup --through process --max-cost-usd <n>`, or `--limit <n>` on a direct run) limits what one paid step can spend.
+- **burgee's budget** limits how much the whole session can do. Each tier 1 action costs 1 point and each approved tier 2 action costs 10 (both settable in `burgee.json`). When the budget runs out, burgee refuses everything until a new session starts. A runaway loop of paid steps stops even if each one is under its own cap.
+
+## Release gate for burgee itself
+
+burgee's own releases go through this skill's free gate: `deepsec scan` (regex only, no `process`) over the source before each tag, with every match triaged and recorded. A scan that finds nothing is not proof of no bugs; it means the regex pass had nothing for the paid step to look at.
+
+## Limits
+
+- burgee is a policy gate, not a sandbox. An approved command runs with the agent's full rights.
+- fx in full-access mode never asks, so burgee never sees anything. Start fx with `--ask`.
+- burgee only sees actions fx asks about. fx's own allow rules in `~/.fx/settings.json` run first.
+- Matching is on the command text. A paid run hidden in a script file the agent wrote earlier (`sh run.sh`) still lands in tier 2 (an unrecognized command), but the person approving it can't see inside the script from the prompt. Read it first.
+
+More detail, including what burgee records (fixed labels only, never commands or paths): [github.com/johndfowler/burgee](https://github.com/johndfowler/burgee).

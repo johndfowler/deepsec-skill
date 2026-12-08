@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Semver: MAJOR rewrites the five rules, breaks how the skill is invoked (its name), or changes the commands it instructs incompatibly; MINOR adds a top-level capability, PATCH refines. From 2.0.0 the skill and the standard carry separate version numbers; the standard stays on the v1 rules line.
 
+## [3.1.0] - 2026-12-08
+Minor: a new reference. The five rules, templates, standard text (v1.2.0), canary and MCP tool contracts are unchanged.
+
+### Added
+- `references/burgee.md`, "Gating fx with deepsec-opsec": run the fx coding agent (vercel-labs/fx) behind burgee (github.com/johndfowler/burgee), a deterministic permission gate on the Agent Client Protocol. A `burgee.json` that lists deepsec's free commands (`scan`, `status`, `report`, `export`, `init --plan`) as routine leaves every paid step (`setup --through process`, `process`, `revalidate`, `triage`, bare `init`) in tier 2, so a person approves the spend: the scan gate, enforced by the tool. burgee's tests check that exact list.
+- Linked from SKILL.md, the home page "What's new", `llms.txt` and the sitemap.
+- Version 3.1.0 in skill metadata, MCP server card and `serverInfo`, WebMCP banner, site.
+
 ## [3.0.1] - 2026-12-08
 Patch: one sourcing fix and one scope clarification. The five rules, templates, standard text (v1.2.0), canary and MCP tool contracts are unchanged.
 

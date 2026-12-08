@@ -195,7 +195,7 @@ The standard does not invent vocabulary. It threads agentic security review thro
 - [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html): STRIDE + four-step process
 - [NIST SP 800-218 (SSDF v1.1)](https://csrc.nist.gov/Projects/SSDF) and [SP 800-218A (SSDF for generative AI)](https://csrc.nist.gov/pubs/sp/800/218/a/final): secure SDLC framing
 - [NIST AI RMF (AI 100-1)](https://www.nist.gov/itl/ai-risk-management-framework) and the [Generative AI Profile (AI 600-1)](https://airc.nist.gov/Home) ([PDF](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf)). Govern / Map / Measure / Manage when the target is itself an AI system
-- [CISA Secure by Design pledge](https://www.cisa.gov/securebydesign/pledge) (350+ signatories) and the [2025 CISA SBOM Minimum Elements](https://www.cisa.gov/resources-tools/resources/2025-minimum-elements-software-bill-materials-sbom)
+- [CISA Secure by Design pledge](https://www.cisa.gov/securebydesign/pledge) (400+ signatories; [403 listed](https://www.cisa.gov/securebydesign/pledge/secure-design-pledge-signers) on 2026-12-08) and the [2025 CISA SBOM Minimum Elements](https://www.cisa.gov/resources-tools/resources/2025-minimum-elements-software-bill-materials-sbom)
 - [SLSA v1.2](https://slsa.dev/spec/v1.2/): Build Track and Source Track levels
 - [OpenSSF Scorecard](https://github.com/ossf/scorecard): repository hygiene checks
 - [Sigstore / Cosign](https://docs.sigstore.dev/): keyless signing via Fulcio + Rekor transparency log
@@ -467,13 +467,12 @@ Numbers from upstream and ecosystem research. Targets, not promises. They bound 
 
 | Metric | Value | Source |
 |---|---|---|
-| FP rate at default settings (after `revalidate`) | ≈ 10–20% | [Vercel announcement](https://vercel.com/blog/introducing-deepsec-find-and-fix-vulnerabilities-in-your-code-base) |
+| FP rate at default settings (`revalidate` cuts it further) | ≈ 10–20% | [Vercel announcement](https://vercel.com/blog/introducing-deepsec-find-and-fix-vulnerabilities-in-your-code-base) |
 | Cost per 100 files | ~$25–60 | [vercel-labs/deepsec docs/faq.md](https://github.com/vercel-labs/deepsec/blob/main/docs/faq.md) |
 | Cost per 500 files | ~$130–300 | same |
 | Cost per 2,000 files | ~$500–1,200 | same |
 | Cost on large monorepos | thousands–tens-of-thousands of dollars | [vercel-labs/deepsec README](https://github.com/vercel-labs/deepsec) |
-| Sandbox scale on Vercel's own monorepos | 1,000+ concurrent | Vercel announcement |
-| Industry SAST FP rate (legacy tools, comparison) | 20–60% | 2025–26 surveys |
+| Sandbox scale on Vercel's own codebases | 1,000+ concurrent | [Vercel announcement](https://vercel.com/blog/introducing-deepsec-find-and-fix-vulnerabilities-in-your-code-base) |
 | Skills with prompt-injection attack vector (malicious population) | 91% | [Snyk *"From SKILL.md to Shell Access"*](https://snyk.io/articles/skill-md-shell-access/) |
 | Malicious skills combining code-layer + NL-layer | 100% | same |
 | Skills scanned in Snyk study | 40,000+ across 7 registries | same |
@@ -547,7 +546,7 @@ Subsequent versions land at `/standard/v1.2.md`, `/standard/v2.md`, etc.
 
 ### MCP roadmap
 
-**Programmatic enforcement via an MCP server is on the v2.0 roadmap, contingent on adoption signal.** v1.0.1 is the discipline (instructions an agent reads); v2.0 may be the gate (tools the agent must call). Specifically: an `acknowledge_standard()` tool that returns the canary line, a `scan_gate()` tool that *must* receive explicit user approval before any AI-spend tool fires, and a `finding_packet()` validator that rejects exploit-payload strings in the `defensive_evidence` field. Building this surface now would inflate friction (`claude mcp add` + JSON config + server lifecycle) before the v1.0.1 instruction-only artifact has earned external citations. v2.0 ships when the validation signal lands. The first external deep-link to a `#anchor` URL. And not before.
+**Programmatic enforcement via an MCP server is on the Standard v2.0 roadmap, contingent on adoption signal.** Standard v1.x is the discipline (instructions an agent reads); Standard v2.0 may be the gate (tools the agent must call). Specifically: an `acknowledge_standard()` tool that returns the canary line, a `scan_gate()` tool that *must* receive explicit user approval before any AI-spend tool fires, and a `finding_packet()` validator that rejects exploit-payload strings in the `defensive_evidence` field. Building this surface now would inflate friction (`claude mcp add` + JSON config + server lifecycle) before the v1.0.1 instruction-only artifact has earned external citations. v2.0 ships when the validation signal lands. The first external deep-link to a `#anchor` URL. And not before.
 
 ---
 

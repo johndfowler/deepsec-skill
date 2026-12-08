@@ -20,14 +20,14 @@
 <meta property="og:url" content="https://www.deepsec-skill.dev/blog/use-vercel-stack-to-test-deepsec-before-you-ship">
 <meta property="og:image" content="https://www.deepsec-skill.dev/blog/assets/ship-nyc-resend-conversation.png">
 <meta property="og:image:alt" content="A Ship NYC hallway conversation at the Resend booth.">
-<meta property="article:published_time" content="2026-07-07T00:00:00Z">
-<meta property="article:modified_time" content="2026-07-07T00:00:00Z">
+<meta property="article:published_time" content="2026-07-07">
+<meta property="article:modified_time" content="2026-12-08">
 <meta property="article:author" content="https://github.com/johndfowler">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Use the Vercel Stack to test deepsec before you ship">
 <meta name="twitter:description" content="Build once, scan the exact change, validate findings, and deploy the same artifact with Vercel CLI, AI Gateway, Sandbox, Preview Deployments, and Deployment Checks.">
 <meta name="twitter:image" content="https://www.deepsec-skill.dev/blog/assets/ship-nyc-resend-conversation.png">
-<meta name="twitter:creator" content="@jdfowler0x">
+<meta name="twitter:creator" content="@johndfowler">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,7 +89,7 @@
 <article>
 <header>
 <p class="back"><a href="/">deepsec-skill.dev</a> / blog</p>
-<p class="meta"><time datetime="2026-07-07">2026-07-07</time></p>
+<p class="meta">Published <time datetime="2026-07-07">2026-07-07</time> · Updated <time datetime="2026-12-08">2026-12-08</time></p>
 <p class="summary">Build once, scan the exact change, validate findings, and deploy the same artifact with Vercel CLI, AI Gateway, Sandbox, Preview Deployments, and Deployment Checks.</p>
 </header>
 <h1 id="use-the-vercel-stack-to-test-deepsec-before-you-ship">Use the Vercel Stack to test deepsec before you ship <a class="anchor" href="#use-the-vercel-stack-to-test-deepsec-before-you-ship" aria-label="Permalink">#</a></h1>
@@ -116,19 +116,19 @@
 <p>For the live crosswalk from Vercel Agent, AI Gateway, Sandbox, VCR, Workflows, eve, Better Auth, and <code>deepsec</code> to this release-gate pattern, see the <a href="/agentic-stack">Vercel Agentic Stack operating map</a>. It is dated and source-backed so the site can stay current without pretending the platform is frozen.</p>
 <h2 id="gate-1-build-exactly-what-vercel-would-build">Gate 1: build exactly what Vercel would build <a class="anchor" href="#gate-1-build-exactly-what-vercel-would-build" aria-label="Permalink">#</a></h2>
 <p>Start with the Vercel CLI. In CI or locally:</p>
-<pre><code class="language-bash">vercel pull --yes --environment=preview
+<pre tabindex="0"><code class="language-bash">vercel pull --yes --environment=preview
 vercel build --yes</code></pre>
 <p><code>vercel pull</code> brings down project settings and environment variables for the chosen environment. <code>vercel build</code> creates the build artifacts in <code>.vercel/output</code>, the same shape Vercel uses for deployment. This matters because security review should happen after the framework has resolved routes, server functions, middleware, environment-conditioned code paths, and build-time failures.</p>
 <p>For staging or custom environments:</p>
-<pre><code class="language-bash">vercel pull --yes --environment=preview
+<pre tabindex="0"><code class="language-bash">vercel pull --yes --environment=preview
 vercel build --target=staging --yes</code></pre>
 <p>For a production-like rehearsal, you can build with production settings:</p>
-<pre><code class="language-bash">vercel pull --yes --environment=production
+<pre tabindex="0"><code class="language-bash">vercel pull --yes --environment=production
 vercel build --prod --yes</code></pre>
 <p>Do not deploy yet. The point is to prove the artifact can be built before you spend agent tokens or promote traffic.</p>
 <h2 id="gate-2-run-deepsec-on-the-change-not-the-whole-universe">Gate 2: run deepsec on the change, not the whole universe <a class="anchor" href="#gate-2-run-deepsec-on-the-change-not-the-whole-universe" aria-label="Permalink">#</a></h2>
 <p>For a pull request, the fastest useful pass is PR mode:</p>
-<pre><code class="language-bash">deepsec process --diff origin/main --comment-out .deepsec/deepsec-pr-comment.md</code></pre>
+<pre tabindex="0"><code class="language-bash">deepsec process --diff origin/main --comment-out .deepsec/deepsec-pr-comment.md</code></pre>
 <p>The direct <code>process --diff</code> path resolves changed files, runs scoped scanner signals, then investigates those files even when no matcher fired. That is the right default for pre-ship review because it answers the release question: whether the change introduced new security risk.</p>
 <p>The useful behavior is the exit code:</p>
 <ul>
@@ -139,7 +139,7 @@ vercel build --prod --yes</code></pre>
 <p>That means the pre-ship gate can fail a pull request without pretending the entire historical backlog must be solved first. Existing findings from prior runs remain backlog. Net-new findings block the change.</p>
 <p>Here is the difference in practice. A pull request changes <code>/api/webhooks/resend</code>. <code>INFO.md</code> marks webhooks as a trust boundary and says signatures must be verified before state changes. The gate runs diff mode, <code>deepsec</code> investigates the changed webhook files, and promotion stops if it finds missing signature verification or replay protection. The fix is concrete: patch the route, revalidate the finding, and then deploy the same build output.</p>
 <p>For larger changes, run a calibration pass first:</p>
-<pre><code class="language-bash">deepsec scan
+<pre tabindex="0"><code class="language-bash">deepsec scan
 deepsec status
 deepsec process --limit 50 --concurrency 5
 deepsec revalidate --min-severity HIGH</code></pre>
@@ -162,7 +162,7 @@ deepsec revalidate --min-severity HIGH</code></pre>
 <h2 id="gate-4-use-ai-gateway-or-oidc-not-mystery-local-state">Gate 4: use AI Gateway or OIDC, not mystery local state <a class="anchor" href="#gate-4-use-ai-gateway-or-oidc-not-mystery-local-state" aria-label="Permalink">#</a></h2>
 <p>On a laptop, <code>deepsec</code> can reuse an existing <code>claude</code> or <code>codex</code> login. That is convenient for experiments. It is not a release gate.</p>
 <p>For a repeatable Vercel workflow, use AI Gateway authentication:</p>
-<pre><code class="language-bash">vercel link
+<pre tabindex="0"><code class="language-bash">vercel link
 vercel env pull</code></pre>
 <p>Vercel's AI Gateway supports API keys and OpenID Connect (OIDC) tokens. In a Vercel-linked project, OIDC gives you a short-lived project-scoped credential. In external continuous integration (CI), an API key may be the better fit. The key point is that model access becomes explicit, observable, and tied to the project rather than whoever happened to be logged in on the runner.</p>
 <p>This also lets the team watch spend. <code>deepsec process</code> can be expensive on large repos. AI Gateway gives one place to observe usage and cost across providers.</p>
@@ -190,15 +190,15 @@ vercel env pull</code></pre>
 <p>That image reference should be treated like any other release input. Record the tag or digest in the run report. If the runner changes, the release gate changed.</p>
 <h2 id="gate-6-deploy-only-after-no-net-new-validated-findings">Gate 6: deploy only after no net-new validated findings <a class="anchor" href="#gate-6-deploy-only-after-no-net-new-validated-findings" aria-label="Permalink">#</a></h2>
 <p>Once the build succeeds and <code>deepsec</code> reports no net-new validated findings, deploy the prebuilt artifact:</p>
-<pre><code class="language-bash">vercel deploy --prebuilt --archive=tgz</code></pre>
+<pre tabindex="0"><code class="language-bash">vercel deploy --prebuilt --archive=tgz</code></pre>
 <p>If you want a production-like deployment without immediately assigning production domains, use the production build path and keep promotion manual:</p>
-<pre><code class="language-bash">vercel build --prod --yes
+<pre tabindex="0"><code class="language-bash">vercel build --prod --yes
 vercel deploy --prebuilt --prod --skip-domain --archive=tgz</code></pre>
 <p>That gives reviewers an artifact that was built once, inspected, and uploaded. You are not rebuilding from a different environment after the security gate. You are moving the same output forward.</p>
 <p>For Git-connected projects, Vercel's Preview Deployments and Deployment Checks complete the loop. A pull request gets a preview URL. GitHub checks can run the build plus <code>deepsec</code> gate. Vercel can use those checks to prevent production promotion until they pass. That is the right failure mode: the build exists, the preview exists, but production waits.</p>
 <h2 id="what-the-final-pr-comment-should-look-like">What the final PR comment should look like <a class="anchor" href="#what-the-final-pr-comment-should-look-like" aria-label="Permalink">#</a></h2>
 <p>A useful <code>deepsec</code> pre-ship comment is not a vulnerability dump. It is a release decision packet:</p>
-<pre><code class="language-text">deepsec pre-ship gate
+<pre tabindex="0"><code class="language-text">deepsec pre-ship gate
 
 Build:
 - vercel build: passed

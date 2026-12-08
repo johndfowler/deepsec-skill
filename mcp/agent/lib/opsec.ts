@@ -8,7 +8,7 @@ import { z } from "zod";
 
 export const SITE = "https://www.deepsec-skill.dev";
 export const STANDARD_VERSION = "1.2.0";
-export const SKILL_VERSION = "3.0.0";
+export const SKILL_VERSION = "3.0.1";
 export const DEEPSEC_TESTED = "2.3.16";
 export const FAQ_URL = "https://github.com/vercel-labs/deepsec/blob/main/docs/faq.md";
 

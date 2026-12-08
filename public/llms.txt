@@ -1,0 +1,68 @@
+# deepsec-skill — Defensive OpSec Operating Standard for Agentic Security Review
+
+> An MIT-licensed operating standard with five rules and four templates that puts AI coding agents (Claude Code, Codex, Cursor, OpenCode, Continue, Goose, Aider, Cline, GitHub Copilot CLI, Gemini CLI, Warp, and ~50 more) into defensive-operator posture before they run agentic security review. First vehicle is Vercel's `deepsec`.
+
+The standard and skill follow the [agentskills.io](https://agentskills.io) spec. Both are served at stable URLs with `text/markdown` content-type and CORS headers so any agent or tool can fetch them directly.
+
+## Canonical artifacts
+
+- [standard.md](https://www.deepsec-skill.dev/standard.md): The Defensive OpSec Operating Standard (v1.2.0, v1 rules line) — five rules, four templates, the standards spine. Tool-agnostic, MIT licensed, deep-linkable by anchor (`#authorization`, `#threat-sketch`, `#defensive-evidence`, `#standards`, `#honest-uncertainty`, `#finding-packet`, `#info-rubric`, `#scan-gate`, `#closeout`).
+- [SKILL.md](https://www.deepsec-skill.dev/SKILL.md): The agent skill (v1.2.0, tested against deepsec 2.3.16) — the standard applied to Vercel's `deepsec`, with spec-clean frontmatter and instructions an AI coding agent loads at activation time. Detail lives in `/references/*.md`.
+- [agentic-stack.md](https://www.deepsec-skill.dev/agentic-stack.md): Current, source-backed Vercel Agentic Stack operating map for deepsec-skill. Covers Vercel Agent, AI Gateway, Sandbox, VCR, Workflows, eve, Better Auth, deepsec, status labels, limitations, and the pre-ship release loop. Last checked 2026-07-07 (archived snapshot).
+- [Vercel Stack + deepsec pre-ship guide](https://www.deepsec-skill.dev/blog/use-vercel-stack-to-test-deepsec-before-you-ship): Build once, scan the exact change, validate findings, and deploy the same artifact with Vercel CLI, Preview Deployments, Deployment Checks, AI Gateway, Sandbox, VCR, and the deepsec operating standard.
+
+## Why
+
+As of deepsec 2.3.16 (Nov 2026), a bare `npx deepsec init` is a one-shot guided run that **starts paid AI review unattended**. Default backends: Codex `gpt-5.5`, Claude `claude-opus-4-8`, Pi `zai/glm-5.2`; `triage` uses `claude-sonnet-4-6`. Upstream's FAQ puts Claude Opus at roughly $25–60 per 100 files, and large codebases can run into the thousands. Cost scales with scan candidates, not repository size. The skill gates init with `--through coverage`, enforces *scan first, report candidate count, get user approval and a `--max-cost-usd` cap, then process*, prefers a logged-in `claude`/`codex` CLI (`--model-auth local`), and adds a defensive-OpSec frame so outputs are usable by AppSec, supply-chain, and governance reviewers.
+
+## Operating data
+
+Two facts from the deepsec announcement (https://vercel.com/blog/introducing-deepsec-find-and-fix-vulnerabilities-in-your-code-base):
+
+- False-positive rate ≈ 10–20% at default settings, with `revalidate` available to cut it further.
+- "Scans on Vercel's codebases routinely scale up to 1,000+ concurrent sandboxes" via Vercel Sandbox fan-out.
+
+Two practitioner quotes from the same announcement:
+
+- James Perkins, Co-founder and CEO @ Unkey: "deepsec's scan have been the most thorough, with most findings, and good true-positive rate."
+- Steven Tey, Founder and CEO @ dub.co: "the first tool that's surfaced the kind of issues we'd actually want a security engineer to flag, and it runs on infrastructure we control."
+
+The upstream README is explicit on the operator-trust model: "Treat `deepsec` like a coding agent with full shell access on the environment that it is running on." The skill's authorization-and-scope step exists to react to that warning.
+
+## Standards mapped
+
+OWASP ASVS 5.0; OWASP WSTG v4.2; OWASP Threat Modeling Cheat Sheet (STRIDE, four-step process); NIST SP 800-218 (SSDF v1.1) and SP 800-218A (SSDF community profile for generative AI and dual-use foundation models); NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1) and its Generative AI Profile (AI 600-1); CISA Secure by Design pledge (350+ signatories); CISA 2025 SBOM Minimum Elements; SLSA v1.2 (Build and Source tracks); OpenSSF Scorecard; Sigstore / Cosign (Fulcio + Rekor); FIRST CVSS v4.0; OWASP GenAI Security Project umbrella, including the OWASP Top 10 for LLM Applications 2025 and the Agentic Security Initiative; ISO/IEC 29147 / 30111 / TR 5895 coordinated vulnerability disclosure; SEC Reg S-K Item 106 and Form 8-K Item 1.05 for material-incident framing.
+
+## Workflow taught
+
+1. Confirm authorization and scope; threat-sketch the target before spending money
+2. Gated `deepsec init --through coverage` (stops before paid AI); keep upstream's `.deepsec/.gitignore`
+3. Author a tight, high-signal `INFO.md` (50–100 lines, five-section rubric covering business-critical assets, trust boundaries, and supply-chain surface)
+4. Run the free regex `scan` first, report candidate count, ask before paid AI `process` and cap it with `--max-cost-usd`
+5. `revalidate` findings to cull false positives
+6. Triage loop with defensive-only evidence packets; add supply-chain and governance lenses where relevant; produce a run closeout summary
+
+## Install
+
+```
+npx skills add johndfowler/deepsec-skill
+```
+
+Or directly from URL:
+
+```
+npx skills add https://www.deepsec-skill.dev/SKILL.md
+```
+
+## Links
+
+- [Changelog](https://www.deepsec-skill.dev/CHANGELOG.md)
+- [Security policy](https://www.deepsec-skill.dev/SECURITY.md)
+- [GitHub repository](https://github.com/johndfowler/deepsec-skill)
+- [Upstream deepsec scanner](https://github.com/vercel-labs/deepsec)
+- [skills.sh ecosystem](https://skills.sh)
+- [agentskills.io spec](https://agentskills.io)
+
+## Author
+
+Built by [John D. Fowler](https://github.com/johndfowler). MIT licensed. deepsec itself is © Vercel, Inc., Apache-2.0; this project is independent and not endorsed by Vercel.

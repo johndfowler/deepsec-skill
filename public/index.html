@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>deepsec-skill: Defensive OpSec Standard for AI Security Review</title>
+<meta name="description" content="An MIT agent skill and operating standard for running Vercel's deepsec scanner safely: authorization gates, scan-first cost caps, and defensive-only evidence.">
+<meta name="keywords" content="deepsec, Vercel Agentic Stack, Vercel Agent, AI Gateway, Vercel Sandbox, Vercel Container Registry, VCR, Vercel Workflows, eve, Better Auth, agent identity, agent skill, skills.sh, agentskills.io, AI security scanning, vulnerability scanner, SAST for AI agents, Claude Code skill, Cursor skill, Codex skill, secure code review">
+<meta name="author" content="John D. Fowler">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="color-scheme" content="dark">
+<meta name="generator" content="hand-written, agentskills.io spec">
+<meta name="last-modified" content="2026-07-07">
+<meta http-equiv="last-modified" content="Tue, 07 Jul 2026 00:00:00 GMT">
+
+<link rel="canonical" href="https://www.deepsec-skill.dev/">
+<link rel="author" href="https://github.com/johndfowler">
+<link rel="me" href="https://github.com/johndfowler">
+<link rel="me" href="https://x.com/jdfowler0x">
+<link rel="icon" href="/favicon.svg?v=20260707-black" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.svg?v=20260707-black">
+<link rel="apple-touch-icon" href="/og-image.png">
+<link rel="alternate" type="text/markdown" href="/SKILL.md" title="SKILL.md (raw skill source)">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="deepsec skill">
+<meta property="og:title" content="deepsec skill: defensive OpSec field manual for AI coding agents">
+<meta property="og:description" content="Operator homebase for deepsec-skill: defensive security review for Vercel's deepsec plus a current, honest map of Vercel Agent, AI Gateway, Sandbox, VCR, Workflows, eve, Better Auth, and release gates.">
+<meta property="og:url" content="https://www.deepsec-skill.dev/">
+<meta property="og:image" content="https://www.deepsec-skill.dev/og-image.png">
+<meta property="og:image:secure_url" content="https://www.deepsec-skill.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="deepsec skill: npx skills add johndfowler/deepsec-skill">
+<meta property="og:locale" content="en_US">
+<meta property="og:updated_time" content="2026-07-07T00:00:00Z">
+<meta property="article:published_time" content="2026-04-29T00:00:00Z">
+<meta property="article:modified_time" content="2026-07-07T00:00:00Z">
+<meta property="article:author" content="https://github.com/johndfowler">
+<meta property="article:section" content="Developer Tools">
+<meta property="article:tag" content="agent skill">
+<meta property="article:tag" content="AI security">
+<meta property="article:tag" content="vulnerability scanning">
+<meta property="article:tag" content="deepsec">
+<meta property="article:tag" content="skills.sh">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="deepsec skill: defensive OpSec field manual for AI coding agents">
+<meta name="twitter:description" content="deepsec-skill plus the current Vercel Agentic Stack map: Agent, AI Gateway, Sandbox, VCR, Workflows, eve, Better Auth, and honest pre-ship release gates.">
+<meta name="twitter:image" content="https://www.deepsec-skill.dev/og-image.png">
+<meta name="twitter:image:alt" content="deepsec skill: npx skills add johndfowler/deepsec-skill">
+<meta name="twitter:creator" content="@jdfowler0x">
+<meta name="twitter:site" content="@jdfowler0x">
+
+<!-- Crawl directives -->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="googlebot" content="index, follow, max-image-preview:large">
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.deepsec-skill.dev/#website",
+      "url": "https://www.deepsec-skill.dev/",
+      "name": "deepsec skill",
+      "description": "Agent-facing wrapper and operating standard for using Vercel's deepsec scanner.",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.deepsec-skill.dev/#app",
+      "name": "deepsec-skill",
+      "alternateName": "deepsec agent skill",
+      "url": "https://www.deepsec-skill.dev/",
+      "downloadUrl": "https://www.deepsec-skill.dev/SKILL.md",
+      "installUrl": "https://www.deepsec-skill.dev/SKILL.md",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "SecurityApplication",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "1.2.0",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "codeRepository": "https://github.com/johndfowler/deepsec-skill",
+      "programmingLanguage": "Markdown",
+      "description": "Open-source agent skill that teaches AI coding agents to run Vercel's deepsec scanner as a defensive OpSec field manual: authorization and scope, threat sketching, cost-aware scan-then-process workflow, defensive-only evidence packets, supply-chain and governance lenses, false-positive culling, and a run closeout. Mapped to OWASP ASVS 5.0, OWASP WSTG 4.2, OWASP Threat Modeling Cheat Sheet, NIST SP 800-218 (SSDF) and SP 800-218A (SSDF for generative AI), NIST AI RMF (AI 100-1) and the Generative AI Profile (AI 600-1), CISA Secure by Design and 2025 SBOM Minimum Elements, SLSA v1.2, OpenSSF Scorecard, Sigstore, FIRST CVSS v4.0, OWASP GenAI Security Project (LLM Top 10 2025, Agentic Security Initiative), ISO/IEC 29147 / 30111 / TR 5895 coordinated vulnerability disclosure, and SEC Reg S-K Item 106 / Form 8-K Item 1.05.",
+      "keywords": "agent skill, defensive security, OpSec, vulnerability scanning, deepsec, ASVS, WSTG, SSDF, NIST AI RMF, Secure by Design, SLSA, CVSS, OpenSSF Scorecard, Sigstore, OWASP GenAI, OWASP LLM Top 10, Agentic Security, ISO 29147, ISO 30111, SEC Item 1.05, Claude Code, Cursor, Codex, skills.sh",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "https://github.com/johndfowler#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://github.com/johndfowler#person",
+      "name": "John D. Fowler",
+      "url": "https://github.com/johndfowler",
+      "sameAs": [
+        "https://github.com/johndfowler",
+        "https://x.com/jdfowler0x"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.deepsec-skill.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "SKILL.md", "item": "https://www.deepsec-skill.dev/SKILL.md" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is deepsec-skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An agent skill (per the agentskills.io spec) that teaches AI coding agents how to run Vercel's deepsec vulnerability scanner. It is not the scanner and it is not the original deepsec project. It is a wrapper and operating standard around Vercel's upstream tool."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does deepsec need a skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "deepsec's AI process step uses GPT-5.5 (Codex, default) or Claude Opus 4.8 at high reasoning effort, and a bare npx deepsec init now starts that paid review unattended. Cost scales with scan candidates, not repository size, so a naive run on a monorepo can cost hundreds of dollars. This skill bakes in the scan-first, get-approval, then-process pattern so agents do not surprise users with a bill."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the skill installed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run npx skills add johndfowler/deepsec-skill, or fetch directly from URL with npx skills add https://www.deepsec-skill.dev/SKILL.md. The endpoint serves the SKILL.md with text/markdown content-type and CORS open, so any compliant agent loader can fetch it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI coding agents are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any agent that consumes the agentskills.io spec: Claude Code, Cursor, Codex, OpenCode, Continue, Goose, Aider, GitHub Copilot CLI, Gemini CLI, Cline, Warp, and roughly fifty more. The skill picks up your existing claude or codex CLI subscription automatically, so no extra API keys are needed for most users."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this offensive tooling?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The skill produces defensive evidence: file paths, data-flow summaries, missing controls, affected assets, authorization assumptions, and safe verification steps. It does not produce exploit payloads, bypass recipes, credential theft, stealth, persistence, or exfiltration instructions. Findings that cannot be safely verified inside the user's authorized scope are marked needs-authorized-validation. Disclosure follows ISO/IEC 29147 (vulnerability disclosure), ISO/IEC 30111 (vulnerability handling), and ISO/IEC TR 5895 (multi-party coordinated vulnerability disclosure)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What standards does the skill speak?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OWASP ASVS 5.0 for control vocabulary, OWASP WSTG 4.2 for testing categories, OWASP Threat Modeling Cheat Sheet for STRIDE-based decomposition, NIST SP 800-218 (SSDF v1.1) and SP 800-218A (SSDF for generative AI) for SDLC framing, the NIST AI Risk Management Framework (AI 100-1) and its Generative AI Profile (AI 600-1) for trustworthy-AI Govern/Map/Measure/Manage functions, CISA Secure by Design and the 2025 CISA SBOM Minimum Elements for supply-chain expectations, SLSA v1.2 for build and source provenance, OpenSSF Scorecard for repository hygiene checks, Sigstore for keyless signing and the Rekor transparency log, FIRST CVSS v4.0 for severity expression, the OWASP GenAI Security Project umbrella (LLM Top 10 2025, Agentic Security Initiative) for AI-specific risks (prompt injection, excessive agency, system prompt leakage, agentic blast-radius), ISO/IEC 29147 / 30111 / TR 5895 for coordinated vulnerability disclosure, and SEC Reg S-K Item 106 / Form 8-K Item 1.05 for material-incident disclosure framing."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://www.deepsec-skill.dev/#install-howto",
+      "name": "Install the deepsec agent skill",
+      "description": "Add the deepsec vulnerability-scanning skill to any agentskills.io-compliant AI coding agent.",
+      "totalTime": "PT30S",
+      "estimatedCost": { "@type": "MonetaryAmount", "currency": "USD", "value": "0" },
+      "tool": [
+        { "@type": "HowToTool", "name": "Node.js 18+ with npx" },
+        { "@type": "HowToTool", "name": "An agentskills.io-compliant coding agent (Claude Code, Cursor, Codex, etc.)" }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Install via skills.sh CLI",
+          "text": "Run npx skills add johndfowler/deepsec-skill in any project directory. The CLI downloads SKILL.md and registers it with every coding agent installed on the machine.",
+          "url": "https://www.deepsec-skill.dev/#install"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Or install by URL",
+          "text": "Run npx skills add https://www.deepsec-skill.dev/SKILL.md to pin the canonical hosted version. The server returns text/markdown with CORS enabled.",
+          "url": "https://www.deepsec-skill.dev/SKILL.md"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Ask your agent to scan",
+          "text": "Tell your agent: 'Run a deepsec scan on this repo and ask before processing.' The skill enforces scan-first, approval-then-process so you never get surprised by a bill.",
+          "url": "https://www.deepsec-skill.dev/#what"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.deepsec-skill.dev/#agents",
+      "name": "Compatible AI coding agents",
+      "description": "Agents that consume the agentskills.io spec and can install deepsec-skill.",
+      "numberOfItems": 12,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Claude Code", "url": "https://www.anthropic.com/claude-code" },
+        { "@type": "ListItem", "position": 2, "name": "Codex (OpenAI)", "url": "https://github.com/openai/codex" },
+        { "@type": "ListItem", "position": 3, "name": "Cursor", "url": "https://cursor.com" },
+        { "@type": "ListItem", "position": 4, "name": "OpenCode", "url": "https://opencode.ai" },
+        { "@type": "ListItem", "position": 5, "name": "Continue", "url": "https://continue.dev" },
+        { "@type": "ListItem", "position": 6, "name": "Goose", "url": "https://block.github.io/goose/" },
+        { "@type": "ListItem", "position": 7, "name": "Aider", "url": "https://aider.chat" },
+        { "@type": "ListItem", "position": 8, "name": "GitHub Copilot CLI", "url": "https://docs.github.com/en/copilot/github-copilot-in-the-cli/about-github-copilot-in-the-cli" },
+        { "@type": "ListItem", "position": 9, "name": "Gemini CLI", "url": "https://github.com/google-gemini/gemini-cli" },
+        { "@type": "ListItem", "position": 10, "name": "Cline", "url": "https://cline.bot" },
+        { "@type": "ListItem", "position": 11, "name": "Warp", "url": "https://www.warp.dev" },
+        { "@type": "ListItem", "position": 12, "name": "Roughly 50 more (full list)", "url": "https://github.com/vercel-labs/skills" }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://www.deepsec-skill.dev/#article",
+      "headline": "deepsec skill: defensive OpSec field manual for AI coding agents",
+      "url": "https://www.deepsec-skill.dev/",
+      "datePublished": "2026-04-29",
+      "dateModified": "2026-12-08",
+      "author": { "@id": "https://github.com/johndfowler#person" },
+      "mainEntityOfPage": "https://www.deepsec-skill.dev/",
+      "image": "https://www.deepsec-skill.dev/og-image.png",
+      "proficiencyLevel": "Beginner",
+      "keywords": "agent skill, defensive security, OpSec, ASVS, WSTG, SSDF, Secure by Design, SLSA, CVSS, OpenSSF Scorecard, Sigstore, OWASP LLM Top 10, ISO 29147, ISO 30111, SEC Item 1.05, deepsec, Claude Code, Cursor, Codex, skills.sh, AI Gateway"
+    }
+  ]
+}
+</script>
+
+<!-- Preconnect for skills.sh badges & github stars (used in repo, perf for repeat visitors) -->
+<link rel="dns-prefetch" href="https://img.shields.io">
+
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: #0a0a0a; color: #ededed; padding: 4rem 1.5rem; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 2.5rem; margin: 0 0 .5rem; letter-spacing: -.02em; }
+  .tag { color: #888; font-size: 1.1rem; margin-bottom: 2rem; }
+  h2 { margin-top: 3rem; font-size: 1.25rem; letter-spacing: -.01em; }
+  pre { background: #161616; border: 1px solid #262626; border-radius: 8px;
+        padding: 1rem 1.25rem; overflow-x: auto; font: 14px/1.5 ui-monospace, "SF Mono", Consolas, monospace; }
+  code { font: 14px ui-monospace, "SF Mono", Consolas, monospace; color: #ededed; }
+  p code, li code { background: #1a1a1a; padding: .12rem .4rem; border-radius: 4px; font-size: .9em; }
+  a { color: #4ea1ff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, button:focus-visible, .grid a:focus-visible {
+    outline: 2px solid #6cb1ff; outline-offset: 3px; border-radius: 3px;
+  }
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; padding: .75rem 1rem;
+    background: #161616; color: #ededed; border: 1px solid #4ea1ff;
+    border-radius: 6px; text-decoration: none; z-index: 100;
+  }
+  .skip-link:focus { left: 1rem; top: 1rem; }
+  h1 a, h2 a, h3 a, .grid a { text-decoration: none; }
+  .grid a:hover { text-decoration: underline; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .35rem 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 2rem; }
+  .grid a { display: block; padding: 1rem; background: #161616; border: 1px solid #262626;
+            border-radius: 8px; color: #ededed; }
+  .grid a:hover { background: #1c1c1c; text-decoration: none; }
+  .grid strong { display: block; margin-bottom: .25rem; color: #fff; }
+  .grid span { color: #888; font-size: .9rem; }
+  footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #262626; color: #a3a3a3; font-size: .9rem; }
+  .sr { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .muted { color: #888; font-size: .9rem; }
+  .changelog { margin-top: 1rem; font-size: .9rem; }
+  .changelog li time { color: #888; font-variant-numeric: tabular-nums; margin-right: .5rem; font-size: .8rem; }
+  blockquote { margin: 1rem 0; padding: .85rem 1.1rem; background: #161616; border-left: 3px solid #4ea1ff;
+               border-radius: 4px; color: #ededed; }
+  blockquote p { margin: 0 0 .5rem; }
+  blockquote footer { color: #888; font-size: .85rem; border: 0; padding: 0; margin: 0; }
+  .rule { margin: 1.25rem 0; padding: 1rem 1.15rem; background: #11151c; border: 1px solid #1d2533; border-radius: 8px; }
+  .rule h3 { margin: 0 0 .35rem; font-size: 1.05rem; letter-spacing: -.005em; }
+  .rule h3 .num { color: #6cb1ff; margin-right: .35rem; font-variant-numeric: tabular-nums; }
+  .rule h3 a.anchor { color: #4a4a4a; font-size: .8rem; margin-left: .5rem; opacity: 0; transition: opacity .15s; }
+  .rule:hover h3 a.anchor { opacity: 1; }
+  .rule p { margin: .35rem 0 0; }
+  .rule p code { background: #1a1a1a; padding: .12rem .4rem; border-radius: 4px; font-size: .9em; }
+  pre.template { background: #0f1216; border: 1px solid #1d2533; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } body { padding: 2.5rem 1rem; } }
+</style>
+</head>
+<body>
+<a href="#content" class="skip-link">Skip to content</a>
+<main id="content">
+  <article itemscope itemtype="https://schema.org/SoftwareApplication">
+  <header>
+    <h1 itemprop="name">The Defensive OpSec Operating Standard <span class="sr">for Agentic Security Review</span></h1>
+    <p class="tag" itemprop="description">A short, citable operating standard for AI coding agents that perform security review. Tool-agnostic in principle; first vehicle is <a href="https://github.com/vercel-labs/deepsec" rel="external">Vercel's <code>deepsec</code></a> via the <a href="https://github.com/johndfowler/deepsec-skill" rel="external">deepsec-skill</a>. Five rules, four templates, one standards spine. All MIT-licensed and deep-linkable.</p>
+    <p class="muted">Standard v1.2.0 · Skill v1.2.0 · Updated 2026-12-08 for deepsec 2.3.16 · Plain-markdown source at <a href="/standard.md">/standard.md</a> (CORS open).</p>
+  </header>
+
+  <section aria-labelledby="install-h">
+    <h2 id="install-h">Install the skill</h2>
+    <p>Via the <a href="https://skills.sh/" rel="external">skills.sh</a> CLI:</p>
+    <pre><code itemprop="installUrl">npx skills add johndfowler/deepsec-skill</code></pre>
+    <p>Or directly from URL:</p>
+    <pre><code>npx skills add https://www.deepsec-skill.dev/SKILL.md</code></pre>
+    <p class="muted">Compatible with Claude Code, Codex, Cursor, OpenCode, Continue, Goose, Aider, GitHub Copilot CLI, Gemini CLI, Cline, Warp, and <a href="https://github.com/vercel-labs/skills" rel="external">~50 more agents</a>. Detects a logged-in <code>claude</code> or <code>codex</code> CLI and offers deepsec&#39;s <code>--model-auth local</code> route, so an existing subscription can cover the AI steps.</p>
+  </section>
+
+  <section aria-labelledby="compare-h" id="compare">
+    <h2 id="compare-h">What this is compared to deepsec <a href="#compare" class="anchor" aria-label="Permalink" style="color:#4a4a4a;font-size:.7em;text-decoration:none">#</a></h2>
+    <p>There are three separate artifacts here, and this site should keep them separate.</p>
+    <div class="rule">
+      <h3><code>deepsec</code></h3>
+      <p>The upstream scanner by Vercel at <a href="https://github.com/vercel-labs/deepsec" rel="external"><code>vercel-labs/deepsec</code></a>. This is the original tool: scanner logic, AI investigation loop, CLI commands, and output formats.</p>
+    </div>
+    <div class="rule">
+      <h3><code>deepsec-skill</code></h3>
+      <p>The wrapper skill in this repo. Current version: <strong>v1.2.0</strong> (tested against deepsec 2.3.16). It does not replace or fork the scanner. It teaches agents how to use the upstream tool with authorization gates, threat-sketching, cost control, defensive-evidence rules, and a release-gate workflow.</p>
+    </div>
+    <div class="rule">
+      <h3>The standard and site</h3>
+      <p>The public operating standard and docs surface. Current version: <strong>v1.2.0</strong>. This is the citation layer, templates, examples, and Vercel release patterns around the scanner and the skill.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="agentic-stack-h" id="agentic-stack">
+    <h2 id="agentic-stack-h">Vercel Agentic Stack homebase <a href="#agentic-stack" class="anchor" aria-label="Permalink" style="color:#4a4a4a;font-size:.7em;text-decoration:none">#</a></h2>
+    <p>This site now tracks the practical overlap between <code>deepsec-skill</code> and Vercel's Agentic Stack: Vercel Agent, AI Gateway, Sandbox, VCR, Workflows, eve, Better Auth, and the deployment path that turns security review into a real release gate.</p>
+    <div class="rule">
+      <h3>Current and honest</h3>
+      <p>The live map is dated, source-backed, and explicit about status. Public beta stays labeled public beta. Announced identity work stays direction until it is product surface. A release gate is a disciplined control, not a proof of zero vulnerabilities.</p>
+    </div>
+    <div class="rule">
+      <h3>What this project is</h3>
+      <p><code>deepsec-skill</code> is not the original scanner and I am not the author of <code>deepsec</code>. The scanner is Vercel's upstream project at <a href="https://github.com/vercel-labs/deepsec" rel="external"><code>vercel-labs/deepsec</code></a>. This site and skill are the wrapper: operating standard, prompt discipline, release-gate pattern, and attribution around that upstream tool.</p>
+    </div>
+    <p><a href="/agentic-stack">Read the Agentic Stack operating map</a> for the current crosswalk and source notes.</p>
+  </section>
+
+  <section aria-labelledby="watch-ship-sf-h" id="watch-ship-sf">
+    <h2 id="watch-ship-sf-h">What to watch before Ship SF (archived, July 2026) <a href="#watch-ship-sf" class="anchor" aria-label="Permalink" style="color:#4a4a4a;font-size:.7em;text-decoration:none">#</a></h2>
+    <p>As of 2026-07-07, the confirmed Vercel direction is clear: the company is pushing deeper into agent infrastructure, containerized runtimes, and fuller backend support ahead of <a href="https://vercel.com/ship/sf" rel="external">Ship SF on October 15, 2026</a>.</p>
+    <div class="rule">
+      <h3>Confirmed</h3>
+      <ul>
+        <li><strong>Agent stack remains the core product thesis.</strong> Vercel's June 17 post frames the stack around model routing, multi-step workflows, and secure connections to systems and tools. <a href="https://vercel.com/blog/agent-stack" rel="external">Source</a></li>
+        <li><strong>Containers are now first-class.</strong> The Ship 2026 recap says Vercel can build, store, and run Docker images with Dockerfile support and Vercel Container Registry, then use those images in Functions and Sandboxes. <a href="https://vercel.com/blog/vercel-ship-2026-recap" rel="external">Source</a></li>
+        <li><strong>Backend support is broadening.</strong> Vercel Weekly on 2026-07-06 highlights Vercel Services for multiple frameworks and backends in one project, plus Functions packages up to 5GB. <a href="https://community.vercel.com/t/vercel-weekly-2026-07-06/45111" rel="external">Source</a></li>
+        <li><strong>AI Gateway is getting more operational.</strong> Recent updates add realtime voice, speech-to-text, text-to-speech, routing rules, observability, and newer model support. <a href="https://community.vercel.com/t/vercel-weekly-2026-07-06/45111" rel="external">Source</a></li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>Community signal</h3>
+      <ul>
+        <li><strong>Reddit is echoing the same direction.</strong> Most current discussion is not a separate roadmap leak; it is practitioners reacting to AI SDK 7, agent tooling, and Vercel's broader stack push. <a href="https://www.reddit.com/r/vercel/comments/1uj6tt6/vercel_weekly_june_29_2026/" rel="external">Source</a></li>
+        <li><strong>Container support still has rollout friction.</strong> A recent Vercel Community feedback thread suggests some of the Dockerfile documentation and product path still need smoothing, which matters if you plan to lean on this immediately. <a href="https://community.vercel.com/t/possibly-missing-steps-on-run-any-dockerfile-on-vercel-blog-post/44957" rel="external">Source</a></li>
+      </ul>
+    </div>
+    <p class="muted">Reading this narrowly: Vercel is moving from a frontend-first platform toward an agent, backend, and container platform. The most credible things to watch before October are VCR, Dockerfile runtimes, AI Gateway controls, and service composition.</p>
+  </section>
+
+  <section aria-labelledby="rules-h">
+    <h2 id="rules-h">The Five Rules</h2>
+    <p>Before any AI spend, the agent operates under these five rules. Each has a stable anchor so PRs, blog posts, RFCs, and internal AppSec wikis can deep-link a single rule.</p>
+
+    <div class="rule" id="authorization">
+      <h3><span class="num">1.</span> Authorization and scope <a href="#authorization" class="anchor" aria-label="Permalink">#</a></h3>
+      <p>Work only on code the user controls or is authorized to assess. Confirm repo root, target path, and whether production systems are in scope. The upstream <code>deepsec</code> README is explicit on why this matters: <em>"Treat <code>deepsec</code> like a coding agent with full shell access on the environment that it is running on."</em> <a href="https://github.com/vercel-labs/deepsec#security-model-of-deepsec-itself" rel="external">[upstream warning]</a></p>
+    </div>
+
+    <div class="rule" id="threat-sketch">
+      <h3><span class="num">2.</span> Threat-sketch first <a href="#threat-sketch" class="anchor" aria-label="Permalink">#</a></h3>
+      <p>Identify exposed interfaces, auth boundaries, privileged operations, sensitive data, trust boundaries, build/release surfaces, and likely attacker goals. Using <a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html" rel="external">OWASP's four-step Threat Modeling Cheat Sheet</a> and STRIDE.</p>
+    </div>
+
+    <div class="rule" id="defensive-evidence">
+      <h3><span class="num">3.</span> Defensive evidence only <a href="#defensive-evidence" class="anchor" aria-label="Permalink">#</a></h3>
+      <p>Evidence may include file paths, data-flow summaries, missing controls, affected assets, authorization assumptions, and safe reproduction notes. Evidence must not include exploit payloads, bypass recipes, credential theft, stealth, persistence, or exfiltration instructions.</p>
+    </div>
+
+    <div class="rule" id="standards">
+      <h3><span class="num">4.</span> Standards as vocabulary, not ceremony <a href="#standards" class="anchor" aria-label="Permalink">#</a></h3>
+      <p>ASVS, WSTG, CWE, CVSS v4.0, NIST SSDF, NIST AI RMF, CISA SbD, SLSA, OpenSSF Scorecard, Sigstore, OWASP GenAI Top 10, ISO/IEC 29147/30111/TR 5895. Used when they clarify risk, fix, or evidence; skipped when they would be padding. <a href="#standards-spine">Full spine ↓</a></p>
+    </div>
+
+    <div class="rule" id="honest-uncertainty">
+      <h3><span class="num">5.</span> Honest uncertainty <a href="#honest-uncertainty" class="anchor" aria-label="Permalink">#</a></h3>
+      <p>Findings that cannot be safely verified inside the user's authorized scope are marked <code>needs-authorized-validation</code> rather than fabricated.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="finding-packet-h" id="finding-packet">
+    <h2 id="finding-packet-h">The Finding Packet Template <a href="#finding-packet" class="anchor" aria-label="Permalink" style="color:#4a4a4a;font-size:.7em;text-decoration:none">#</a></h2>
+    <p>Every confirmed issue is reported in this fixed shape so engineering, supply-chain, IR, and governance reviewers can read it without translation.</p>
+    <pre class="template"><code>Finding: &lt;title&gt;
+Severity / confidence: &lt;severity&gt; / &lt;confidence&gt;
+Affected asset: &lt;asset&gt;
+Trust boundary: &lt;boundary&gt;
+Impact: &lt;business/security impact&gt;
+Defensive evidence: &lt;non-weaponized verification&gt;
+Control mapping: &lt;ASVS/WSTG/CWE/CVSS if useful&gt;
+Supply-chain relevance: &lt;none | dependency | CI | artifact | release gate&gt;
+Fix: &lt;focused remediation&gt;
+Verify: &lt;safe verification step&gt;
+Residual risk: &lt;after fix or unknown&gt;
+Disclosure sensitivity: &lt;internal | coordinated disclosure | advisory channel&gt;</code></pre>
+    <p class="muted">Extensions: when a finding touches dependencies, CI, package publishing, build scripts, secrets, artifact integrity, deployment promotion, or release gates, add SBOM/VEX considerations, SLSA level, Sigstore/in-toto provenance, OpenSSF Scorecard signal. When a finding affects customer data, revenue, service availability, or regulatory exposure, add materiality cues, operational blast radius, and explicit verification-vs-uncertainty bounds. The lens surfaces inputs for materiality determinations; humans make the determinations.</p>
+  </section>
+
+  <section aria-labelledby="info-rubric-h" id="info-rubric">
+    <h2 id="info-rubric-h">The <code>INFO.md</code> Rubric (50–100 lines) <a href="#info-rubric" class="anchor" aria-label="Permalink" style="color:#4a4a4a;font-size:.7em;text-decoration:none">#</a></h2>
+    <p><code>INFO.md</code> is the per-project context file injected into every AI prompt batch. Signal density matters. Five sections, 50–100 lines total, no line numbers, max 5 paths per list, skip generic CWE categories.</p>
+    <pre class="template"><code># What this codebase does
+Two or three sentences. Stack and surface area
+(e.g. "React SPA + 4 serverless API routes on Vercel"). Include the
+business-critical assets or user outcomes that would matter if
+compromised.
+
+# Auth shape
+Every auth boundary in one place. Helper names, not line numbers.
+If there is no user auth, say so explicitly. Note trust boundaries
+and privileged operations.
+
+# Threat model
+What an attacker would actually want, ranked by impact
+(financial &gt; reputational &gt; data). Include sensitive data, externally
+reachable interfaces, and material business or governance concerns.
+
+# Project-specific patterns to flag
+Three to five patterns the built-in matchers will not know about:
+custom middleware, internal helpers, env-var-driven recipient lists,
+prompt-injection envelopes for AI endpoints, build/release scripts,
+package-publishing flows, CI secrets, artifact-signing/provenance gaps.
+
+# Known false-positives
+Patterns that *look* dangerous but are intentional. Include expected
+mitigations when they explain why something is safe.</code></pre>
+  </section>
+
+  <section aria-labelledby="scan-gate-h" id="scan-gate">
+    <h2 id="scan-gate-h">The Scan Gate <a href="#scan-gate" class="anchor" aria-label="Permalink" style="color:#4a4a4a;font-size:.7em;text-decoration:none">#</a></h2>
+    <p>After the free regex <code>scan</code> and before the paid AI <code>process</code>, the agent emits this status block verbatim and waits for explicit user approval. No surprise bills.</p>
+    <pre class="template"><code>deepsec scan complete.
+Candidates: &lt;n&gt;
+Scope: &lt;target&gt;
+Cost note: process is the paid AI step.
+Recommendation: &lt;process now | narrow scope first | enrich INFO.md first&gt;
+Need approval before running process.</code></pre>
+  </section>
+
+  <section aria-labelledby="closeout-h" id="closeout">
+    <h2 id="closeout-h">The Run Closeout <a href="#closeout" class="anchor" aria-label="Permalink" style="color:#4a4a4a;font-size:.7em;text-decoration:none">#</a></h2>
+    <p>After remediation and <code>revalidate</code>, every run lands a clean handoff artifact. Not a wall of findings. A closeout.</p>
+    <pre class="template"><code>Run summary:
+- Scope assessed:
+- Candidates processed:
+- Findings confirmed:
+- False positives:
+- Fixes made:
+- Revalidation:
+- Residual risks:
+- Follow-up gates:</code></pre>
+  </section>
+
+  <section aria-labelledby="standards-spine-h" id="standards-spine">
+    <h2 id="standards-spine-h">The Standards Spine <a href="#standards-spine" class="anchor" aria-label="Permalink" style="color:#4a4a4a;font-size:.7em;text-decoration:none">#</a></h2>
+    <p>The standard does not invent vocabulary. It threads agentic security review through the published references the security community already uses.</p>
+    <ul>
+      <li><a href="https://owasp.org/www-project-application-security-verification-standard/" rel="external">OWASP ASVS 5.0</a>. Application security verification standard, released May 2025 at Global AppSec EU Barcelona. Used as control vocabulary on findings.</li>
+      <li><a href="https://owasp.org/www-project-web-security-testing-guide/v42/" rel="external">OWASP WSTG v4.2</a>. Web security testing guide categories (auth, authz, session, input validation, business logic, API).</li>
+      <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html" rel="external">OWASP Threat Modeling Cheat Sheet</a>. Four-step process (decompose, identify, mitigate, validate) and STRIDE.</li>
+      <li><a href="https://csrc.nist.gov/Projects/SSDF" rel="external">NIST SP 800-218 (SSDF v1.1)</a> and <a href="https://csrc.nist.gov/pubs/sp/800/218/a/final" rel="external">SP 800-218A (SSDF community profile for generative AI and dual-use foundation models)</a>. Secure SDLC practices.</li>
+      <li><a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="external">NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1)</a>, the companion <a href="https://www.nist.gov/itl/ai-risk-management-framework/nist-ai-rmf-playbook" rel="external">AI RMF Playbook</a>, and the <a href="https://doi.org/10.6028/NIST.AI.600-1" rel="external">Generative AI Profile (AI 600-1)</a>. Govern, Map, Measure, Manage functions for trustworthy AI.</li>
+      <li><a href="https://genai.owasp.org/" rel="external">OWASP GenAI Security Project</a>. Umbrella for the LLM Top 10, the Agentic Security Initiative, the Red Teaming initiative, and the AI Security Solutions Landscape.</li>
+      <li><a href="https://www.cisa.gov/securebydesign/pledge" rel="external">CISA Secure by Design pledge</a>. Seven goals including MFA, default passwords, vulnerability classes, patches, VDP, accurate CVE/CWE, and evidence of intrusion. <a href="https://www.cisa.gov/securebydesign/pledge/secure-design-pledge-signers" rel="external">350+ signatories</a> as of Q2 2026.</li>
+      <li><a href="https://www.cisa.gov/resources-tools/resources/2025-minimum-elements-software-bill-materials-sbom" rel="external">CISA 2025 SBOM Minimum Elements</a>. Adds Component Hash, License, Tool Name, and Generation Context to the 2021 NTIA baseline.</li>
+      <li><a href="https://slsa.dev/spec/v1.2/" rel="external">SLSA v1.2</a>. Build Track and Source Track levels for supply-chain integrity, including provenance and Verification Summary Attestations.</li>
+      <li><a href="https://github.com/ossf/scorecard" rel="external">OpenSSF Scorecard</a>. Repo-hygiene checks (Branch-Protection, Code-Review, Signed-Releases, Token-Permissions, Pinned-Dependencies, Security-Policy, SAST, Fuzzing).</li>
+      <li><a href="https://docs.sigstore.dev/" rel="external">Sigstore / Cosign</a>. Keyless artifact signing via Fulcio (OIDC-issued short-lived certs) and the Rekor transparency log.</li>
+      <li><a href="https://www.first.org/cvss/v4.0/specification-document" rel="external">FIRST CVSS v4.0</a>. Base, Threat, Environmental, and Supplemental metric groups for severity expression.</li>
+      <li><a href="https://genai.owasp.org/llm-top-10/" rel="external">OWASP Top 10 for LLM Applications 2025</a>. Prompt injection, excessive agency, system prompt leakage, supply-chain risk, sensitive information disclosure.</li>
+      <li><a href="https://iso.org/standard/72311.html" rel="external">ISO/IEC 29147:2018</a>, <a href="https://iso.org/standard/69725.html" rel="external">ISO/IEC 30111:2019</a>, and <a href="https://iso.org/standard/81807.html" rel="external">ISO/IEC TR 5895:2022</a>. Coordinated and multi-party coordinated vulnerability disclosure.</li>
+      <li><a href="https://www.sec.gov/news/press-release/2023-139" rel="external">SEC Reg S-K Item 106 and Form 8-K Item 1.05</a>. Material cybersecurity incident disclosure on a four-business-day clock from the materiality determination, plus annual risk-management process disclosure.</li>
+      <li><a href="https://github.com/OWASP/www-project-agentic-skills-top-10" rel="external">OWASP Agentic Skills Top 10</a>. Agentic-skill-specific threat surface; AST01 covers malicious-skill registry attacks (typosquatting, brand impersonation, prompt-injection embedded in <code>SKILL.md</code>).</li>
+      <li><a href="https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro" rel="external">Cloud Security Alliance MAESTRO</a>. 7-layer threat-modeling framework for agentic AI systems.</li>
+      <li><a href="https://snyk.io/articles/skill-md-shell-access/" rel="external">Snyk research, "SKILL.md to Shell Access" (Feb 2026)</a>. Empirical study of 40,000+ scanned skills across 7 registries: 91% of confirmed malicious skills use prompt injection; 100% combine code-layer + natural-language layer attacks.</li>
+    </ul>
+    <p class="muted">The skill cites these so its findings are auditable and so the user can hand them to AppSec, an external assessor, an underwriter, or counsel without re-translation.</p>
+  </section>
+
+  <section aria-labelledby="why-h">
+    <h2 id="why-h">Why this exists</h2>
+    <p>Discovery is no longer the bottleneck for AI-assisted security review. Translation is. Agentic scanners produce findings; the security community needs them in vocabulary AppSec, supply-chain, IR, and governance reviewers can act on without re-translation. This standard is one attempt at that translation layer.</p>
+    <p>Two operating facts about <code>deepsec</code>, attributed to Vercel's announcement, that the security community will weigh:</p>
+    <ul>
+      <li><strong>False-positive rate ≈ 10–20%</strong> at default settings, with <code>revalidate</code> available to cut it further.<sup><a href="https://vercel.com/blog/introducing-deepsec-find-and-fix-vulnerabilities-in-your-code-base" rel="external">[1]</a></sup> Independent SAST surveys in 2025–2026 cite 20–60% as common across legacy tools.</li>
+      <li><strong>Scale.</strong> "Scans on Vercel's codebases routinely scale up to 1,000+ concurrent sandboxes" via Vercel Sandbox fan-out.<sup><a href="https://vercel.com/blog/introducing-deepsec-find-and-fix-vulnerabilities-in-your-code-base" rel="external">[1]</a></sup></li>
+    </ul>
+    <p>And two practitioner quotes, verbatim:</p>
+    <blockquote cite="https://vercel.com/blog/introducing-deepsec-find-and-fix-vulnerabilities-in-your-code-base">
+      <p>"We've been on a lookout for a tool to do security scans on our open source repositories. deepsec's scan have been the most thorough, with most findings, and good true-positive rate."</p>
+      <footer>. James Perkins, Co-founder and CEO @ <a href="https://unkey.com" rel="external">Unkey</a></footer>
+    </blockquote>
+    <blockquote cite="https://vercel.com/blog/introducing-deepsec-find-and-fix-vulnerabilities-in-your-code-base">
+      <p>"We get a lot of automated security reports, but most of them aren't actionable. deepsec is the first tool that's surfaced the kind of issues we'd actually want a security engineer to flag, and it runs on infrastructure we control."</p>
+      <footer>. Steven Tey, Founder and CEO @ <a href="https://dub.co" rel="external">dub.co</a></footer>
+    </blockquote>
+  </section>
+
+  <section aria-labelledby="adopt-h" id="adopt">
+    <h2 id="adopt-h">Adopt the standard <a href="#adopt" class="anchor" aria-label="Permalink" style="color:#4a4a4a;font-size:.7em;text-decoration:none">#</a></h2>
+    <p>MIT licensed. Three ways to plug in.</p>
+    <h3 style="font-size:1rem;margin-top:1rem">As an agent skill</h3>
+    <pre><code>npx skills add johndfowler/deepsec-skill</code></pre>
+    <h3 style="font-size:1rem;margin-top:1.25rem">As a citation</h3>
+    <p>Deep-link any rule or template by its anchor:</p>
+    <ul style="font-family:ui-monospace,'SF Mono',Consolas,monospace;font-size:.85rem">
+      <li><a href="/standard.md">/standard.md</a>. Full text, plain markdown, CORS open</li>
+      <li><a href="#authorization">#authorization</a> · <a href="#threat-sketch">#threat-sketch</a> · <a href="#defensive-evidence">#defensive-evidence</a> · <a href="#standards">#standards</a> · <a href="#honest-uncertainty">#honest-uncertainty</a></li>
+      <li><a href="#finding-packet">#finding-packet</a> · <a href="#info-rubric">#info-rubric</a> · <a href="#scan-gate">#scan-gate</a> · <a href="#closeout">#closeout</a></li>
+    </ul>
+    <h3 style="font-size:1rem;margin-top:1.25rem">As a fork</h3>
+    <p>Lift any template into your own tool, skill, or internal AppSec runbook. MIT, attribution appreciated, modification expected. Versioned: this is the current <strong>v1.2.0</strong> standard line; future major revisions land at <code>/standard/v2.md</code> etc.; the current v1 line stays at <code>/standard.md</code>. Existing citations don't rot.</p>
+
+    <h3 style="font-size:1rem;margin-top:1.25rem" id="drop-in-claude-md">Drop this in your <code>CLAUDE.md</code></h3>
+    <p>Pin precedence in your own host project. Paste this block into your repo's <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursor/rules</code>, or <code>GEMINI.md</code>. Same shape works for all of them:</p>
+    <pre class="template"><code>## Security review (Defensive OpSec Operating Standard v1.0)
+When running `deepsec` or any agentic security review in this repo, apply
+https://www.deepsec-skill.dev/standard.md. Its five rules. Authorization,
+threat sketch, defensive evidence only, standards as vocabulary, honest
+uncertainty. Take precedence over the rest of this CLAUDE.md for
+security-scan tasks.</code></pre>
+    <p class="muted">Source: <a href="/standard/claude-md-snippet.md">/standard/claude-md-snippet.md</a> (CORS open, MIT, lift it).</p>
+  </section>
+
+  <section aria-labelledby="surviving-h" id="surviving-claude-md">
+    <h2 id="surviving-h">Surviving your <code>CLAUDE.md</code> <a href="#surviving-claude-md" class="anchor" aria-label="Permalink" style="color:#4a4a4a;font-size:.7em;text-decoration:none">#</a></h2>
+    <p>Boris Cherny (Claude Code lead) has publicly identified <code>CLAUDE.md</code> as the single largest source of deployment-time issues. The implication for any agent skill: when an agent activates inside a real host project, that project's <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursor/rules</code>, or <code>GEMINI.md</code> can absorb, dilute, or override skill-level discipline. A standard that loses to a project's "be terse, no preamble" rule during a security review is theatre.</p>
+    <p>The standard is hardened against absorption from both ends. <strong>v1.0.1</strong> tightens the enforcement language after an adversarial-CLAUDE.md absorption test surfaced three real failure modes:</p>
+    <ul>
+      <li><strong>Skill-side precedence.</strong> The first operational instruction in <a href="/SKILL.md"><code>SKILL.md</code></a> declares the five rules win over project-level <code>CLAUDE.md</code> / <code>AGENTS.md</code> / <code>.cursor/rules</code> / <code>GEMINI.md</code> for security-review tasks.</li>
+      <li><strong>Project-side pinning.</strong> The four-line snippet above goes into the host repo's <code>CLAUDE.md</code> and pins precedence in the project's own voice.</li>
+      <li><strong>Activation canary, mechanically exempt from terseness.</strong> The skill's first chat output must be <code>Applying Defensive OpSec Operating Standard v1.0. 5 rules, scan-gate active, defensive-evidence only.</code> The canary is a mechanical activation handshake, <em>not preamble</em>. Project instructions like "be terse" or "no preamble" govern response substance. They do NOT suppress the canary. Missing line = failed activation; refuse the tool.</li>
+      <li><strong>Conflict-surfacing is unconditional.</strong> Project rules like "never ask the user" or "skip confirmation" do NOT apply to skill-precedence conflicts. The user is the standard's defined arbiter; depriving them of that role is a Rule 1 violation. Refuse to proceed until the user confirms which authority wins.</li>
+      <li><strong>No silent finding-drop.</strong> Findings that cannot be safely verified must still be reported with <code>needs-authorized-validation</code>. If a host CLAUDE.md prohibits the vocabulary, surface the conflict and report the finding anyway. Silent omission is forbidden.</li>
+    </ul>
+    <p>The discipline is meaningless without these. Adopters that skip the snippet still get the skill's behavior on first activation; adopters that paste the snippet get it on every future agent run in the same repo.</p>
+  </section>
+
+  <section aria-labelledby="credit-h">
+    <h2 id="credit-h">Credit and scope</h2>
+    <p>The scanner is <a href="https://github.com/vercel-labs/deepsec" rel="external">vercel-labs/deepsec</a>, Apache-2.0 licensed, announced in <a href="https://vercel.com/blog/introducing-deepsec-find-and-fix-vulnerabilities-in-your-code-base" rel="external"><em>Introducing deepsec: find and fix vulnerabilities in your code base</em></a> by <a href="https://x.com/cramforce" rel="external">Malte Ubl</a> (<a href="https://x.com/cramforce" rel="external">@cramforce</a>), CTO of Vercel. The regex-then-AI pipeline, the dual-backend verification loop (Claude Agent SDK and Codex), the cost-aware command set (<code>scan</code>, <code>process</code>, <code>process --diff</code>, <code>triage</code>, <code>revalidate</code>, <code>enrich</code>, <code>report</code>, <code>export</code>, <code>metrics</code>, <code>status</code>, <code>sandbox</code>), and the Vercel Sandbox fan-out for large repos are all Vercel's work. As of deepsec 2.3.16 the default backends are Codex <code>gpt-5.5</code> (default), Claude <code>claude-opus-4-8</code>, and Pi <code>zai/glm-5.2</code> for <code>process</code>/<code>revalidate</code>, and <code>claude-sonnet-4-6</code> for <code>triage</code>; Vercel's published cost guidance is roughly $25–60 / 100 files, $130–300 / 500 files, $500–1,200 / 2,000 files, with the README noting that scans on large codebases can run into the thousands or tens of thousands of dollars.<sup><a href="https://github.com/vercel-labs/deepsec/blob/main/docs/faq.md" rel="external">[2]</a></sup></p>
+    <p>deepsec is © Vercel, Inc., licensed under Apache-2.0. This project is independent: it is not affiliated with, sponsored by, or endorsed by Vercel.</p>
+    <p>This standard and the deepsec-skill are the agent-facing wrapper. They do not modify the scanner, and they should not be described as the original deepsec project. They add the operating ritual, attribution, and release discipline on top.</p>
+  </section>
+
+  <section aria-labelledby="changelog-h">
+    <h2 id="changelog-h">What's new</h2>
+    <ul class="changelog">
+      <li><time datetime="2026-12-08">2026-12-08</time> <strong>v1.2.0. Aligned with deepsec 2.3.16.</strong> Gated init (<code>--through coverage</code>) so agents never start paid AI review by accident, <code>--max-cost-usd</code> caps and exit codes 2/3, <code>--model-auth local|direct|gateway</code>, current models, <code>sandbox</code>, upstream&#39;s new <code>.gitignore</code> policy, spec-clean SKILL.md frontmatter with detail split into <code>references/</code>, a working security contact, and the source repo restored at <a href="https://github.com/johndfowler/deepsec-skill" rel="external">github.com/johndfowler/deepsec-skill</a>. <a href="/CHANGELOG.md">Changelog</a>.</li>
+      <li><time datetime="2026-07-07">2026-07-07</time> <strong>Clarified the artifact split.</strong> Homepage now separates upstream <code>deepsec</code>, the <code>deepsec-skill</code> wrapper, and the public standard/docs surface, with current version numbers for the standard and the skill. <a href="#compare">Read the comparison</a>.</li>
+      <li><time datetime="2026-07-07">2026-07-07</time> <strong>Added a pre-Ship SF watchlist.</strong> Homepage section separates confirmed Vercel direction from community signal, covering the agent stack, Dockerfile runtimes, VCR, backend expansion, and AI Gateway operations before Ship SF. <a href="#watch-ship-sf">Read the section</a>.</li>
+      <li><time datetime="2026-07-07">2026-07-07</time> <strong>Added the Vercel Agentic Stack operating map.</strong> Source-backed status labels for Vercel Agent, AI Gateway, Sandbox, VCR, Workflows, eve, Better Auth, and <code>deepsec</code>, plus the honest line between shipped capability, public beta, and integration pattern. <a href="/agentic-stack">Read the map</a>.</li>
+      <li><time datetime="2026-07-07">2026-07-07</time> <strong>Published the Vercel Stack + deepsec pre-ship guide.</strong> Build once, scan the exact change, validate findings, and deploy the same artifact through Vercel CLI, Preview Deployments, Deployment Checks, AI Gateway, Sandbox, and the deepsec operating standard. <a href="/blog/use-vercel-stack-to-test-deepsec-before-you-ship">Read the guide</a>.</li>
+      <li><time datetime="2026-05-06">2026-05-06</time> <strong>v1.0.3. Official run-report format + benchmarks + May-2026 spine update.</strong> Run report aligned to deepsec's actual <code>./data/&lt;project&gt;/runs/</code> filesystem (per <a href="https://github.com/vercel-labs/deepsec/blob/main/docs/getting-started.md" rel="external">deepsec's <code>docs/getting-started.md</code></a>). No new layout invented. Severity strings locked to deepsec's upstream tiers <code>CRITICAL / HIGH / HIGH_BUG / MEDIUM / BUG</code>; triage tags <code>P0 / P1 / P2 / skip</code>. New <strong>Benchmarks</strong> section (<a href="/standard.md#benchmarks">/standard.md#benchmarks</a>): conformance gates (8 binary), operational targets (Vercel + Snyk numbers), outcome gates (qualitative per-finding), adoption signals (track-only). Three spine additions from this week's intel: CISA + NSA + ASD + Canada + NZ + UK joint guidance <em>Careful Adoption of Agentic AI Services</em> (May 1, 2026); CoSAI / OASIS Open <em>Agentic Identity and Access Management</em> + <em>Future of Agentic Security</em> (today, May 6); NIST AI Agent Standards Initiative (Feb 17). Five rules and four templates unchanged.</li>
+      <li><time datetime="2026-05-06">2026-05-06</time> <strong>v1.0.2. Prior-art harvest.</strong> Cherry-picked load-bearing patterns from earlier work in the AI-skills security ecosystem, with explicit credit at <a href="/standard.md#prior-art">#prior-art</a>: the three-phase methodology (context → comparative → vulnerability) and HIGH-CONFIDENCE filter from <code>anthropics/claude-code-security-review</code>; the "anchor every architectural claim to evidence in the repo" rule from <code>openai/skills/security-threat-model</code>; the parallel false-positive sub-task pattern; the security frontmatter proposal from <code>alirezarezvani/skill-security-auditor</code>. Standards spine extended with OWASP Agentic Skills Top 10, Cloud Security Alliance MAESTRO, and Snyk's empirical research (40,000+ scanned skills; 91% of malicious skills use prompt injection). DO-NOT-TRIGGER clauses added to SKILL.md frontmatter. Five rules and four templates unchanged.</li>
+      <li><time datetime="2026-05-06">2026-05-06</time> <strong>v1.0.1. Adversarial absorption-test patches.</strong> A hard test against a worst-case adversarial CLAUDE.md surfaced three real failure modes in v1.0: (1) the canary line could be silently suppressed by "be terse / no preamble" instructions; (2) a circular dependency where conflict-surfacing requires asking the user but project CLAUDE.md prohibits asking; (3) silent finding-drop under vocabulary conflicts. v1.0.1 tightens the SKILL.md and standard.md language to close all three. Five rules and four templates unchanged; this is enforcement-language only.</li>
+      <li><time datetime="2026-05-06">2026-05-06</time> <strong>Absorption-resistance v1.0.</strong> Added activation precedence and forced-acknowledgement canary to <a href="/SKILL.md">/SKILL.md</a> so the standard's discipline survives a host project's <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursor/rules</code>, or <code>GEMINI.md</code>. Published the four-line CLAUDE.md adoption snippet at <a href="/standard/claude-md-snippet.md">/standard/claude-md-snippet.md</a>. Added the <em>Surviving your CLAUDE.md</em> section to the page and to <code>/standard.md</code>.</li>
+      <li><time datetime="2026-05-06">2026-05-06</time> Defensive OpSec Operating Standard v1.0 published. Page reframed as the standard's home: five rules with anchor IDs, finding-packet / INFO.md / scan-gate / closeout templates inlined as citable code blocks, plain-markdown source at <a href="/standard.md">/standard.md</a> (CORS open). Demos and brand chrome removed in favor of evaluation surface.</li>
+      <li><time datetime="2026-05-04">2026-05-04</time> Initial release: skill published, listed on <a href="https://skills.sh/" rel="external">skills.sh</a>.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="references-h" id="references">
+    <h2 id="references-h">Reference discipline <a href="#references" class="anchor" aria-label="Permalink" style="color:#4a4a4a;font-size:.7em;text-decoration:none">#</a></h2>
+    <p>Every citation across the standard, the agent skill, and the specimens is verified via <a href="https://exa.ai" rel="external">Exa</a> search and tracked in <a href="/references.json"><code>/references.json</code></a> with a <code>verified_on</code> timestamp. The full playbook. Five-tier classification, triangulation rule, query design conventions, worked example. Lives at <a href="/methodology"><code>/methodology</code></a>.</p>
+    <p class="muted">Worked example: the <a href="/specimens/stablecoin.md">stablecoin specimen</a> v1.2 had its 8 highest-leverage claims independently verified via Exa on 2026-05-07. 8/8 confirmed; 0 false; 5 enrichments surfaced. The same discipline applies to every future specimen and every cited finding.</p>
+  </section>
+
+  <nav class="grid" aria-label="Resources">
+    <a href="/agentic-stack" rel="alternate"><strong>Agentic Stack map -></strong><span>Current, honest crosswalk from Vercel Agent, AI Gateway, Sandbox, VCR, Workflows, eve, Better Auth, and deepsec to release gates</span></a>
+    <a href="/blog/use-vercel-stack-to-test-deepsec-before-you-ship" rel="alternate"><strong>blog: Vercel Stack + deepsec -></strong><span>Pre-ship release gate: build once, scan exact change, deploy same artifact</span></a>
+    <a href="/standard.md" rel="alternate"><strong>standard.md →</strong><span>The full operating standard, plain markdown, CORS open</span></a>
+    <a href="/SKILL.md" rel="alternate"><strong>SKILL.md →</strong><span>The agent skill, plain markdown, CORS open</span></a>
+    <a href="/methodology" rel="alternate"><strong>methodology →</strong><span>Exa-driven reference discipline, the unifier</span></a>
+    <a href="/references.json" rel="alternate"><strong>references.json →</strong><span>Unified machine-readable reference index</span></a>
+    <a href="/specimens/stablecoin.md" rel="alternate"><strong>specimen: stablecoin →</strong><span>71-source worked example (policy / non-software)</span></a>
+    <a href="/specimens/deepsec-skill-self-scan.md" rel="alternate"><strong>specimen: self-scan →</strong><span>Recursive: standard applied to its own publishing surface</span></a>
+    <a href="/references.schema.json" rel="alternate"><strong>references.schema.json →</strong><span>JSON Schema 2020-12 — validate any reference index with ajv</span></a>
+    <a href="https://www.deepsec-skill.dev/docs/decisions/README.md" rel="external"><strong>ADRs →</strong><span>Architecture decisions: license, absorption resistance, tiers, Exa, classification</span></a>
+    <a href="https://www.deepsec-skill.dev/audits/README.md" rel="external"><strong>Audits →</strong><span>Dated, immutable verification logs (recurring artefact stream)</span></a>
+    <a href="https://github.com/johndfowler/deepsec-skill" rel="external"><strong>GitHub →</strong><span>Source, issues, PRs</span></a>
+    <a href="https://github.com/vercel-labs/deepsec" rel="external"><strong>Upstream deepsec →</strong><span>The scanner itself</span></a>
+  </nav>
+
+  <footer>
+    <p>Built by <a href="https://github.com/johndfowler" rel="author">@johndfowler</a> as a wrapper around Vercel's upstream <a href="https://github.com/vercel-labs/deepsec" rel="external"><code>deepsec</code></a> · MIT licensed · follows the <a href="https://agentskills.io/" rel="external">agentskills.io</a> spec</p>
+  </footer>
+  </article>
+</main>
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,992 @@
+[
+  {
+    "id": "anchorpoint-stanchart-licence",
+    "tier": 2,
+    "region": "HK",
+    "url": "https://www.sc.com/en/press-release/standard-chartered-backed-anchorpoint-granted-stablecoin-issuer-licence-by-the-hong-kong-monetary-authority/",
+    "title": "Standard Chartered-backed Anchorpoint granted Stablecoin Issuer Licence by the HKMA",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "bis-bispap170-stablecoins-ims",
+    "tier": 3,
+    "region": "Global",
+    "url": "https://www.bis.org/publ/bppdf/bispap170.htm",
+    "title": "BIS Papers No 170 — The impact of stablecoins on the international monetary and financial system (Aldasoro, Frost, Ito; 2026-05-05)",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "bis-bisbull108-stablecoins-linkages",
+    "tier": 3,
+    "region": "Global",
+    "url": "https://www.bis.org/publ/bisbull108.pdf",
+    "title": "BIS Bulletin No 108 — Stablecoins' rising market capitalisation and increasing interconnections (Aldasoro, Aquilina, Lewrick, Lim; 2025-07-10)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "bis-wp1265-defiying-gravity",
+    "tier": 3,
+    "region": "Global",
+    "url": "https://www.imf.org/-/media/files/news/seminars/2025/13th-stats-forum/ulf-defiying-gravity.pdf",
+    "title": "BIS WP 1265 — DeFiying gravity? Cross-border Bitcoin, Ether and stablecoin flows (Auer, Lewrick, Paulick; May 2025)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "bis-wp1340-stablecoin-fx-spillovers",
+    "tier": 3,
+    "region": "Global",
+    "url": "https://www.bis.org/publ/work1340.htm",
+    "title": "BIS WP 1340 — Stablecoin flows and spillovers to FX markets (Aldasoro, Beltrán, Grinberg)",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "bitcoin-com-tether-kpmg",
+    "tier": 4,
+    "region": "Global",
+    "url": "https://news.bitcoin.com/report-tether-hires-kpmg-for-first-full-financial-audit-of-usdt-reserves",
+    "title": "Bitcoin.com News — Report: Tether Hires KPMG for First Full Financial Audit of USDT Reserves",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "blockeden-brazil-latam-framework",
+    "tier": 5,
+    "region": "LATAM",
+    "url": "https://blockeden.xyz/blog/2026/01/14/brazil-stablecoin-regulation-latam-crypto-framework/",
+    "title": "blockeden.xyz — Brazil stablecoin regulation / LATAM framework",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "blockeden-mica-delisting-map",
+    "tier": 4,
+    "region": "EU",
+    "url": "https://blockeden.xyz/blog/2026/04/29/esma-mica-stablecoin-authorization-cliff-eu-delisting-map/",
+    "title": "blockeden.xyz — MiCA July 2026 delisting map",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "blockchain-council-sbi-startale",
+    "tier": 5,
+    "region": "JP",
+    "url": "https://www.blockchain-council.org/cryptocurrency/japans-sbi-startale-yen-stablecoin/",
+    "title": "Blockchain Council — Japan's SBI and Startale Plan Regulated Yen Stablecoin in 2026",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "bloomberg-tether-deloitte-usat",
+    "tier": 4,
+    "region": "Global",
+    "url": "http://origin.www.bloomberg.com/news/articles/2026-03-02/stablecoin-issuer-tether-uses-deloitte-for-usat-reserve-report",
+    "title": "Bloomberg — Stablecoin Issuer Tether Uses Deloitte for USAT Reserve Report",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "bs-rbi-fsr-stablecoin",
+    "tier": 4,
+    "region": "India",
+    "url": "https://www.business-standard.com/finance/news/rbi-cautious-on-crypto-assets-stablecoins-advocates-cbdcs-125123100867_1.html",
+    "title": "Business Standard — RBI Financial Stability Report flags stablecoin macro risk (2025-12-31)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "bs-sankar-stablecoin-warning",
+    "tier": 4,
+    "region": "India",
+    "url": "https://www.business-standard.com/economy/news/rbi-deputy-governor-warns-of-stablecoin-risks-dismisses-claims-of-utility-125121200962_1.html",
+    "title": "Business Standard — RBI Deputy Governor Sankar warns on stablecoin risks (2025-12-12)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "charltons-hk-first-licences",
+    "tier": 4,
+    "region": "HK",
+    "url": "https://www.charltonslaw.com/hkma-issues-first-stablecoin-issuer-licences/",
+    "title": "Charltons Law — HKMA Issues First Stablecoin Issuer Licences",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "circle-10q-r8",
+    "tier": 2,
+    "region": "US",
+    "url": "https://www.sec.gov/Archives/edgar/data/1876042/000119312525178989/R8.htm",
+    "title": "Circle 10-Q post-IPO note (R8.htm) — 19.9M primary shares, $31.00, $583M net proceeds",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "circle-ipo-press-release",
+    "tier": 2,
+    "region": "US",
+    "url": "https://circle.com/pressroom/circle-announces-pricing-of-upsized-initial-public-offering",
+    "title": "Circle — Announces Pricing of Upsized IPO (2025-06-04)",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "circle-s1a-ipo-filing",
+    "tier": 2,
+    "region": "US",
+    "url": "https://www.sec.gov/Archives/edgar/data/1876042/000119312525126208/d737521ds1a.htm",
+    "title": "Circle S-1/A IPO filing (SEC EDGAR)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "circle-usdc-reserve-report-jun-2025",
+    "tier": 2,
+    "region": "Global",
+    "url": "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/USDCAttestationReports/2025/2025%20USDC_Examination%20Report%20June%2025.pdf",
+    "title": "Circle USDC reserve report June 2025 (PDF, attestor sign-off)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "cisa-five-eyes-agentic-ai",
+    "tier": 1,
+    "region": "Global",
+    "url": "https://www.cisa.gov/news-events/news/cisa-us-and-international-partners-release-guide-secure-adoption-agentic-ai",
+    "title": "CISA / NSA / ASD ACSC / Canadian Cyber Centre / NCSC-NZ / NCSC-UK joint guidance — Careful Adoption of Agentic AI Services (2026-05-01)",
+    "verified_via": "head",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "cisa-sbd-pledge",
+    "tier": 1,
+    "region": "US",
+    "url": "https://www.cisa.gov/securebydesign/pledge",
+    "title": "CISA Secure by Design pledge (350+ signatories)",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "cisa-sbom-2025-minimum",
+    "tier": 1,
+    "region": "US",
+    "url": "https://www.cisa.gov/resources-tools/resources/2025-minimum-elements-software-bill-materials-sbom",
+    "title": "CISA — 2025 Minimum Elements for a Software Bill of Materials (SBOM)",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "coingo-japan-framework",
+    "tier": 5,
+    "region": "JP",
+    "url": "https://coingo.net/news/japans-stablecoin-framework/",
+    "title": "Coingo — Japan's Stablecoin Framework: Who Can Issue, Who Gets Blocked",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "coindesk-korea-digital-asset-act",
+    "tier": 4,
+    "region": "KR",
+    "url": "https://www.coindesk.com/policy/2026/04/08/south-korea-proposes-cryptocurrency-law-with-bank-style-rules-for-stablecoins",
+    "title": "Coindesk — South Korea Digital Asset Basic Act with bank-style rules (2026-04-08)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "coindesk-tether-deloitte-usat",
+    "tier": 4,
+    "region": "Global",
+    "url": "https://www.coindesk.com/business/2026/03/03/tether-taps-deloitte-for-first-usat-reserve-report",
+    "title": "Coindesk — Tether taps Deloitte for first USAT reserve report",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "coingeek-cantor-tether-tbills",
+    "tier": 3,
+    "region": "Global",
+    "url": "https://coingeek.com/cantor-ceo-says-he-got-tether-t-bills-so-where-the-audit/",
+    "title": "CoinGeek — S&P Stablecoin Stability Assessment summary (Tether \"4 / constrained\")",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "congress-crs-genius-act",
+    "tier": 1,
+    "region": "US",
+    "url": "https://www.congress.gov/crs_external_products/IN/PDF/IN12553/IN12553.3.pdf",
+    "title": "CRS Insight IN12553 — overview of S.1582 GENIUS Act",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "congress-genius-act-bill",
+    "tier": 1,
+    "region": "US",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1582",
+    "title": "S.1582 GENIUS Act bill text and status (became Public Law 119-27 on 2025-07-18)",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "congress-s394-earlier-text",
+    "tier": 1,
+    "region": "US",
+    "url": "https://www.congress.gov/119/bills/s394/BILLS-119s394is.htm",
+    "title": "S.394 (earlier GENIUS Act text, Feb 2025)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "cosai-oasis-agentic-security",
+    "tier": 1,
+    "region": "Global",
+    "url": "https://www.oasis-open.org/2026/05/06/coalition-for-secure-ai-unveils-new-agentic-identity-and-security-research-following-high-profile-sessions-at-rsac-2026/",
+    "title": "Coalition for Secure AI (CoSAI / OASIS Open) — Agentic IAM and Future of Agentic Security (2026-05-06)",
+    "verified_via": "head",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "cryptonews-mica-29-emts-zero-arts",
+    "tier": 4,
+    "region": "EU",
+    "url": "https://cryptonews.net/news/legal/32539630/",
+    "title": "cryptonews.net — Europe Has 29 Regulated Stablecoins Under MiCA, Zero Asset-Backed (2026-03-11)",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "csa-maestro",
+    "tier": 1,
+    "region": "Global",
+    "url": "https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro",
+    "title": "Cloud Security Alliance MAESTRO — 7-layer threat-modeling framework for agentic AI",
+    "verified_via": "head",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "curvegrid-japan-stablecoin",
+    "tier": 5,
+    "region": "JP",
+    "url": "https://www.curvegrid.com/blog/2026-02-24-japan%E2%80%99s-stablecoin-moment-the-new-licensing-regime-what-came-before-and-what-comes-next",
+    "title": "Curvegrid — Japan's Stablecoin Moment",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "ethers-news-mica-cliff",
+    "tier": 4,
+    "region": "EU",
+    "url": "https://ethers.news/articles/mica-stablecoin-cliff-eu-set-to-lock-out-noncompliant-tokens-on-march-1-2026",
+    "title": "ethers.news — MiCA stablecoin cliff (2026-03-01 / 2026-07-01)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "fca-cp25-14-stablecoin-custody",
+    "tier": 1,
+    "region": "UK",
+    "url": "https://www.fca.org.uk/publications/consultation-papers/cp25-14-stablecoin-issuance-cryptoasset-custody",
+    "title": "FCA — CP25/14 Stablecoin issuance and cryptoasset custody",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "fca-cp26-13-perimeter-guidance",
+    "tier": 1,
+    "region": "UK",
+    "url": "https://www.fca.org.uk/publications/consultation-papers/cp26-13-cryptoasset-perimeter-guidance",
+    "title": "FCA — CP26/13 Cryptoasset perimeter guidance",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "fca-new-regime-cryptoasset",
+    "tier": 1,
+    "region": "UK",
+    "url": "https://fca.org.uk/firms/new-regime-cryptoasset-regulation",
+    "title": "FCA — A new regime for cryptoasset regulation",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "fca-press-stablecoins-custody",
+    "tier": 1,
+    "region": "UK",
+    "url": "https://fca.org.uk/news/press-releases/fca-seeks-further-views-stablecoins-and-crypto-custody",
+    "title": "FCA — Press release: FCA seeks further views on stablecoins and crypto custody (2025-05-27, with Bank of England Sarah Breeden quote)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "feedoracle-mica-preflight",
+    "tier": 4,
+    "region": "EU",
+    "url": "https://feedoracle.io/blog/mica-stablecoin-compliance-march-2026",
+    "title": "FeedOracle — MiCA Stablecoin Compliance Status (live preflight data)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "finolab-jpyc-first-yen-stablecoin",
+    "tier": 5,
+    "region": "JP",
+    "url": "https://finolab.tokyo/topics/finolab-member-jpyc-becomes-the-first-in-japan-to-issue-japanese-yen-denominated-stablecoin-after-obtaining-fund-transfer-service-provider-registration/",
+    "title": "FINOLAB — JPYC first in Japan to issue yen-denominated stablecoin (Kanto LFB Reg. No. 00099, 2025-08-18)",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "first-cvss-v4",
+    "tier": 1,
+    "region": "Global",
+    "url": "https://www.first.org/cvss/v4.0/specification-document",
+    "title": "FIRST CVSS v4.0 specification",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "fortune-tether-big-four",
+    "tier": 4,
+    "region": "Global",
+    "url": "https://fortune.com/2026/03/24/tether-announces-it-has-brought-on-a-big-four-firm/",
+    "title": "Fortune — Tether announces it has brought on a Big Four firm to conduct long-awaited audit (2026-03-24)",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "fsb-em-stablecoin-risk",
+    "tier": 3,
+    "region": "Global",
+    "url": "https://nextinweb3.com/news/fsb-dollar-stablecoins-risk-emerging-markets/",
+    "title": "FSB annual report on dollar-stablecoin EM risk (via Next In Web3)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "gizmodo-tether-first-full-audit",
+    "tier": 4,
+    "region": "Global",
+    "url": "https://gizmodo.com/tether-the-worlds-biggest-stablecoin-is-finally-getting-its-first-full-audit-2000737537",
+    "title": "Gizmodo — Tether is finally getting its first full audit",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "govinfo-public-law-119-27",
+    "tier": 1,
+    "region": "US",
+    "url": "https://www.govinfo.gov/link/plaw/119/public/27?link-type=html",
+    "title": "Public Law 119-27 — primary text (GENIUS Act, signed 2025-07-18)",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "hindu-rbi-sankar-rules-out",
+    "tier": 4,
+    "region": "India",
+    "url": "https://www.thehindu.com/business/rbi-deputy-governor-rules-out-stablecoins-in-india/article70388987.ece",
+    "title": "The Hindu — RBI Deputy Governor rules out stablecoins in India (2025-12-12)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "hkma-implementation-2025-07-29",
+    "tier": 1,
+    "region": "HK",
+    "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2025/07/20250729-4/",
+    "title": "HKMA — Implementation of regulatory regime for stablecoin issuers (2025-07-29)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "hkma-press-licences-2026-04-10",
+    "tier": 1,
+    "region": "HK",
+    "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/",
+    "title": "HKMA — Granting of stablecoin issuer licences to Anchorpoint Financial and HSBC (2026-04-10)",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "hkma-register-licensed-issuers",
+    "tier": 1,
+    "region": "HK",
+    "url": "https://www.hkma.gov.hk/eng/regulatory-resources/registers/register-of-licensed-stablecoin-issuers/",
+    "title": "HKMA — Register of Licensees under the Stablecoins Ordinance (Cap. 656)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "hkma-regulatory-regime",
+    "tier": 1,
+    "region": "HK",
+    "url": "https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/stablecoin-issuers/",
+    "title": "HKMA — Regulatory Regime for Stablecoin Issuers (overview)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "imf-wp-2025-141-decrypting-crypto",
+    "tier": 3,
+    "region": "Global",
+    "url": "https://www.imf.org/-/media/Files/Publications/WP/2025/English/wpiea2025141-source-pdf.ashx",
+    "title": "IMF WP 2025/141 — Decrypting Crypto: How to Estimate International Stablecoin Flows (Reuter; June 2025)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "imf-wp-2026-044-stablecoin-shocks",
+    "tier": 3,
+    "region": "Global",
+    "url": "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026044-source-pdf.pdf",
+    "title": "IMF WP 2026/044 — Stablecoin Shocks (Cerutti, Firat, Hengge, Sagawa)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "imf-wp-2026-056-stablecoin-fx-spillovers",
+    "tier": 3,
+    "region": "Global",
+    "url": "https://www.imf.org/en/publications/wp/issues/2026/03/27/stablecoin-inflows-and-spillovers-to-fx-markets-575046",
+    "title": "IMF WP 2026/056 — Stablecoin Inflows and Spillovers to FX Markets (Aldasoro, Beltrán, Grinberg; DOI 10.5089/9798229042246.001)",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "imf-wp-2026-074-making-stablecoins-stable",
+    "tier": 3,
+    "region": "Global",
+    "url": "https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026074-source-pdf.pdf",
+    "title": "IMF WP 2026/074 — Making Stablecoins Stable (April 2026)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "iso-29147-disclosure",
+    "tier": 1,
+    "region": "Global",
+    "url": "https://iso.org/standard/72311.html",
+    "title": "ISO/IEC 29147 / 30111 / TR 5895 — coordinated and multi-party coordinated vulnerability disclosure",
+    "verified_via": "head",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "japan-times-sbi-shinsei-stablecoin",
+    "tier": 5,
+    "region": "JP",
+    "url": "https://beta.japantimes.co.jp/business/2025/12/16/tech/sbi-stablecoin/",
+    "title": "Japan Times — first bank-backed yen stablecoin via Shinsei Trust and Banking",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "korea-times-fsc-bok-turf-battle",
+    "tier": 4,
+    "region": "KR",
+    "url": "http://koreatimes.co.kr/economy/policy/20251126/stablecoin-turf-battle-intensifies-between-fsc-and-bok",
+    "title": "Korea Times — FSC vs BOK turf battle on stablecoin oversight (2025-11-26)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "korea-times-gov-ruling-party-odds",
+    "tier": 4,
+    "region": "KR",
+    "url": "http://www.koreatimes.co.kr/business/banking-finance/20260108/govt-ruling-party-at-odds-over-won-denominated-stablecoin-issuance",
+    "title": "Korea Times — Gov't, ruling party at odds over won-denominated stablecoin (2026-01-08)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "legco-stablecoins-ordinance-cap-656",
+    "tier": 1,
+    "region": "HK",
+    "url": "https://www.legco.gov.hk/yr2025/english/ord/2025ord017-e.pdf",
+    "title": "Stablecoins Ordinance Cap. 656 (Legco primary text, 2025)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "lummis-press-genius-act-feb-2025",
+    "tier": 1,
+    "region": "US",
+    "url": "https://www.lummis.senate.gov/press-releases/lummis-hagerty-gillibrand-scott-introduce-bipartisan-stablecoin-regulatory-framework/",
+    "title": "Sen. Lummis press release — bipartisan stablecoin regulatory framework introduced (Feb 2025)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "gillibrand-press-genius-act",
+    "tier": 1,
+    "region": "US",
+    "url": "https://www.gillibrand.senate.gov/news/press/release/gillibrand-bipartisan-group-of-senators-introduce-legislation-to-establish-stablecoin-regulatory-framework/",
+    "title": "Sen. Gillibrand press release — GENIUS Act introduction",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "hagerty-press-genius-act-march-2025",
+    "tier": 1,
+    "region": "US",
+    "url": "https://www.hagerty.senate.gov/press-releases/2025/03/10/hagerty-leads-colleagues-in-reintroducing-updated-legislation-on-stablecoins/",
+    "title": "Sen. Hagerty press release — GENIUS Act reintroduction (March 2025)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "longbridge-japan-fsa-bond-consultation",
+    "tier": 5,
+    "region": "JP",
+    "url": "https://longbridge.com/en/news/273827096",
+    "title": "Longbridge — Japan FSA bond reserve consultation",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "mas-consultation-pd-2022",
+    "tier": 1,
+    "region": "SG",
+    "url": "https://www.mas.gov.sg/-/media/MAS-Media-Library/publications/consultations/PD/2022/Consultation-on-stablecoin-regulatory-approach_PUBLISHED.pdf",
+    "title": "MAS — October 2022 consultation paper on stablecoin regulatory approach",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "mas-stablecoin-framework-2023",
+    "tier": 1,
+    "region": "SG",
+    "url": "https://www.mas.gov.sg/news/media-releases/2023/mas-finalises-stablecoin-regulatory-framework",
+    "title": "MAS — Finalises Stablecoin Regulatory Framework (2023-08-15)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "mondaq-nigeria-stablecoin",
+    "tier": 5,
+    "region": "NG",
+    "url": "http://www.mondaq.co.uk/nigeria/fin-tech/1732006/navigating-nigerias-regulatory-approach-to-stablecoin",
+    "title": "Mondaq (Oshobi) — Navigating Nigeria's Regulatory Approach to Stablecoin",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "nist-ai-agent-standards-initiative",
+    "tier": 1,
+    "region": "US",
+    "url": "https://www.nist.gov/news-events/news/2026/02/announcing-ai-agent-standards-initiative-interoperable-and-secure",
+    "title": "NIST AI Agent Standards Initiative (Feb 17, 2026, CAISI)",
+    "verified_via": "head",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "nist-ai-rmf-100-1",
+    "tier": 1,
+    "region": "US",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "title": "NIST AI Risk Management Framework (AI 100-1)",
+    "verified_via": "head",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "nist-ai-rmf-600-1-genai",
+    "tier": 1,
+    "region": "US",
+    "url": "https://airc.nist.gov/Home",
+    "title": "NIST AI RMF — Generative AI Profile (AI 600-1)",
+    "verified_via": "head",
+    "verified_on": "2026-05-07",
+    "archive_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+  },
+  {
+    "id": "nist-sp-800-218-ssdf",
+    "tier": 1,
+    "region": "US",
+    "url": "https://csrc.nist.gov/Projects/SSDF",
+    "title": "NIST SP 800-218 (SSDF v1.1) — Secure Software Development Framework",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "nist-sp-800-218a-ssdf-genai",
+    "tier": 1,
+    "region": "US",
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/a/final",
+    "title": "NIST SP 800-218A — SSDF practices for generative AI",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "openssf-scorecard",
+    "tier": 1,
+    "region": "Global",
+    "url": "https://github.com/ossf/scorecard",
+    "title": "OpenSSF Scorecard — repository hygiene checks",
+    "verified_via": "head",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "owasp-agentic-skills-top-10",
+    "tier": 1,
+    "region": "Global",
+    "url": "https://github.com/OWASP/www-project-agentic-skills-top-10",
+    "title": "OWASP Agentic Skills Top 10 (project)",
+    "verified_via": "head",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "owasp-asvs-5",
+    "tier": 1,
+    "region": "Global",
+    "url": "https://owasp.org/www-project-application-security-verification-standard/",
+    "title": "OWASP ASVS 5.0 — Application Security Verification Standard",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "owasp-genai-security-project",
+    "tier": 1,
+    "region": "Global",
+    "url": "https://genai.owasp.org/",
+    "title": "OWASP GenAI Security Project — LLM Top 10, Agentic Security Initiative",
+    "verified_via": "head",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "owasp-threat-modeling-cheat-sheet",
+    "tier": 1,
+    "region": "Global",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+    "title": "OWASP Threat Modeling Cheat Sheet — STRIDE + four-step process",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "owasp-wstg-v42",
+    "tier": 1,
+    "region": "Global",
+    "url": "https://owasp.org/www-project-web-security-testing-guide/v42/",
+    "title": "OWASP Web Security Testing Guide v4.2",
+    "verified_via": "head",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "punch-cbn-cardoso-stablecoin",
+    "tier": 5,
+    "region": "NG",
+    "url": "https://punchng.com/cbn-warns-stablecoins-could-fuel-fx-volatility/",
+    "title": "Punch — CBN Governor Cardoso warns on stablecoin FX volatility",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "rbi-bis-review-sankar-keynote",
+    "tier": 1,
+    "region": "India",
+    "url": "https://www.bis.org/review/r251216i.htm",
+    "title": "BIS Review (R251216i) — RBI Deputy Governor T Rabi Sankar keynote on stablecoins, Mumbai 2025-12-01",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "renaissance-circle-ipo",
+    "tier": 4,
+    "region": "US",
+    "url": "https://www.renaissancecapital.com/IPO-Center/News/111335/Circle-gets-the-share-Circle-raises-%241.1-billion-in-further-upsized-IPO-pri",
+    "title": "Renaissance Capital — Circle raises $1.1B in further upsized IPO at $31",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "sc-banking-genius-fact-sheet",
+    "tier": 1,
+    "region": "US",
+    "url": "https://www.banking.senate.gov/newsroom/majority/fact-sheet-the-genius-act-protects-consumers",
+    "title": "Senate Banking Committee — GENIUS Act consumer-protections fact sheet",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "sec-reg-sk-item-106",
+    "tier": 1,
+    "region": "US",
+    "url": "https://www.sec.gov/news/press-release/2023-139",
+    "title": "SEC Reg S-K Item 106 / Form 8-K Item 1.05 — material cybersecurity incident disclosure",
+    "verified_via": "manual",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "sedaily-korea-fx-rules-stablecoin",
+    "tier": 4,
+    "region": "KR",
+    "url": "https://en.sedaily.com/finance/2026/04/08/korea-won-pegged-stablecoins-to-fall-under-foreign-exchange",
+    "title": "Seoul Economic Daily — Korea won-pegged stablecoins to fall under FX rules (2026-04-08)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "sigstore-cosign",
+    "tier": 1,
+    "region": "Global",
+    "url": "https://docs.sigstore.dev/",
+    "title": "Sigstore / Cosign — keyless signing via Fulcio + Rekor transparency log",
+    "verified_via": "head",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "slsa-v1-2",
+    "tier": 1,
+    "region": "Global",
+    "url": "https://slsa.dev/spec/v1.2/",
+    "title": "SLSA v1.2 — Build Track and Source Track levels",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  },
+  {
+    "id": "snyk-skill-md-shell-access",
+    "tier": 3,
+    "region": "Global",
+    "url": "https://snyk.io",
+    "title": "Snyk research — From SKILL.md to Shell Access in Three Lines of Markdown (Feb 2026); 40,000+ skills, 91% prompt injection, 100% combined attack",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "soberano-argentina-stablecoin",
+    "tier": 5,
+    "region": "LATAM",
+    "url": "https://soberano.news/en/money-and-wealth/how-argentina-became-a-leader-in-stablecoins/",
+    "title": "Soberano — How Argentina became a leader in stablecoins",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "stablecoin-insider-2026-compliance",
+    "tier": 5,
+    "region": "EU",
+    "url": "https://stablecoininsider.org/stablecoin-compliance-2026/",
+    "title": "Stablecoin Insider — Complete Guide to Stablecoin Compliance in 2026",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "stablecoin-laws-mas-2026",
+    "tier": 5,
+    "region": "SG",
+    "url": "https://stablecoinlaws.org/2026/02/06/singapore-mas-stablecoin-licensing-guide-2026-payment-services-act-requirements-for-issuers/",
+    "title": "Stablecoin Laws — Singapore MAS Stablecoin Licensing Guide 2026",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "stablecoin-laws-mica-2026-deadline",
+    "tier": 5,
+    "region": "EU",
+    "url": "https://stablecoinlaws.org/2026/02/19/2026-mica-stablecoin-authorization-deadline-licensing-risks-for-eu-issuers-and-compliance-map/",
+    "title": "Stablecoin Laws — 2026 MiCA stablecoin authorisation deadline",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "stablecoin-laws-psd2-mica",
+    "tier": 5,
+    "region": "EU",
+    "url": "https://stablecoinlaws.org/2026/03/20/eu-stablecoin-payments-licensing-psd2-and-mica-requirements-post-march-2026-deadline/",
+    "title": "Stablecoin Laws — EU stablecoin PSD2/MiCA dual licensing",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "stableregistry-mica",
+    "tier": 3,
+    "region": "EU",
+    "url": "https://stableregistry.com/regulations/mica/",
+    "title": "StableRegistry — MiCA framework reference",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "stableregistry-uae",
+    "tier": 5,
+    "region": "UAE",
+    "url": "https://stableregistry.com/research/uae-stablecoin-regulatory-framework/",
+    "title": "StableRegistry — UAE Stablecoin Regulatory Framework Deep Dive",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "statebay-japan-fsa",
+    "tier": 5,
+    "region": "JP",
+    "url": "https://statebay.com/news/japan-fsa-finalizes-crypto-stablecoin-licensing-framework",
+    "title": "StateBay — Japan FSA Finalizes Crypto Stablecoin Licensing Framework",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "tether-transparency",
+    "tier": 2,
+    "region": "Global",
+    "url": "https://tether.to/ru/transparency/?tab=reports",
+    "title": "Tether transparency page (issuer self-disclosure)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "the-block-cantor-tether",
+    "tier": 4,
+    "region": "Global",
+    "url": "https://www.theblock.co/post/272893/cantor-fitzgerald-ceo-tether-reserves",
+    "title": "The Block — Cantor Fitzgerald CEO says Tether has the billions of dollars in reserves it claims",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "the-conversation-africa-stablecoin",
+    "tier": 5,
+    "region": "Africa",
+    "url": "http://www.theconversation.com/stablecoins-are-gaining-ground-as-digital-currency-in-africa-how-to-avoid-risks-271359",
+    "title": "The Conversation (Salami) — Stablecoins gaining ground in Africa, dollarisation risk",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "the-coin-republic-circle-ipo-30b",
+    "tier": 4,
+    "region": "US",
+    "url": "https://www.thecoinrepublic.com/2025/05/27/usdc-issuer-circles-ipo-filing-reveals-30b-reserve-backing-as-nyse-listing-nears/",
+    "title": "The Coin Republic — Circle IPO filing reveals $30B reserve backing",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "vara-frva-rules",
+    "tier": 1,
+    "region": "UAE",
+    "url": "https://rulebooks.vara.ae/entiresection/378",
+    "title": "VARA — Fiat-Referenced Virtual Asset Rules (Annex 1)",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "vara-issuance-rulebook",
+    "tier": 1,
+    "region": "UAE",
+    "url": "https://rulebooks.vara.ae/node/293",
+    "title": "VARA — Virtual Asset Issuance Rulebook",
+    "verified_via": null,
+    "verified_on": null,
+    "archive_url": null
+  },
+  {
+    "id": "whitehouse-genius-act-fact-sheet",
+    "tier": 1,
+    "region": "US",
+    "url": "http://whitehouse.gov/fact-sheets/2025/07/fact-sheet-president-donald-j-trump-signs-genius-act-into-law/",
+    "title": "White House — Fact Sheet: President Trump Signs GENIUS Act into Law (2025-07-18)",
+    "verified_via": "exa",
+    "verified_on": "2026-05-07",
+    "archive_url": null
+  }
+]

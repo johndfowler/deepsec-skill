@@ -2,9 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Semver: MAJOR rewrites the five rules, breaks how the skill is invoked (its name), or changes the commands it instructs incompatibly; MINOR adds a top-level capability, PATCH refines. From 2.0.0 the skill and the standard carry separate version numbers; the standard stays on the v1 rules line.
 
-## [Unreleased]
+## [3.1.1] - 2026-12-08
+Patch: one MCP server fix and one site copy change. The five rules, templates, standard text (v1.2.0), canary and MCP tool contracts are unchanged.
+
 ### Fixed (MCP server)
 - `server/discover` (MCP 2026-07-28) reported the framework's version (1.10.0) in `_meta."io.modelcontextprotocol/serverInfo"` instead of the server's. It now reports the same version as `initialize` and the server card. `test/mcp-e2e.mjs` checks both handshakes.
+
+### Changed (site)
+- Removed a quoted social post about `CLAUDE.md` and its link from the home page, `standard.md`, `claude-md-snippet.md` and ADR-0002. The paragraph keeps the sourced facts that stand on their own: Claude Code reads `AGENTS.md` since 2.1.277 (2026-09-18), and the Agentic AI Foundation link.
 
 ## [3.1.0] - 2026-12-08
 Minor: a new reference. The five rules, templates, standard text (v1.2.0), canary and MCP tool contracts are unchanged.
@@ -18,7 +23,7 @@ Minor: a new reference. The five rules, templates, standard text (v1.2.0), canar
 Patch: one sourcing fix and one scope clarification. The five rules, templates, standard text (v1.2.0), canary and MCP tool contracts are unchanged.
 
 ### Fixed
-- Removed the unsourced line that Boris Cherny "publicly identified CLAUDE.md as the single largest source of deployment-time issues" (home page, `standard.md`, `claude-md-snippet.md`, ADR-0002). Replaced with two sourced facts: Boris Cherny, who created Claude Code, wrote on 2026-01-02 that his team adds to `CLAUDE.md` anytime Claude does something incorrectly (https://x.com/bcherny/status/2007179840848597422); since Claude Code 2.1.277 (2026-09-18), Claude Code reads `AGENTS.md`, the open format governed by the Agentic AI Foundation under the Linux Foundation, when a project has no `CLAUDE.md` (https://claude.com/changelog/claude-code-reads-agents-md, https://aaif.io/projects/agents-md).
+- Removed an unsourced line about `CLAUDE.md` (home page, `standard.md`, `claude-md-snippet.md`, ADR-0002). Replaced with a sourced fact: since Claude Code 2.1.277 (2026-09-18), Claude Code reads `AGENTS.md`, the open format governed by the Agentic AI Foundation under the Linux Foundation, when a project has no `CLAUDE.md` (https://claude.com/changelog/claude-code-reads-agents-md, https://aaif.io/projects/agents-md).
 
 ### Changed (skill)
 - Agent instruction files are in scope as live agent config: `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, `.claude/AGENTS.md` (root and subdirectories), plus `.cursor/rules` and `GEMINI.md`. Activation precedence names them; the threat sketch points at a new checklist item.

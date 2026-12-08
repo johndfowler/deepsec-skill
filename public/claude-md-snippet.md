@@ -19,7 +19,7 @@ security-scan tasks.
 
 ## Why this matters
 
-Instruction files are live agent config. Boris Cherny, who created Claude Code, [wrote on 2026-01-02](https://x.com/bcherny/status/2007179840848597422) that his team adds to `CLAUDE.md` anytime Claude does something incorrectly. Since Claude Code 2.1.277 (2026-09-18), [Claude Code reads `AGENTS.md`](https://claude.com/changelog/claude-code-reads-agents-md) when a project has no `CLAUDE.md` (`CLAUDE.md` still wins if both exist): Anthropic embracing the open format the [Agentic AI Foundation](https://aaif.io/projects/agents-md) governs under the Linux Foundation. So the skill reads both `CLAUDE.md` and `AGENTS.md`.
+Instruction files are live agent config. Since Claude Code 2.1.277 (2026-09-18), [Claude Code reads `AGENTS.md`](https://claude.com/changelog/claude-code-reads-agents-md) when a project has no `CLAUDE.md` (`CLAUDE.md` still wins if both exist): Anthropic embracing the open format the [Agentic AI Foundation](https://aaif.io/projects/agents-md) governs under the Linux Foundation. So the skill reads both `CLAUDE.md` and `AGENTS.md`.
 
 When an agent runs in your
 repo, your `CLAUDE.md` is loaded before any skill file. If your CLAUDE.md

@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Semver: MAJOR rewrites the five rules, breaks how the skill is invoked (its name), or changes the commands it instructs incompatibly; MINOR adds a top-level capability, PATCH refines. From 2.0.0 the skill and the standard carry separate version numbers; the standard stays on the v1 rules line.
 
+## [3.0.1] - 2026-12-08
+Patch: one sourcing fix and one scope clarification. The five rules, templates, standard text (v1.2.0), canary and MCP tool contracts are unchanged.
+
+### Fixed
+- Removed the unsourced line that Boris Cherny "publicly identified CLAUDE.md as the single largest source of deployment-time issues" (home page, `standard.md`, `claude-md-snippet.md`, ADR-0002). Replaced with two sourced facts: Boris Cherny, who created Claude Code, wrote on 2026-01-02 that his team adds to `CLAUDE.md` anytime Claude does something incorrectly (https://x.com/bcherny/status/2007179840848597422); since Claude Code 2.1.277 (2026-09-18), Claude Code reads `AGENTS.md`, the open format governed by the Agentic AI Foundation under the Linux Foundation, when a project has no `CLAUDE.md` (https://claude.com/changelog/claude-code-reads-agents-md, https://aaif.io/projects/agents-md).
+
+### Changed (skill)
+- Agent instruction files are in scope as live agent config: `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, `.claude/AGENTS.md` (root and subdirectories), plus `.cursor/rules` and `GEMINI.md`. Activation precedence names them; the threat sketch points at a new checklist item.
+- `references/checklists.md` records Claude Code's precedence rule (default setting): any `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the working directory or above means `AGENTS.md` is not read; the **Project instructions** setting can change it (https://code.claude.com/docs/en/memory#agents-md).
+- Test: `agent instruction files are in scope, with the precedence rule` (`mcp/test/skill.test.ts`).
+- Version 3.0.1 in skill metadata, MCP server card and `serverInfo`, WebMCP banner, site.
+
 ## [3.0.0] - 2026-12-08
 Major: the commands the skill tells agents to run for the paid step changed (the old ones fail on deepsec 2.3.16), and the project now ships executable tooling next to the skill. The five rules, the four templates, the standard text (v1.2.0) and the activation canary are unchanged.
 

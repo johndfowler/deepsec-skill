@@ -70,3 +70,16 @@ test("every deepsec flag in the skill exists in 2.3.16 --help", () => {
 test("process and revalidate never carry --max-cost-usd", () => {
   for (const f of files) assert.doesNotMatch(read(f), /deepsec (process|revalidate)[^\n|`#]*--max-cost-usd/, f);
 });
+
+// Since Claude Code 2.1.277 (2026-09-18) AGENTS.md is project instructions when no CLAUDE.md exists,
+// so every instruction file is live agent config and stays in scope (v3.0.1).
+test("agent instruction files are in scope, with the precedence rule", () => {
+  const precedence = read("SKILL.md");
+  const list = read("references/checklists.md");
+  for (const f of ["CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", ".claude/AGENTS.md"]) {
+    assert.ok(precedence.includes("`" + f + "`"), `SKILL.md precedence list lacks ${f}`);
+    assert.ok(list.includes("`" + f + "`"), `checklists.md lacks ${f}`);
+  }
+  assert.match(list, /means Claude Code reads those and not `AGENTS\.md`/);
+  assert.match(list, /claude-md-and-agents-md/);
+});

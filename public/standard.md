@@ -251,7 +251,9 @@ Lift any template into your own tool, skill, or internal AppSec runbook. MIT, at
 
 ## Surviving your CLAUDE.md {#surviving-claude-md}
 
-Boris Cherny (Claude Code lead) has publicly identified `CLAUDE.md` as the single largest source of deployment-time issues. When an agent activates inside a real host project, that project's `CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, or `GEMINI.md` can absorb, dilute, or override skill-level discipline. A standard that loses to a project's *"be terse, no preamble"* rule during a security review is theatre.
+Instruction files are live agent config. Boris Cherny, who created Claude Code, [wrote on 2026-01-02](https://x.com/bcherny/status/2007179840848597422) that his team adds to `CLAUDE.md` anytime Claude does something incorrectly. Since Claude Code 2.1.277 (2026-09-18), [Claude Code reads `AGENTS.md`](https://claude.com/changelog/claude-code-reads-agents-md) when a project has no `CLAUDE.md` (`CLAUDE.md` still wins if both exist): Anthropic embracing the open format the [Agentic AI Foundation](https://aaif.io/projects/agents-md) governs under the Linux Foundation. So the skill reads both `CLAUDE.md` and `AGENTS.md`.
+
+When an agent activates inside a real host project, that project's `CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, or `GEMINI.md` can absorb, dilute, or override skill-level discipline. A standard that loses to a project's *"be terse, no preamble"* rule during a security review is theatre.
 
 This standard is hardened against absorption from both ends:
 

@@ -9,6 +9,8 @@ tools (see [mcp-tools.md](mcp-tools.md)) apply the same rules deterministically.
 - [ ] Production systems are out of scope unless the user said otherwise, in writing.
 - [ ] Repo root and `target` confirmed; monorepo packages named.
 - [ ] Threat sketch: entry points, auth and trust boundaries, privileged operations, sensitive data, build and release surfaces. Each claim points at a file or is marked an assumption.
+- [ ] Agent instruction files read as live agent config, in scope for the threat sketch and the precedence-conflict check: `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md` and `.claude/AGENTS.md`, at the root and in subdirectories, plus `.cursor/rules` and `GEMINI.md`. Read all of them, whichever one a given agent loads.
+  - Precedence (Claude Code 2.1.277+, default setting): a `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the working directory or above means Claude Code reads those and not `AGENTS.md`; with none of them, it reads every `AGENTS.md` and `.claude/AGENTS.md` there. The **Project instructions** setting changes this (`claude-md-and-agents-md` reads both). Note which file actually governs the agent in the threat sketch. Source: https://code.claude.com/docs/en/memory#agents-md
 - [ ] Model route chosen and confirmed (`which claude codex` for `--model-auth local`).
 - [ ] Canary line emitted.
 

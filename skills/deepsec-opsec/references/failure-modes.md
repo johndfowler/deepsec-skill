@@ -22,7 +22,7 @@ common and consequential.
 6. **Wall-of-findings.** Agent reports every regex match as a finding.
    Reviewer attention is exhausted by page 3; real issues drown in noise.
    → Rule 5 confidence floor.
-7. **Activation absorption.** Host project's `CLAUDE.md` says "be terse,
+7. **Activation absorption.** Host project's `CLAUDE.md` (or `AGENTS.md`) says "be terse,
    no preamble". Agent silently swallows the activation canary and the
    user has no signal whether the skill loaded. → Activation precedence
    + canary (`## Activation precedence` section).

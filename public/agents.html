@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Agent tools: MCP and WebMCP | deepsec-skill</title>
+<meta name="description" content="The deepsec-opsec scan gate, finding packet and rules as deterministic MCP tools, the skill served over MCP with sha256 digests, and the same tools in the page through WebMCP. No model, no sign-in, nothing stored.">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="John D. Fowler">
+
+<link rel="canonical" href="https://www.deepsec-skill.dev/agents">
+<link rel="icon" href="/favicon.svg?v=20260707-black" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/og-image.png">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="deepsec-skill.dev">
+<meta property="og:title" content="deepsec-opsec agent tools: MCP and WebMCP">
+<meta property="og:description" content="Scan gate, finding packet and rules as deterministic MCP tools, plus the skill over MCP with sha256 digests. No model, no sign-in, nothing stored.">
+<meta property="og:url" content="https://www.deepsec-skill.dev/agents">
+<meta property="og:image" content="https://www.deepsec-skill.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="deepsec-opsec agent tools">
+<meta property="og:locale" content="en_US">
+<meta property="article:author" content="https://github.com/johndfowler">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:modified_time" content="2026-12-08">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="deepsec-opsec agent tools: MCP and WebMCP">
+<meta name="twitter:description" content="Scan gate, finding packet and rules as deterministic MCP tools, plus the skill over MCP. No model, no sign-in, nothing stored.">
+<meta name="twitter:image" content="https://www.deepsec-skill.dev/og-image.png">
+<meta name="twitter:creator" content="@johndfowler">
+<meta name="twitter:site" content="@johndfowler">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: #0a0a0a; color: #ededed; padding: 4rem 1.5rem; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 2.25rem; margin: 0 0 .35rem; letter-spacing: -.02em; }
+  .v { color: #6cb1ff; font-size: 1rem; font-variant-numeric: tabular-nums; margin: 0 0 1.75rem; letter-spacing: .01em; }
+  h2 { font-size: 1.05rem; margin-top: 2.25rem; letter-spacing: -.005em; color: #ededed; }
+  p { margin: 0 0 1.1rem; }
+  a { color: #4ea1ff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, button:focus-visible, .cta a:focus-visible {
+    outline: 2px solid #6cb1ff; outline-offset: 3px; border-radius: 3px;
+  }
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; padding: .75rem 1rem;
+    background: #161616; color: #ededed; border: 1px solid #4ea1ff;
+    border-radius: 6px; text-decoration: none; z-index: 100;
+  }
+  .skip-link:focus { left: 1rem; top: 1rem; }
+  .cta { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.5rem; }
+  .cta a { display: block; padding: 1rem 1.15rem; background: #161616; border: 1px solid #262626;
+           border-radius: 8px; color: #ededed; text-decoration: none; transition: background .12s, border-color .12s; }
+  .cta a:hover { background: #1c1c1c; border-color: #3a3a3a; }
+  .cta strong { display: block; margin-bottom: .25rem; color: #fff; font-weight: 600; }
+  .cta span { color: #888; font-size: .9rem; }
+  ul.anchors { padding-left: 1.1rem; font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .85rem; }
+  ul.anchors li { margin: .25rem 0; }
+  ul.anchors a { color: #4ea1ff; }
+  ul.anchors .lbl { color: #888; }
+  pre { background: #161616; border: 1px solid #262626; border-radius: 8px;
+        padding: 1rem 1.1rem; overflow-x: auto; font: 14px/1.5 ui-monospace, "SF Mono", Consolas, monospace; margin: 0 0 1rem; }
+  code { font: 14px ui-monospace, "SF Mono", Consolas, monospace; color: #ededed; }
+  p code { background: #1a1a1a; padding: .12rem .4rem; border-radius: 4px; font-size: .9em; }
+  .muted { color: #888; font-size: .9rem; }
+  footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid #262626; color: #a3a3a3; font-size: .9rem; }
+  @media (max-width: 600px) { .cta { grid-template-columns: 1fr; } body { padding: 2.5rem 1rem; } h1 { font-size: 1.85rem; } }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 1.1rem; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid #262626; }
+  th { color: #a3a3a3; font-weight: 600; }
+  .tw { overflow-x: auto; }
+</style>
+<script defer src="/js/webmcp-loader.js"></script>
+</head>
+<body>
+<a href="#content" class="skip-link">Skip to content</a>
+<main id="content">
+  <h1>Agent tools</h1>
+  <p class="v">Skill v3.0.0 · Standard v1.2.0 · Updated 2026-12-08</p>
+
+  <p>Three parts of the <a href="/standard">Defensive OpSec Operating Standard</a> as tools an agent can call: the scan gate, the finding packet, and the five rules. They are deterministic: structured input in, the standard's answer out. No model runs, nothing is stored, and there is no sign-in. The agent still asks the user before any paid <code>deepsec</code> step.</p>
+
+  <h2 id="tools">The tools</h2>
+  <div class="tw"><table>
+    <thead><tr><th scope="col">Tool</th><th scope="col">What it returns</th></tr></thead>
+    <tbody>
+      <tr><td><code>scan_gate</code></td><td>The verbatim <a href="/standard.md#scan-gate">scan-gate</a> status block, a recommendation (process now, narrow scope, enrich <code>INFO.md</code>, or stop), a reference cost range from the <a href="https://github.com/vercel-labs/deepsec/blob/main/docs/faq.md" rel="external">upstream FAQ</a>, and capped commands for deepsec 2.3.16.</td></tr>
+      <tr><td><code>finding_packet</code></td><td>The 12-field <a href="/standard.md#finding-packet">finding packet</a>, with deepsec's severity tiers verbatim and Rule 5 applied: unverified findings are tagged <code>needs-authorized-validation</code>, low confidence goes to the speculative appendix.</td></tr>
+      <tr><td><code>opsec_rules</code></td><td>The five rules and four templates, with deep links.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">The cost range is the FAQ's Claude Opus reference (about $25&ndash;60 per 100 files), not a quote. In deepsec 2.3.16 <code>process</code> takes no <code>--max-cost-usd</code>; the tool caps with <code>setup --through process --max-cost-usd</code> or bounds files with <code>--limit</code>.</p>
+
+  <h2 id="mcp">MCP server</h2>
+  <p>Endpoint (Streamable HTTP, no sign-in): <code>https://mcp.deepsec-skill.dev/mcp</code>. Server card: <a href="https://mcp.deepsec-skill.dev/mcp/server-card">/mcp/server-card</a>. Add it to Claude Code:</p>
+  <pre tabindex="0"><code>claude mcp add --transport http deepsec-opsec https://mcp.deepsec-skill.dev/mcp</code></pre>
+  <p>The server also serves the <code>deepsec-opsec</code> skill itself under the <a href="https://modelcontextprotocol.io/seps/2640-skills-extension" rel="external">MCP Skills extension (SEP-2640)</a>: <code>skills/list</code> gives every file's size and <code>sha256</code> digest, and <code>resources/read</code> on <code>skill://deepsec-opsec/SKILL.md</code> returns the file byte for byte. An agent can check that what it loads is what this repo published.</p>
+  <p>With the <a href="https://ai-sdk.dev/docs/ai-sdk-core/mcp-tools" rel="external">AI SDK</a> MCP client:</p>
+  <pre tabindex="0"><code>import { createMCPClient } from "@ai-sdk/mcp";
+
+const mcp = await createMCPClient({
+  transport: { type: "http", url: "https://mcp.deepsec-skill.dev/mcp" },
+});
+const gate = await mcp.callTool({
+  name: "scan_gate",
+  arguments: { candidates: 40, scope: "src/auth", authorized: true,
+               info_md_ready: true, mode: "scoped", budget_usd: 50 },
+});
+console.log(gate.structuredContent.status_block);
+const skill = await mcp.readResource({ uri: "skill://deepsec-opsec/SKILL.md" });</code></pre>
+  <p class="muted">Built with <a href="https://eve.dev/docs/channels/mcp" rel="external">eve</a>'s MCP channel (tools and skills published, agent tools off, so no model turns). Limited to 60 requests a minute per IP. Source: <a href="https://github.com/johndfowler/deepsec-skill/tree/main/mcp" rel="external"><code>mcp/</code></a>.</p>
+
+  <h2 id="webmcp">WebMCP, in this page</h2>
+  <p>In a browser that exposes <code>document.modelContext</code> (<a href="https://webmachinelearning.github.io/webmcp/" rel="external">WebMCP</a>, a W3C Web Machine Learning Community Group draft), every page of this site registers the same three tools as <code>deepsec_scan_gate</code>, <code>deepsec_finding_packet</code> and <code>deepsec_opsec_rules</code>. They run inside the tab with no network call. Other browsers load only a 600-byte check and nothing else.</p>
+  <p>An app or extension running in the tab can reach them with the AI SDK's WebMCP transport:</p>
+  <pre tabindex="0"><code>import { createMCPClient, Experimental_WebMCPTransport } from "@ai-sdk/mcp";
+
+const mcp = await createMCPClient({
+  transport: new Experimental_WebMCPTransport({ modelContext: document.modelContext }),
+});
+const { tools } = await mcp.listTools();</code></pre>
+
+  <h2 id="privacy">What it does not do</h2>
+  <p>No model calls, no keys, no accounts, no cookies. Inputs are checked against strict schemas (unknown fields are rejected) and are not logged or kept. The tools never run <code>deepsec</code> for you; they tell the agent what the standard says to do next.</p>
+
+  <footer>
+    <p>v3.0.0 · 2026-12-08 · Built by <a href="https://github.com/johndfowler" rel="author">@johndfowler</a> · MIT licensed · source at <a href="https://github.com/johndfowler/deepsec-skill" rel="external">github.com/johndfowler/deepsec-skill</a> · deepsec is &copy; Vercel, Inc. (Apache-2.0); this project is independent.</p>
+  </footer>
+</main>
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>

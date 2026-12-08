@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:deepsec-skill.dev:mcp:deepsec-opsec",
+      "type": "application/mcp-server-card+json",
+      "url": "https://mcp.deepsec-skill.dev/mcp/server-card"
+    }
+  ]
+}

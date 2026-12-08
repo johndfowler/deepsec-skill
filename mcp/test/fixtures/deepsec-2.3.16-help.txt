@@ -1,0 +1,363 @@
+===== deepsec init --help
+Usage: deepsec init [options] [workspace] [target-root]
+
+Create and fully set up a resumable .deepsec workspace
+
+Options:
+  --id <project-id>                       Override the project id (default: basename of <target-root>)
+  --force                                 Allow writing into a non-empty workspace directory
+  --plan                                  Inspect the setup plan without writing files or running setup
+  --scaffold-only                         Only create files; do not install, connect, scan, or process
+  --skip-install                          Require dependencies to exist instead of running pnpm/npm install
+  --package-manager <name>                Installer to use: pnpm or npm
+  --agent <type>                          AI agent: codex, claude, or pi
+  --model <model>                         Model for repository analysis and processing
+  --model-profile <profile>               Benchmark profile: best, value, or budget
+  --thinking-level <level>                Reasoning effort: minimal, low, medium, high, or xhigh
+  --model-auth <mode>                     Credential route: gateway, direct, custom, or local
+  --ai-provider <provider>                Provider for direct/custom credentials
+  --ai-api-key-env <name>                 Environment variable containing a direct/custom API key
+  --ai-base-url <url>                     Direct/custom provider base URL
+  --ai-credential-header <name[:scheme]>  Custom auth header; scheme is bearer or raw
+  --headless                              Never prompt or open an interactive login (automatic without a TTY)
+  --non-interactive                       Legacy alias for --headless
+  --yes                                   Accept deterministic headless defaults and dedicated-project creation
+  --vercel-team-id <id>                   Vercel team id (non-interactive override)
+  --vercel-project-id <id>                Vercel project id (non-interactive override)
+  --vercel-project-name <name>            Deterministic dedicated project name override
+  --concurrency <n>                       AI processing batches to run in parallel
+  --through <phase>                       Stop after install, login, threat-model, coverage, or process
+  --max-cost-usd <n>                      Stop AI processing at a resumable cost boundary
+  --max-duration <duration>               Stop setup at a resumable duration boundary
+  --no-tui                                Use stable line-oriented output instead of the interactive dashboard
+  --output <mode>                         Output mode: human, json, or jsonl (default: "human")
+  -h, --help                              display help for command
+
+Defaults:
+  workspace     .deepsec
+  target-root   .              (the codebase you ran init from)
+  project id    derived from the target's directory basename
+  model route   Vercel AI Gateway via the exact linked workspace
+
+The normal flow also keeps Sandbox credentials in scope, writes INFO.md plus a
+surface inventory, checks scan coverage, safely generates narrow matchers when
+needed, and starts processing. Re-run the command to resume from checkpoints.
+
+Examples:
+  $ npx deepsec init                          # most common — from your repo root
+  $ npx deepsec init --plan --output json     # read-only agent/CI plan
+  $ npx deepsec init --yes --model-profile value --output jsonl
+  $ npx deepsec init --scaffold-only          # files only; manual legacy flow
+  $ npx deepsec init --package-manager npm    # use npm in the isolated workspace
+  $ MY_KEY=... npx deepsec init --agent codex --model-auth direct --ai-provider openai --ai-api-key-env MY_KEY
+  $ npx deepsec init --model-auth local       # machine-wide claude/codex logins; no API key
+  $ npx deepsec init audits ../my-app         # custom workspace + target
+  $ npx deepsec init .deepsec . --id my-app   # override the auto-derived id
+===== deepsec setup --help
+Usage: deepsec setup [options]
+
+Resume or reconcile the one-shot setup workflow
+
+Options:
+  --project-id <id>                       Project identifier (auto-resolved for a single project)
+  --root <path>                           Override the configured project root
+  --status                                Show resumable phase status without running setup
+  --skip-install                          Require dependencies to exist instead of running pnpm/npm install
+  --package-manager <name>                Installer to use: pnpm or npm
+  --agent <type>                          AI agent: codex, claude, or pi
+  --model <model>                         Model for repository analysis and processing
+  --model-profile <profile>               Benchmark profile: best, value, or budget
+  --thinking-level <level>                Reasoning effort: minimal, low, medium, high, or xhigh
+  --model-auth <mode>                     Credential route: gateway, direct, custom, or local
+  --ai-provider <provider>                Provider for direct/custom credentials
+  --ai-api-key-env <name>                 Environment variable containing a direct/custom API key
+  --ai-base-url <url>                     Direct/custom provider base URL
+  --ai-credential-header <name[:scheme]>  Custom auth header; scheme is bearer or raw
+  --headless                              Never prompt or open an interactive login (automatic without a TTY)
+  --non-interactive                       Legacy alias for --headless
+  --yes                                   Accept deterministic headless defaults and dedicated-project creation
+  --vercel-team-id <id>                   Vercel team id (non-interactive override)
+  --vercel-project-id <id>                Vercel project id (non-interactive override)
+  --vercel-project-name <name>            Deterministic dedicated project name override
+  --concurrency <n>                       AI processing batches to run in parallel
+  --through <phase>                       Stop after install, login, threat-model, coverage, or process
+  --max-cost-usd <n>                      Stop AI processing at a resumable cost boundary
+  --max-duration <duration>               Stop setup at a resumable duration boundary
+  --no-tui                                Use stable line-oriented output instead of the interactive dashboard
+  --output <mode>                         Output mode: human, json, or jsonl (default: "human")
+  -h, --help                              display help for command
+
+Without model-route flags, setup preserves the route stored in
+deepsec.config.ts. It checks required outputs and resumes at the first stale,
+missing, errored, or incomplete phase.
+
+Examples:
+  $ pnpm deepsec setup
+  $ pnpm deepsec setup --status --output json
+  $ pnpm deepsec setup --project-id api
+  $ MY_KEY=... pnpm deepsec setup --agent codex --model-auth direct --ai-provider openai --ai-api-key-env MY_KEY
+===== deepsec scan --help
+Usage: deepsec scan [options]
+
+Run regex matchers across a project to find candidate vulnerability sites
+
+Options:
+  --project-id <id>   Project identifier (default: the only project in
+                      deepsec.config.ts; required if there are multiple)
+  --root <path>       Override the project's root (rare — use only for sandbox
+                      runs or one-off scans against a different checkout)
+  --matchers <slugs>  Comma-separated matcher slugs to run (default: all
+                      registered matchers)
+  -h, --help          display help for command
+
+The root is resolved from deepsec.config.ts (or data/<id>/project.json
+once a project has been scanned). Pass --root only when overriding.
+
+Examples:
+  $ pnpm deepsec scan --project-id my-app
+  $ pnpm deepsec scan --project-id my-app --matchers auth-bypass,xss
+  $ pnpm deepsec scan --project-id my-app --root ../checkout-on-pr-branch
+===== deepsec process --help
+Usage: deepsec process [options]
+
+Investigate candidates with an AI agent
+
+Options:
+  --project-id <id>                 Project identifier (default: the only
+                                    project in deepsec.config.ts; required if
+                                    there are multiple)
+  --run-id <id>                     Resume a specific processing run
+  --agent <type>                    Agent plugin type: codex, claude, or pi
+                                    (default: defaultAgent in deepsec.config.ts,
+                                    else codex)
+  --model <model>                   Model to use (default: claude-opus-4-8 for
+                                    claude, gpt-5.5 for codex, zai/glm-5.2 for
+                                    pi)
+  --ai-provider <provider>          Pi: provider to override for --ai-base-url /
+                                    --ai-api-key-env (e.g. openai)
+  --ai-base-url <url>               Pi: provider base URL override (e.g. a
+                                    Martian/OpenAI-compatible gateway)
+  --ai-api-key-env <name>           Pi: environment variable that holds the
+                                    provider API key
+  --ai-header <name=value>          Pi: extra provider request header;
+                                    repeatable (default: [])
+  --max-turns <n>                   Max conversation turns per batch (default:
+                                    150)
+  --thinking-level <level>          Reasoning/thinking effort for the main agent
+                                    run: minimal, low, medium, high, or xhigh
+                                    (default: xhigh)
+  --cyber-access-program <program>  Codex: OpenAI Cyber access program for every
+                                    turn: standard, daybreak_blue, or
+                                    daybreak_red (needs codex login)
+  --reinvestigate [n]               Re-investigate files. No arg = all files.
+                                    Pass N as a wave marker — productive
+                                    analyses are tagged with N, and re-running
+                                    with the same N skips already-done files.
+                                    Bump N to request another pass.
+  --limit <n>                       Max number of files to process
+  --concurrency <n>                 Batches to process in parallel (default:
+                                    cores - 1)
+  --filter <prefix>                 Only process files matching this path prefix
+  --batch-size <n>                  Files per batch (default: 5)
+  --root <path>                     Override rootPath from project.json (for
+                                    sandbox execution)
+  --manifest <path>                 JSON file with array of file paths to
+                                    process (instead of all pending)
+  --only-slugs <csv>                Only process files that have a candidate
+                                    with one of these slugs
+  --skip-slugs <csv>                Skip files whose candidate slugs are all in
+                                    this set
+  --diff <ref>                      Direct mode: investigate files changed
+                                    between <ref> and HEAD (e.g. origin/main,
+                                    HEAD~1..HEAD). Auto-creates the project if
+                                    needed. Exits 1 if any finding is produced.
+  --diff-staged                     Direct mode: investigate files in the git
+                                    index (vs HEAD)
+  --diff-working                    Direct mode: investigate uncommitted +
+                                    untracked files
+  --files <csv>                     Direct mode: investigate this
+                                    comma-separated path list
+  --files-from <path>               Direct mode: read newline-delimited paths
+                                    from <path> (or '-' for stdin)
+  --no-ignore                       In direct mode, skip the default ignore
+                                    filter (test files, dist, etc.)
+  --comment-out <path>              Write a PR-comment-shaped markdown summary
+                                    to <path> (only when findings exist)
+  -h, --help                        display help for command
+===== deepsec revalidate --help
+Usage: deepsec revalidate [options]
+
+Re-check existing findings for false positives
+
+Options:
+  --project-id <id>                 Project identifier (default: the only
+                                    project in deepsec.config.ts; required if
+                                    there are multiple)
+  --run-id <id>                     Resume a specific revalidation run
+  --agent <type>                    Agent plugin type: codex, claude, or pi
+                                    (default: defaultAgent in deepsec.config.ts,
+                                    else codex)
+  --model <model>                   Model to use (default: claude-opus-4-8 for
+                                    claude, gpt-5.5 for codex, zai/glm-5.2 for
+                                    pi)
+  --ai-provider <provider>          Pi: provider to override for --ai-base-url /
+                                    --ai-api-key-env (e.g. openai)
+  --ai-base-url <url>               Pi: provider base URL override (e.g. a
+                                    Martian/OpenAI-compatible gateway)
+  --ai-api-key-env <name>           Pi: environment variable that holds the
+                                    provider API key
+  --ai-header <name=value>          Pi: extra provider request header;
+                                    repeatable (default: [])
+  --max-turns <n>                   Max conversation turns per batch (default:
+                                    150)
+  --thinking-level <level>          Reasoning/thinking effort for the main agent
+                                    run: minimal, low, medium, high, or xhigh
+                                    (default: xhigh)
+  --cyber-access-program <program>  Codex: OpenAI Cyber access program for every
+                                    turn: standard, daybreak_blue, or
+                                    daybreak_red (needs codex login)
+  --min-severity <sev>              Only revalidate findings at this severity or
+                                    above (CRITICAL, HIGH, MEDIUM, HIGH_BUG,
+                                    BUG)
+  --force                           Re-check already-validated findings
+  --limit <n>                       Max files to revalidate
+  --concurrency <n>                 Parallel batches (default: cores - 1)
+  --batch-size <n>                  Files per revalidation batch (default: 5)
+  --filter <prefix>                 Only revalidate files matching path prefix
+  --root <path>                     Override rootPath from project.json (for
+                                    sandbox execution)
+  --manifest <path>                 JSON file with array of file paths to
+                                    revalidate
+  --only-slugs <csv>                Only revalidate findings with one of these
+                                    vulnSlugs
+  --skip-slugs <csv>                Skip findings with any of these vulnSlugs
+  -h, --help                        display help for command
+===== deepsec triage --help
+Usage: deepsec triage [options]
+
+Classify findings by priority (P0/P1/P2/skip) — lightweight, no code reading
+
+Options:
+  --project-id <id>  Project identifier (default: the only project in
+                     deepsec.config.ts; required if there are multiple)
+  --severity <sev>   Severity to triage (default: MEDIUM) (default: "MEDIUM")
+  --model <model>    Model to use (default: claude-sonnet-4-6 — cheaper)
+  --force            Re-triage already-triaged findings
+  --limit <n>        Max findings to triage
+  --concurrency <n>  Parallel triage batches (default: cores - 1)
+  -h, --help         display help for command
+===== deepsec report --help
+Usage: deepsec report [options]
+
+Generate a markdown + JSON report from current analysis state.
+
+Options:
+  --project-id <id>  Project identifier (default: the only project in
+                     deepsec.config.ts; required if there are multiple)
+  --run-id <id>      Filter to a specific run's results
+  -h, --help         display help for command
+===== deepsec export --help
+Usage: deepsec export [options]
+
+Export findings as JSON or as a directory of per-finding markdown files
+
+Options:
+  --format <kind>           Output format: json (default) or md-dir (default:
+                            "json")
+  --project-id <csv>        Comma-separated project IDs (omit for all)
+  --min-severity <sev>      Only export findings at this severity or above
+                            (CRITICAL, HIGH, MEDIUM, HIGH_BUG, BUG, LOW)
+  --only-severity <sev>     Only export findings at this exact severity
+                            (CRITICAL, HIGH, MEDIUM, HIGH_BUG, BUG, LOW)
+  --discovered-today        Only findings whose most recent analysis was today
+                            (local time)
+  --since <iso>             Only findings whose most recent analysis was
+                            on/after this ISO timestamp
+  --only-true-positive      Only findings revalidated as true-positive
+  --include-resolved        Include findings revalidated as fixed /
+                            false-positive / accepted-risk (hidden by default)
+  --exclude-false-positive  Deprecated — false-positive is now hidden by
+                            default; this flag is a no-op
+  --only-slugs <csv>        Only export findings with these vulnSlugs
+  --skip-slugs <csv>        Drop findings with these vulnSlugs
+  --require-owner           Drop findings that have no ownership data (no
+                            assignee, no teams)
+  --only-agent <type>       Only export findings produced by this agent backend
+                            (e.g. codex, claude, pi)
+  --only-marker <n>         Only export findings produced under this
+                            --reinvestigate wave marker
+  --out <path>              Output path. JSON format: file (default: stdout).
+                            md-dir format: directory (required).
+  -h, --help                display help for command
+===== deepsec status --help
+Usage: deepsec status [options]
+
+Show current state of the project mirror
+
+Options:
+  --project-id <id>  Project identifier (default: the only project in
+                     deepsec.config.ts; required if there are multiple)
+  -h, --help         display help for command
+===== deepsec metrics --help
+Usage: deepsec metrics [options]
+
+Report findings metrics across all projects (or one project)
+
+Options:
+  --project-id <id>     Project identifier (omit for all projects)
+  --min-severity <sev>  Minimum severity to include (default: LOW)
+  -h, --help            display help for command
+===== deepsec enrich --help
+Usage: deepsec enrich [options]
+
+Enrich files with git history + ownership oracle
+
+Options:
+  --project-id <id>     Project identifier (default: the only project in
+                        deepsec.config.ts; required if there are multiple)
+  --filter <prefix>     Only enrich files matching path prefix
+  --min-severity <sev>  Only enrich files with a finding at this severity or
+                        above (CRITICAL, HIGH, MEDIUM, HIGH_BUG, BUG, LOW)
+  --force               Re-enrich already-enriched files
+  --concurrency <n>     Parallel ownership oracle requests (default: cores - 1)
+  -h, --help            display help for command
+===== deepsec sandbox --help
+Usage: deepsec sandbox [options] <command>
+
+Run a deepsec command on Vercel Sandbox microVMs. Sandbox-level options
+(--sandboxes, --vcpus, --detach, etc.) are parsed; all other options are passed
+through to the subcommand.
+
+Options:
+  --project-id <id>   Project identifier (default: the only project in
+                      deepsec.config.ts; required if there are multiple)
+  --sandboxes <n>     Number of parallel sandboxes (default: 1)
+  --vcpus <n>         vCPUs per sandbox (default: 2, max: 8)
+  --detach            Launch sandboxes and exit immediately (collect results
+                      later)
+  --run-id <id>       Run ID for status/collect commands
+  --snapshot-id <id>  Restore from existing snapshot
+  --save-snapshot     Snapshot after setup for future reuse
+  --keep-alive        Don't stop sandboxes after completion
+  --timeout <ms>      Sandbox timeout in ms (default: 5 hours)
+  -h, --help          display help for command
+===== deepsec init-project --help
+Usage: deepsec init-project [options] <target-root>
+
+Register an additional project in the current .deepsec workspace
+
+Options:
+  --id <project-id>  Override the project id (default: basename of
+                     <target-root>)
+  --force            Overwrite an existing project of the same id
+  -h, --help         display help for command
+
+Run from inside a .deepsec/ workspace. Appends an entry to
+deepsec.config.ts (above the marker comment) and writes a fresh
+data/<id>/{INFO.md,SETUP.md,project.json}.
+Run `pnpm deepsec setup --project-id <id>` afterward to perform repository
+analysis, coverage-guided scanning, and processing for the new project.
+
+Examples:
+  $ pnpm deepsec init-project ../another-app
+  $ pnpm deepsec init-project ./packages/api --id api

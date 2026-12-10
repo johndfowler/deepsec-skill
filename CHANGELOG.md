@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Semver: MAJOR rewrites the five rules, breaks how the skill is invoked (its name), or changes the commands it instructs incompatibly; MINOR adds a top-level capability, PATCH refines. From 2.0.0 the skill and the standard carry separate version numbers; the standard stays on the v1 rules line.
 
+## [Unreleased]
+
+### Changed (reference)
+- `references/burgee.md` now matches burgee's README and write-up (johndfowler.com/blog/burgee): tier 3 is "refused when fx asks", not "never runs"; burgee is tested live only on fx 0.0.19 and 0.0.20 (it no longer says it works with any ACP agent); it is built from source (not `npm install -g github:…#v0.1.0`); the test path is `packages/core/test/core.test.ts`; the limits add fx's unasked file reads with an fx read rule, and point to burgee's known gaps.
+
 ## [3.1.1] - 2026-12-08
 Patch: one MCP server fix and one site copy change. The five rules, templates, standard text (v1.2.0), canary and MCP tool contracts are unchanged.
 

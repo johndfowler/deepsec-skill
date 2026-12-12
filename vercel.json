@@ -44,7 +44,11 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.vercel-scripts.com https://*.vercel-insights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.vercel-insights.com https://*.vercel-scripts.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.vercel-scripts.com https://*.vercel-insights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.vercel-insights.com https://*.vercel-scripts.com https://us.i.posthog.com https://us-assets.i.posthog.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; report-uri https://us.i.posthog.com/report/?token=phc_yPnHPhCGGEXYEpjmJFhTCPhXwLPe7zkAyKXVZAJQtBJZ&v=1; report-to posthog"
+        },
+        {
+          "key": "Reporting-Endpoints",
+          "value": "posthog=\"https://us.i.posthog.com/report/?token=phc_yPnHPhCGGEXYEpjmJFhTCPhXwLPe7zkAyKXVZAJQtBJZ&v=1\""
         }
       ]
     },

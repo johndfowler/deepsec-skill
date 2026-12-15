@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Semver: MAJOR 
 ## [Unreleased]
 
 ### Changed (reference)
+- `references/burgee.md` step 1 installs burgee with Homebrew first (`brew install johndfowler/tap/burgee`, published from burgee 1.0.0), keeps the build from source as the other way, and links burgee's Releases page and VERIFY.md. It still says burgee isn't on the npm registry.
 - `references/burgee.md` now matches burgee's README and write-up (johndfowler.com/blog/burgee): tier 3 is "refused when fx asks", not "never runs"; burgee is tested live only on fx 0.0.19 and 0.0.20 (it no longer says it works with any ACP agent); it is built from source (not `npm install -g github:…#v0.1.0`); the test path is `packages/core/test/core.test.ts`; the limits add fx's unasked file reads with an fx read rule, and point to burgee's known gaps.
 
 ## [3.1.1] - 2026-12-08

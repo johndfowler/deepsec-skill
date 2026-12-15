@@ -12,11 +12,19 @@ This page shows how to set burgee up so the skill's scan gate (Rule: scan first,
 
 ## Set it up
 
-1. Build burgee from source (Node.js 22 or newer and pnpm; it isn't on the npm registry yet):
+1. Install burgee with Homebrew (published from burgee 1.0.0; it needs Node.js 22 or newer, and it isn't on the npm registry yet):
+
+   ```sh
+   brew install johndfowler/tap/burgee
+   ```
+
+   Or build it from source (Node.js 22 or newer and pnpm):
 
    ```sh
    git clone https://github.com/johndfowler/burgee.git && cd burgee && pnpm install && pnpm build
    ```
+
+   Release tarballs, checksums, and how to check a download are on [burgee's Releases page](https://github.com/johndfowler/burgee/releases) and in its [VERIFY.md](https://github.com/johndfowler/burgee/blob/main/docs/VERIFY.md).
 
 2. Point your editor at burgee instead of fx, and run fx in ask mode so every sensitive action reaches burgee (use the full path to `packages/proxy/dist/cli.js` if `burgee` isn't on your `PATH`):
 
